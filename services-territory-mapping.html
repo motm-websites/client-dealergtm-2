@@ -1,114 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="page-services-territory-mapping">
 <head>
-<style id="hero-lock">
-@media (prefers-reduced-motion: reduce) {
-
-      .page-hero-bg { animation: none; }
-}
-
-@media (max-width: 640px) {
-
-      .page-hero { min-height: 100svh; }
-
-      .page-hero h1 { font-size: clamp(1.9rem, 7vw, 2.5rem); }
-}
-
-
-
-    /* ─── HERO ───────────────────────────────────────────────────────────── */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding-top: calc(var(--header-h) + clamp(3rem, 6vw, 5rem));
-      padding-bottom: clamp(4rem, 7vw, 7rem);
-      overflow: hidden;
-    }
-
-
-    .page-hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.2rem, 5vw, 3.75rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      color: #ffffff;
-      margin-bottom: 1.75rem;
-      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
-    }
-
-
-    .page-hero h1 .accent-word {
-      color: var(--brand-accent);
-    }
-
-
-    .page-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/hero-channel-systems.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.03);
-      animation: heroZoom 22s ease-in-out infinite alternate;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(105deg, rgba(10,10,14,0.82) 0%, rgba(10,10,14,0.58) 55%, rgba(10,10,14,0.32) 100%),
-        linear-gradient(to top, rgba(10,10,14,0.6) 0%, transparent 45%);
-    }
-
-
-    .page-hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-    }
-
-
-    .page-hero-inner {
-      max-width: 780px;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      padding: 0.35rem 0.9rem;
-      border: 1px solid rgba(205,62,45,0.5);
-      border-radius: 2px;
-      background: rgba(205,62,45,0.08);
-    }
-
-
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-    }
-
-@keyframes heroZoom {
-      from { transform: scale(1.03); }
-      to   { transform: scale(1.08); }
-    }
-</style>
-
-<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
-
   <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="assets/favicon-motm.png">
+  <link rel="stylesheet" href="assets/style.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Territory Mapping | DealerGTM</title>
   <meta name="description" content="DealerGTM defines partner territories from customer location data — not convenience or distributor claims — preventing whitespace gaps, over-served territories, and post-appointment disputes.">
@@ -121,919 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    /* ── TOKENS ─────────────────────────────────────────────────── */
-    :root {
-      --brand-bg: #ffffff;
-      --brand-fg: #111111;
-      --brand-accent: #cd3e2d;
-      --brand-accent-2: #942d20;
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-body: 'Inter', system-ui, sans-serif;
 
-      --canvas: #ffffff;
-      --panel: #f5f5f4;
-      --panel-alt: #f0efee;
-      --border: #e4e3e0;
-      --text-primary: #111111;
-      --text-secondary: #4b4b4b;
-      --text-tertiary: #767676;
-
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --radius-lg: 16px;
-
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-
-      --header-h: 68px;
-    }
-
-    /* ── RESET ──────────────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    img, svg, video { max-width: 100%; height: auto; }
-    html { scroll-behavior: smooth; overflow-x: clip; }
-    body {
-      overflow-x: clip;
-      background: var(--brand-bg);
-      color: var(--brand-fg);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── LAYOUT ─────────────────────────────────────────────────── */
-    .container {
-      width: 100%;
-      max-width: 1160px;
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 5vw, 2.5rem);
-    }
-
-    /* ── TYPOGRAPHY ─────────────────────────────────────────────── */
-    .display-xl {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-    h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-      color: var(--text-primary);
-    }
-    h3 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--text-primary);
-    }
-    p {
-      font-size: 1rem;
-      line-height: 1.7;
-      color: var(--text-secondary);
-    }
-    .lede {
-      font-size: 1.1rem;
-      line-height: 1.65;
-      color: var(--text-secondary);
-      max-width: 64ch;
-    }
-
-    /* ── ACCENT ─────────────────────────────────────────────────── */
-    .accent-word {
-      color: var(--brand-accent);
-    }
-
-    /* ── KICKER ─────────────────────────────────────────────────── */
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 1.1rem;
-    }
-    .kicker::before {
-      content: '';
-      display: block;
-      width: 20px;
-      height: 2px;
-      background: var(--brand-accent);
-      border-radius: 2px;
-    }
-
-    /* ── BUTTONS ─────────────────────────────────────────────────── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 0.75rem 1.6rem;
-      border-radius: var(--radius-sm);
-      text-decoration: none;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.2s var(--ease-out);
-      min-height: 44px;
-      white-space: nowrap;
-    }
-    .btn:focus-visible {
-      outline: 3px solid var(--brand-accent);
-      outline-offset: 3px;
-    }
-    .btn-primary {
-      background: var(--brand-accent);
-      color: #fff;
-      border-color: var(--brand-accent);
-    }
-    .btn-primary:hover {
-      background: var(--brand-accent-2);
-      border-color: var(--brand-accent-2);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(205,62,45,0.22);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--brand-accent);
-      border-color: var(--brand-accent);
-    }
-    .btn-outline:hover {
-      background: var(--brand-accent);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-    .btn-ghost-white {
-      background: transparent;
-      color: #fff;
-      border-color: rgba(255,255,255,0.45);
-    }
-    .btn-ghost-white:hover {
-      background: rgba(255,255,255,0.12);
-      border-color: rgba(255,255,255,0.75);
-      transform: translateY(-1px);
-    }
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-primary);
-      border-color: var(--border);
-    }
-    .btn-ghost:hover {
-      border-color: var(--brand-accent);
-      color: var(--brand-accent);
-    }
-
-    /* ── SKIP LINK ───────────────────────────────────────────────── */
-    .skip-link {
-      position: fixed;
-      top: -100%;
-      left: 1rem;
-      z-index: 9999;
-      background: var(--brand-accent);
-      color: #fff;
-      padding: 0.6rem 1rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.875rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: top 0.2s;
-    }
-    .skip-link:focus { top: 1rem; }
-
-    /* ── HEADER ──────────────────────────────────────────────────── */
-    #nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: var(--header-h);
-      z-index: 1000;
-      background: rgba(255,255,255,0.97);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: box-shadow 0.3s var(--ease-out), border-color 0.3s;
-    }
-    #nav.scrolled {
-      box-shadow: 0 2px 20px rgba(17,17,17,0.08);
-      border-color: transparent;
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 100%;
-      gap: 1.5rem;
-    }
-    .nav-logo-link {
-      display: flex;
-      align-items: center;
-      height: 40px;
-      flex-shrink: 0;
-      text-decoration: none;
-    }
-    .nav-logo-link img {
-      height: 40px;
-      width: auto;
-      max-width: 180px;
-      object-fit: contain;
-      display: block;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.15rem;
-      list-style: none;
-    }
-    .nav-links > li {
-      position: relative;
-    }
-    .nav-links > li > a,
-    .nav-links > li > button {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      text-decoration: none;
-      padding: 0.45rem 0.65rem;
-      border-radius: var(--radius-sm);
-      border: none;
-      background: none;
-      cursor: pointer;
-      transition: color 0.18s, background 0.18s;
-      white-space: nowrap;
-    }
-    .nav-links > li > a:hover,
-    .nav-links > li > button:hover,
-    .nav-links > li > a.active,
-    .nav-links > li > a[aria-current="page"] {
-      color: var(--brand-accent);
-      background: rgba(205,62,45,0.06);
-    }
-    .nav-chevron {
-      width: 14px;
-      height: 14px;
-      transition: transform 0.2s;
-      flex-shrink: 0;
-    }
-    .nav-links > li.open > button .nav-chevron { transform: rotate(180deg); }
-
-    /* dropdown */
-    .nav-dropdown {
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      min-width: 240px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: 0 8px 32px rgba(17,17,17,0.11);
-      list-style: none;
-      padding: 0.4rem 0;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-6px);
-      transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out), visibility 0.18s;
-      z-index: 200;
-    }
-    .nav-links > li.open .nav-dropdown {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-    .nav-dropdown li a {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      text-decoration: none;
-      padding: 0.55rem 1.1rem;
-      transition: background 0.15s, color 0.15s;
-    }
-    .nav-dropdown li a:hover,
-    .nav-dropdown li a[aria-current="page"] {
-      background: rgba(205,62,45,0.06);
-      color: var(--brand-accent);
-    }
-    .nav-dropdown li a[aria-current="page"] {
-      font-weight: 600;
-    }
-    .nav-cta {
-      margin-left: 0.5rem;
-    }
-    .nav-hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.4rem;
-      border-radius: var(--radius-sm);
-    }
-    .nav-hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--text-primary);
-      border-radius: 2px;
-      transition: transform 0.22s, opacity 0.22s;
-    }
-    .nav-hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-    .nav-hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    .nav-mobile-panel {
-      display: none;
-      position: fixed;
-      top: var(--header-h);
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 0 1.5rem;
-      z-index: 999;
-      box-shadow: 0 8px 32px rgba(17,17,17,0.1);
-    }
-    .nav-mobile-panel.open { display: block; }
-    .nav-mobile-panel ul { list-style: none; }
-    .nav-mobile-panel ul li a,
-    .nav-mobile-panel ul li button {
-      display: block;
-      width: 100%;
-      text-align: left;
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      text-decoration: none;
-      padding: 0.7rem clamp(1.25rem, 5vw, 2.5rem);
-      border: none;
-      background: none;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-    .nav-mobile-panel ul li a:hover,
-    .nav-mobile-panel ul li button:hover { background: rgba(205,62,45,0.05); color: var(--brand-accent); }
-    .nav-mobile-panel ul li a[aria-current="page"] { color: var(--brand-accent); font-weight: 600; }
-    .nav-mobile-sub { padding-left: 1.25rem; border-left: 2px solid var(--border); margin-left: clamp(1.25rem,5vw,2.5rem); margin-bottom: 0.25rem; }
-    .nav-mobile-sub li a { padding-left: 0.75rem; font-size: 0.875rem; color: var(--text-secondary); }
-    .nav-mobile-cta { padding: 0.75rem clamp(1.25rem,5vw,2.5rem) 0; }
-
-    /* ── HERO ────────────────────────────────────────────────────── */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding-top: var(--header-h);
-      overflow: hidden;
-    }
-    .page-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/hero-territory-mapping.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.03);
-      transition: transform 8s var(--ease-out);
-      z-index: 0;
-    }
-    .page-hero.hero-loaded .page-hero-bg { transform: scale(1); }
-    .page-hero-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background:
-        linear-gradient(to bottom, rgba(10,12,20,0.42) 0%, rgba(10,12,20,0.18) 38%, rgba(10,12,20,0.62) 72%, rgba(10,12,20,0.88) 100%),
-        radial-gradient(ellipse 80% 70% at 60% 40%, rgba(10,12,20,0) 30%, rgba(10,12,20,0.36) 100%);
-    }
-    .page-hero-content {
-      position: relative;
-      z-index: 2;
-      padding-top: clamp(4rem, 10vh, 7rem);
-      padding-bottom: 3rem;
-    }
-    .page-hero-inner {
-      max-width: 700px;
-    }
-    .page-hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.75);
-      margin-bottom: 1.1rem;
-    }
-    .page-hero-kicker::before {
-      content: '';
-      display: block;
-      width: 20px;
-      height: 2px;
-      background: var(--brand-accent);
-      border-radius: 2px;
-    }
-    .page-hero .display-xl { color: #fff; }
-    .page-hero-body {
-      margin-top: 1.4rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-    .page-hero-body p {
-      color: rgba(255,255,255,0.82);
-      font-size: 1.05rem;
-      max-width: 62ch;
-    }
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 2rem;
-    }
-
-    /* stat row */
-    .hero-stat-row {
-      position: relative;
-      z-index: 2;
-      background: rgba(255,255,255,0.07);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(255,255,255,0.12);
-    }
-    .hero-stat-row .container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0;
-    }
-    .hero-stat {
-      flex: 1 1 140px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 1.15rem 1.5rem;
-      border-right: 1px solid rgba(255,255,255,0.1);
-    }
-    .hero-stat:last-child { border-right: none; }
-    .hero-stat-value {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1;
-    }
-    .hero-stat-label {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      color: rgba(255,255,255,0.6);
-      margin-top: 0.3rem;
-      text-transform: uppercase;
-    }
-
-    /* ── IN-PAGE NAV ─────────────────────────────────────────────── */
-    .page-subnav {
-      position: sticky;
-      top: var(--header-h);
-      z-index: 100;
-      background: var(--brand-fg);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-    .subnav-inner {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .subnav-inner::-webkit-scrollbar { display: none; }
-    .subnav-link {
-      display: inline-flex;
-      align-items: center;
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: rgba(255,255,255,0.58);
-      text-decoration: none;
-      padding: 0.85rem 1.1rem;
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-      transition: color 0.18s, border-color 0.18s;
-    }
-    .subnav-link:hover { color: rgba(255,255,255,0.9); }
-    .subnav-link.active { color: #fff; border-bottom-color: var(--brand-accent); }
-
-    /* ── SECTIONS ────────────────────────────────────────────────── */
-    .section { padding-block: clamp(4rem, 8vw, 6.5rem); }
-    .section-alt { background: var(--panel); }
-    .section-dark { background: var(--brand-fg); }
-
-    /* ── PROBLEM STATEMENT ────────────────────────────────────────── */
-    .problem-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: start;
-      margin-top: 2.5rem;
-    }
-    .problem-col p + p { margin-top: 1.1rem; }
-    .problem-highlight {
-      background: rgba(205,62,45,0.07);
-      border-left: 3px solid var(--brand-accent);
-      padding: 1.2rem 1.4rem;
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      margin-top: 2rem;
-    }
-    .problem-highlight p {
-      font-size: 0.95rem;
-      font-style: italic;
-      color: var(--text-primary);
-    }
-
-    /* ── SPLIT BAND ───────────────────────────────────────────────── */
-    .split-band {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: stretch;
-      margin-top: 2.5rem;
-    }
-    .split-image-col {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      position: relative;
-    }
-    .split-image-col img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .split-content-col {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-    .split-content-col p + p { margin-top: 0; }
-    .split-content-col p { margin-bottom: 0; }
-
-    /* Process steps */
-    .process-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .process-step {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      padding: 1rem 1.1rem;
-      background: var(--panel);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .process-step:hover {
-      border-color: rgba(205,62,45,0.3);
-      box-shadow: 0 2px 12px rgba(205,62,45,0.07);
-    }
-    .step-num {
-      flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--brand-accent);
-      color: #fff;
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .step-text h4 {
-      font-family: var(--font-display);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 0.2rem;
-    }
-    .step-text p {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    /* ── DELIVERABLES ────────────────────────────────────────────── */
-    .deliverables-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-      margin-top: 2.5rem;
-    }
-    .deliverable-card {
-      background: var(--brand-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease-out);
-    }
-    .deliverable-card:hover {
-      border-color: rgba(205,62,45,0.28);
-      box-shadow: 0 6px 28px rgba(17,17,17,0.07);
-      transform: translateY(-2px);
-    }
-    .deliverable-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-md);
-      background: rgba(205,62,45,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-      flex-shrink: 0;
-    }
-    .deliverable-icon svg {
-      width: 20px;
-      height: 20px;
-      color: var(--brand-accent);
-    }
-    .deliverable-card h3 {
-      font-size: 1rem;
-      margin-bottom: 0.6rem;
-    }
-    .deliverable-card p {
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
-    /* ── CTA BAND ────────────────────────────────────────────────── */
-    #tm-cta {
-      background: var(--brand-fg);
-      position: relative;
-      overflow: hidden;
-    }
-    .cta-band-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2rem;
-      align-items: center;
-    }
-    .cta-band-text h2 {
-      color: #fff;
-      margin-bottom: 1rem;
-    }
-    .cta-band-text p {
-      color: rgba(255,255,255,0.72);
-      max-width: 58ch;
-    }
-    .cta-band-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      align-items: flex-end;
-    }
-    /* CTA bg decoration */
-    .cta-bg-deco {
-      position: absolute;
-      top: -60px;
-      right: -60px;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: rgba(205,62,45,0.07);
-      pointer-events: none;
-    }
-
-    /* ── CONTACT FORM ────────────────────────────────────────────── */
-    .contact-form-section {
-      background: var(--panel);
-    }
-    .contact-form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2.5rem, 6vw, 5rem);
-      align-items: start;
-      margin-top: 2.5rem;
-    }
-    .contact-details h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.5rem;
-    }
-    .contact-details p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-    .contact-detail-row {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-top: 1.25rem;
-    }
-    .contact-detail-row .detail-icon {
-      width: 36px;
-      height: 36px;
-      background: rgba(205,62,45,0.1);
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .contact-detail-row .detail-icon svg { width: 16px; height: 16px; color: var(--brand-accent); }
-    .contact-detail-row a { color: var(--text-primary); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
-    .contact-detail-row a:hover { color: var(--brand-accent); }
-
-    form.contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      background: var(--brand-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-    .field label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      letter-spacing: 0.02em;
-    }
-    .field input,
-    .field textarea {
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      color: var(--text-primary);
-      background: var(--brand-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.65rem 0.9rem;
-      min-height: 44px;
-      transition: border-color 0.18s, box-shadow 0.18s;
-      outline: none;
-      resize: vertical;
-    }
-    .field input:focus, .field textarea:focus {
-      border-color: var(--brand-accent);
-      box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
-    }
-    .field textarea { min-height: 110px; }
-    .form-msg {
-      font-size: 0.875rem;
-      padding: 0.7rem 1rem;
-      border-radius: var(--radius-sm);
-      display: none;
-    }
-    .form-msg.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; display: block; }
-    .form-msg.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; display: block; }
-
-    /* ── FOOTER ──────────────────────────────────────────────────── */
-    footer {
-      background: var(--brand-fg);
-      color: rgba(255,255,255,0.58);
-      padding-block: clamp(2.5rem, 5vw, 4rem);
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 2rem;
-    }
-    .footer-brand img {
-      height: 32px;
-      width: auto;
-      object-fit: contain;
-      margin-bottom: 1rem;
-      filter: brightness(0) invert(1);
-      opacity: 0.85;
-    }
-    .footer-brand p {
-      font-size: 0.85rem;
-      color: rgba(255,255,255,0.48);
-      max-width: 30ch;
-      line-height: 1.55;
-    }
-    .footer-col h4 {
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
-      margin-bottom: 0.9rem;
-    }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
-    .footer-col ul li a {
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.58);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-    .footer-col ul li a:hover { color: rgba(255,255,255,0.92); }
-    .footer-bottom {
-      margin-top: 2.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
-
-    /* ── ENTRANCE ANIMATIONS ─────────────────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
-    }
-    .reveal.in {
-      opacity: 1;
-      transform: none;
-    }
-    .reveal-delay-1 { transition-delay: 0.08s; }
-    .reveal-delay-2 { transition-delay: 0.16s; }
-    .reveal-delay-3 { transition-delay: 0.24s; }
-    .reveal-delay-4 { transition-delay: 0.32s; }
-    .reveal-delay-5 { transition-delay: 0.40s; }
-    .reveal-delay-6 { transition-delay: 0.48s; }
-
-    /* ── RESPONSIVE ──────────────────────────────────────────────── */
-    @media (max-width: 900px) {
-      .problem-grid,
-      .split-band,
-      .contact-form-grid {
-        grid-template-columns: 1fr;
-      }
-      .split-image-col {
-        min-height: 260px;
-        max-height: 340px;
-      }
-      .deliverables-grid {
-        grid-template-columns: 1fr;
-      }
-      .cta-band-grid {
-        grid-template-columns: 1fr;
-      }
-      .cta-band-actions { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .nav-links, .nav-cta { display: none; }
-      .nav-hamburger { display: flex; }
-    }
-    @media (max-width: 600px) {
-      .form-row { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .hero-stat { padding: 0.85rem 1rem; }
-    }
-
-    /* ── REDUCED MOTION ──────────────────────────────────────────── */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        animation-delay: 0ms !important;
-        transition-delay: 0ms !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-    }
-  </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 </head>
 <body>
 <a
@@ -1044,506 +27,79 @@
   rel="noopener noreferrer"
   aria-label="Book a call with DealerGTM"
 >Book a Call</a>
-<style>
-  #sticky-book-call {
-    position: fixed;
-    right: clamp(1rem, 3vw, 2rem);
-    bottom: clamp(1rem, 3vw, 2rem);
-    z-index: 1200;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.24);
-  }
-  @media (max-width: 640px) {
-    #sticky-book-call {
-      padding: 0.7rem 1.1rem;
-      font-size: 0.82rem;
-      right: 1rem;
-      bottom: 1rem;
-    }
-  }
-</style>
 <nav id="nav">
-  <style>
-    #nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background: var(--brand-bg, #ffffff);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-    }
-
-    #nav.scrolled {
-      border-color: rgba(17, 17, 17, 0.08);
-      box-shadow: 0 2px 20px rgba(17, 17, 17, 0.06);
-    }
-
-    #nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-    }
-
-    #nav-logo {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-      text-decoration: none;
-      height: 40px;
-    }
-
-    #nav-logo img {
-      height: 40px;
-      width: auto;
-      max-width: 180px;
-      object-fit: contain;
-      display: block;
-    }
-
-    #nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    #nav-links > li {
-      position: relative;
-    }
-
-    #nav-links > li > a,
-    #nav-links > li > button {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.5rem 0.75rem;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      background: none;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: color 0.2s ease, background 0.2s ease;
-      white-space: nowrap;
-      line-height: 1;
-    }
-
-    #nav-links > li > a:hover,
-    #nav-links > li > button:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    #nav-links > li > a.active,
-    #nav-links > li > button.active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-dropdown-arrow {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-    }
-
-    .nav-has-dropdown:hover .nav-dropdown-arrow,
-    .nav-has-dropdown.open .nav-dropdown-arrow {
-      transform: rotate(180deg);
-    }
-
-    .nav-dropdown {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      min-width: 260px;
-      background: var(--brand-bg, #ffffff);
-      border: 1px solid rgba(17, 17, 17, 0.08);
-      border-radius: 10px;
-      box-shadow: 0 8px 32px rgba(17, 17, 17, 0.1), 0 2px 8px rgba(17, 17, 17, 0.06);
-      padding: 0.5rem;
-      list-style: none;
-      margin: 0;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-6px);
-      transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
-      pointer-events: none;
-    }
-
-    .nav-has-dropdown:hover .nav-dropdown,
-    .nav-has-dropdown.open .nav-dropdown {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .nav-dropdown li a {
-      display: block;
-      padding: 0.55rem 0.9rem;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 0.84rem;
-      font-weight: 450;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 6px;
-      transition: color 0.2s ease, background 0.2s ease;
-      line-height: 1.4;
-    }
-
-    .nav-dropdown li a:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    .nav-dropdown li a.active {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    #nav-cta {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    #nav-cta a {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.55rem 1.25rem;
-      background: var(--brand-accent, #cd3e2d);
-      color: #ffffff;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 0.875rem;
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 7px;
-      transition: background 0.2s ease, transform 0.15s ease;
-      white-space: nowrap;
-    }
-
-    #nav-cta a:hover {
-      background: var(--brand-accent-2, #942d20);
-      transform: translateY(-1px);
-    }
-
-    #nav-mobile-toggle {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      border-radius: 6px;
-      color: var(--brand-fg, #111111);
-      transition: background 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    #nav-mobile-toggle:hover {
-      background: rgba(17, 17, 17, 0.06);
-    }
-
-    #nav-mobile-toggle svg {
-      width: 22px;
-      height: 22px;
-      display: block;
-    }
-
-    #nav-mobile-menu {
-      display: none;
-      position: fixed;
-      top: 68px;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--brand-bg, #ffffff);
-      overflow-y: auto;
-      padding: 1rem 1.5rem 2rem;
-      border-top: 1px solid rgba(17, 17, 17, 0.08);
-      z-index: 999;
-    }
-
-    #nav-mobile-menu.open {
-      display: block;
-    }
-
-    .nav-mobile-item {
-      border-bottom: 1px solid rgba(17, 17, 17, 0.06);
-    }
-
-    .nav-mobile-item:last-child {
-      border-bottom: none;
-    }
-
-    .nav-mobile-link,
-    .nav-mobile-parent-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.875rem 0;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      width: 100%;
-      text-align: left;
-      transition: color 0.2s ease;
-    }
-
-    .nav-mobile-link:hover,
-    .nav-mobile-parent-link:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-mobile-link.active,
-    .nav-mobile-parent-link.active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-mobile-parent-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 0.875rem 0;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      background: none;
-      border: none;
-      cursor: pointer;
-      text-align: left;
-      transition: color 0.2s ease;
-    }
-
-    .nav-mobile-parent-btn:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-mobile-arrow {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-      color: currentColor;
-    }
-
-    .nav-mobile-item.open .nav-mobile-arrow {
-      transform: rotate(180deg);
-    }
-
-    .nav-mobile-sub {
-      display: none;
-      padding: 0 0 0.5rem 1rem;
-    }
-
-    .nav-mobile-item.open .nav-mobile-sub {
-      display: block;
-    }
-
-    .nav-mobile-sub a {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 0;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 0.9rem;
-      font-weight: 450;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      opacity: 0.8;
-    }
-
-    .nav-mobile-sub a::before {
-      content: '';
-      display: block;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--brand-accent, #cd3e2d);
-      flex-shrink: 0;
-      opacity: 0.6;
-    }
-
-    .nav-mobile-sub a:hover {
-      color: var(--brand-accent, #cd3e2d);
-      opacity: 1;
-    }
-
-    .nav-mobile-sub a.active {
-      color: var(--brand-accent, #cd3e2d);
-      opacity: 1;
-    }
-
-    .nav-mobile-cta {
-      margin-top: 1.25rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(17, 17, 17, 0.08);
-    }
-
-    .nav-mobile-cta a {
-      display: block;
-      text-align: center;
-      padding: 0.875rem 1.5rem;
-      background: var(--brand-accent, #cd3e2d);
-      color: #ffffff;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 8px;
-      transition: background 0.2s ease;
-    }
-
-    .nav-mobile-cta a:hover {
-      background: var(--brand-accent-2, #942d20);
-    }
-
-    @media (max-width: 900px) {
-      #nav-links,
-      #nav-cta {
-        display: none;
-      }
-
-      #nav-mobile-toggle {
-        display: flex;
-      }
-    }
-
-    @media (min-width: 901px) {
-      #nav-mobile-menu {
-        display: none !important;
-      }
-    }
-
-    /* ── ADDED: brand group (logo + MOTM credit line), tightened nav-links, sticky elements ── */
-    #nav-brand-group {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 1px;
-      flex-shrink: 0;
-    }
-    #nav-motm-line {
-      display: inline-block;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 0.66rem;
-      font-weight: 500;
-      color: var(--brand-fg-tertiary, #767676);
-      text-decoration: none;
-      white-space: nowrap;
-      line-height: 1.2;
-      transition: color 0.2s ease;
-    }
-    #nav-motm-line strong { font-weight: 700; color: var(--brand-fg, #111111); }
-    #nav-motm-line:hover, #nav-motm-line:hover strong { color: var(--brand-accent, #cd3e2d); }
-
-    #nav-links { gap: 0.1rem; }
-    #nav-links > li > a,
-    #nav-links > li > button {
-      padding: 0.5rem 0.55rem;
-      font-size: 0.8rem;
-    }
-    #nav-cta a { padding: 0.55rem 1rem; font-size: 0.82rem; }
-
-    @media (max-width: 640px) {
-      #nav-motm-line { font-size: 0.62rem; }
-    }
-  </style>
-
   <div id="nav-inner">
     <div id="nav-brand-group">
-      <a href="/" id="nav-logo" aria-label="DealerGTM home">
+      <a href="index.html" id="nav-logo" aria-label="DealerGTM home">
         <img
           src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/dealergtm-2.png"
           alt="DealerGTM"
         >
+        <span id="nav-brand-name" style="font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:700;font-size:1.05rem;color:var(--brand-fg,#111111);letter-spacing:-0.01em;margin-left:0.6rem;white-space:nowrap;">DealerGTM</span>
       </a>
       <a href="https://www.motm.tech/" id="nav-motm-line" target="_blank" rel="noopener noreferrer">A brand under <strong>MOTM Technologies</strong></a>
     </div>
 
     <ul id="nav-links" role="list">
       <li class="nav-has-dropdown">
-        <a href="/services">
-          Solutions
+        <a href="services.html">
+          Services
           <svg class="nav-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </a>
         <ul class="nav-dropdown" role="list">
-          <li><a href="/services">All Solutions</a></li>
-          <li><a href="/services-distributor-identification">Distributor Identification</a></li>
-          <li><a href="/services-dealer-appointment">Dealer Appointment</a></li>
-          <li><a href="/services-channel-partner-search">Channel Partner Search</a></li>
-          <li><a href="/services-partner-due-diligence">Partner Due Diligence</a></li>
-          <li><a href="/services-territory-mapping">Territory Mapping</a></li>
-          <li><a href="/services-channel-onboarding-activation">Channel Onboarding &amp; Activation</a></li>
-          <li><a href="/services-distributor-performance-management">Distributor Performance Management</a></li>
+          <li><a href="services.html">All Solutions</a></li>
+          <li><a href="services-distributor-identification.html">Distributor Identification</a></li>
+          <li><a href="services-dealer-appointment.html">Dealer Appointment</a></li>
+          <li><a href="services-channel-partner-search.html">Channel Partner Search</a></li>
+          <li><a href="services-partner-due-diligence.html">Partner Due Diligence</a></li>
+          <li><a href="services-territory-mapping.html">Territory Mapping</a></li>
+          <li><a href="services-channel-onboarding-activation.html">Channel Onboarding &amp; Activation</a></li>
+          <li><a href="services-distributor-performance-management.html">Distributor Performance Management</a></li>
         </ul>
       </li>
       <li class="nav-has-dropdown">
-        <a href="/industries">
+        <a href="industries.html">
           Industries
           <svg class="nav-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </a>
         <ul class="nav-dropdown" role="list">
-          <li><a href="/industries">All Industries</a></li>
-          <li><a href="/industries-pumps-valves-fluid-handling">Pumps, Valves &amp; Fluid Handling</a></li>
-          <li><a href="/industries-industrial-automation-controls">Industrial Automation &amp; Controls</a></li>
-          <li><a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a></li>
-          <li><a href="/industries-electrical-electronics">Electrical &amp; Electronics</a></li>
-          <li><a href="/industries-precision-manufacturing-engineering">Precision Manufacturing &amp; Engineering</a></li>
-          <li><a href="/industries-packaging-processing-equipment">Packaging &amp; Processing Equipment</a></li>
+          <li><a href="industries.html">All Industries</a></li>
+          <li><a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a></li>
+          <li><a href="industries-industrial-automation-controls.html">Industrial Automation &amp; Controls</a></li>
+          <li><a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment</a></li>
+          <li><a href="industries-electrical-electronics.html">Electrical &amp; Electronics</a></li>
+          <li><a href="industries-precision-manufacturing-engineering.html">Precision Manufacturing &amp; Engineering</a></li>
+          <li><a href="industries-packaging-processing-equipment.html">Packaging &amp; Processing Equipment</a></li>
         </ul>
       </li>
       <li class="nav-has-dropdown">
-        <a href="/markets">
+        <a href="markets.html">
           Markets
           <svg class="nav-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </a>
         <ul class="nav-dropdown" role="list">
-          <li><a href="/markets">All Markets</a></li>
-          <li><a href="/markets-middle-east-gcc">Middle East &amp; GCC</a></li>
-          <li><a href="/markets-north-america">North America</a></li>
-          <li><a href="/markets-europe">Europe</a></li>
-          <li><a href="/markets-asia-pacific">Asia Pacific</a></li>
+          <li><a href="markets.html">All Markets</a></li>
+          <li><a href="markets-middle-east-gcc.html">Middle East &amp; GCC</a></li>
+          <li><a href="markets-north-america.html">North America</a></li>
+          <li><a href="markets-europe.html">Europe</a></li>
+          <li><a href="markets-asia-pacific.html">Asia Pacific</a></li>
         </ul>
       </li>
-      <li><a href="/how-it-works">How It Works</a></li>
-      <li><a href="/insights">Resources</a></li>
-      <li><a href="/case-studies">Case Studies</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/contact">Contact</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="insights.html">Resources</a></li>
+      <li><a href="case-studies.html">Case Studies</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
 
     <div id="nav-cta">
-      <a href="/contact">Build My Channel Network</a>
+      <a href="contact.html" data-contact-modal>Build My Channel Network</a>
     </div>
 
     <button id="nav-mobile-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile-menu">
@@ -1559,20 +115,20 @@
     <nav>
       <div class="nav-mobile-item">
         <button class="nav-mobile-parent-btn" aria-expanded="false">
-          Solutions
+          Services
           <svg class="nav-mobile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </button>
         <div class="nav-mobile-sub" role="list">
-          <a href="/services">All Solutions</a>
-          <a href="/services-distributor-identification">Distributor Identification</a>
-          <a href="/services-dealer-appointment">Dealer Appointment</a>
-          <a href="/services-channel-partner-search">Channel Partner Search</a>
-          <a href="/services-partner-due-diligence">Partner Due Diligence</a>
-          <a href="/services-territory-mapping">Territory Mapping</a>
-          <a href="/services-channel-onboarding-activation">Channel Onboarding &amp; Activation</a>
-          <a href="/services-distributor-performance-management">Distributor Performance Management</a>
+          <a href="services.html">All Solutions</a>
+          <a href="services-distributor-identification.html">Distributor Identification</a>
+          <a href="services-dealer-appointment.html">Dealer Appointment</a>
+          <a href="services-channel-partner-search.html">Channel Partner Search</a>
+          <a href="services-partner-due-diligence.html">Partner Due Diligence</a>
+          <a href="services-territory-mapping.html">Territory Mapping</a>
+          <a href="services-channel-onboarding-activation.html">Channel Onboarding &amp; Activation</a>
+          <a href="services-distributor-performance-management.html">Distributor Performance Management</a>
         </div>
       </div>
       <div class="nav-mobile-item">
@@ -1583,13 +139,13 @@
           </svg>
         </button>
         <div class="nav-mobile-sub" role="list">
-          <a href="/industries">All Industries</a>
-          <a href="/industries-pumps-valves-fluid-handling">Pumps, Valves &amp; Fluid Handling</a>
-          <a href="/industries-industrial-automation-controls">Industrial Automation &amp; Controls</a>
-          <a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a>
-          <a href="/industries-electrical-electronics">Electrical &amp; Electronics</a>
-          <a href="/industries-precision-manufacturing-engineering">Precision Manufacturing &amp; Engineering</a>
-          <a href="/industries-packaging-processing-equipment">Packaging &amp; Processing Equipment</a>
+          <a href="industries.html">All Industries</a>
+          <a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a>
+          <a href="industries-industrial-automation-controls.html">Industrial Automation &amp; Controls</a>
+          <a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment</a>
+          <a href="industries-electrical-electronics.html">Electrical &amp; Electronics</a>
+          <a href="industries-precision-manufacturing-engineering.html">Precision Manufacturing &amp; Engineering</a>
+          <a href="industries-packaging-processing-equipment.html">Packaging &amp; Processing Equipment</a>
         </div>
       </div>
       <div class="nav-mobile-item">
@@ -1600,30 +156,30 @@
           </svg>
         </button>
         <div class="nav-mobile-sub" role="list">
-          <a href="/markets">All Markets</a>
-          <a href="/markets-middle-east-gcc">Middle East &amp; GCC</a>
-          <a href="/markets-north-america">North America</a>
-          <a href="/markets-europe">Europe</a>
-          <a href="/markets-asia-pacific">Asia Pacific</a>
+          <a href="markets.html">All Markets</a>
+          <a href="markets-middle-east-gcc.html">Middle East &amp; GCC</a>
+          <a href="markets-north-america.html">North America</a>
+          <a href="markets-europe.html">Europe</a>
+          <a href="markets-asia-pacific.html">Asia Pacific</a>
         </div>
       </div>
       <div class="nav-mobile-item">
-        <a href="/how-it-works" class="nav-mobile-link">How It Works</a>
+        <a href="how-it-works.html" class="nav-mobile-link">How It Works</a>
       </div>
       <div class="nav-mobile-item">
-        <a href="/insights" class="nav-mobile-link">Resources</a>
+        <a href="insights.html" class="nav-mobile-link">Resources</a>
       </div>
       <div class="nav-mobile-item">
-        <a href="/case-studies" class="nav-mobile-link">Case Studies</a>
+        <a href="case-studies.html" class="nav-mobile-link">Case Studies</a>
       </div>
       <div class="nav-mobile-item">
-        <a href="/about" class="nav-mobile-link">About</a>
+        <a href="about.html" class="nav-mobile-link">About</a>
       </div>
       <div class="nav-mobile-item">
-        <a href="/contact" class="nav-mobile-link">Contact</a>
+        <a href="contact.html" class="nav-mobile-link">Contact</a>
       </div>
       <div class="nav-mobile-cta">
-        <a href="/contact">Build My Channel Network</a>
+        <a href="contact.html" data-contact-modal>Build My Channel Network</a>
       </div>
       <div style="margin-top:1rem;text-align:center;">
         <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-body,'Inter',system-ui,sans-serif);font-size:0.78rem;color:rgba(17,17,17,0.5);text-decoration:none;">A brand under <strong style="color:rgba(17,17,17,0.8);">MOTM Technologies</strong></a>
@@ -1694,74 +250,6 @@
 </nav>
 
   <a href="#main" class="skip-link">Skip to main content</a>
-
-  <!-- SHARED HEADER -->
-  <nav id="nav" role="navigation" aria-label="Main navigation">
-    <div class="container nav-inner">
-      <a href="/" class="nav-logo-link" aria-label="DealerGTM home">
-        <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/dealergtm-2.png" alt="DealerGTM">
-      </a>
-      <ul class="nav-links" role="list">
-        <li class="dropdown-parent" id="dd-services">
-          <button
-            aria-haspopup="true"
-            aria-expanded="false"
-            aria-controls="services-dropdown"
-            onclick="toggleDropdown('dd-services')"
-          >
-            <a href="/services" style="color:inherit;text-decoration:none;display:inline;">Services</a>
-            <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <ul class="nav-dropdown" id="services-dropdown" role="menu">
-            <li role="none"><a href="/services-distributor-identification" role="menuitem">Distributor Identification</a></li>
-            <li role="none"><a href="/services-dealer-appointment" role="menuitem">Dealer Appointment</a></li>
-            <li role="none"><a href="/services-channel-partner-search" role="menuitem">Channel Partner Search</a></li>
-            <li role="none"><a href="/services-partner-due-diligence" role="menuitem">Partner Due Diligence</a></li>
-            <li role="none"><a href="/services-territory-mapping" role="menuitem" aria-current="page">Territory Mapping</a></li>
-            <li role="none"><a href="/services-channel-onboarding-activation" role="menuitem">Channel Onboarding &amp; Activation</a></li>
-            <li role="none"><a href="/services-distributor-performance-management" role="menuitem">Distributor Performance Management</a></li>
-          </ul>
-        </li>
-        <li><a href="/who-we-serve">Who We Serve</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/insights">Insights</a></li>
-      </ul>
-      <a href="/contact" class="btn btn-primary nav-cta" style="font-size:0.85rem;padding:0.55rem 1.2rem;">Talk to Us</a>
-      <button class="nav-hamburger" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" onclick="toggleMobileNav()">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <!-- Mobile nav -->
-    <div class="nav-mobile-panel" id="mobile-nav" role="dialog" aria-label="Mobile navigation">
-      <ul>
-        <li>
-          <button onclick="toggleMobileSub(this)" aria-expanded="false">
-            Services
-            <svg style="display:inline;width:12px;height:12px;vertical-align:middle;margin-left:4px;" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <ul class="nav-mobile-sub" hidden>
-            <li><a href="/services">All Services</a></li>
-            <li><a href="/services-distributor-identification">Distributor Identification</a></li>
-            <li><a href="/services-dealer-appointment">Dealer Appointment</a></li>
-            <li><a href="/services-channel-partner-search">Channel Partner Search</a></li>
-            <li><a href="/services-partner-due-diligence">Partner Due Diligence</a></li>
-            <li><a href="/services-territory-mapping" aria-current="page">Territory Mapping</a></li>
-            <li><a href="/services-channel-onboarding-activation">Channel Onboarding &amp; Activation</a></li>
-            <li><a href="/services-distributor-performance-management">Distributor Performance Management</a></li>
-          </ul>
-        </li>
-        <li><a href="/who-we-serve">Who We Serve</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/insights">Insights</a></li>
-        <li><a href="/contact">Talk to Us</a></li>
-      </ul>
-      <div class="nav-mobile-cta">
-        <a href="/contact" class="btn btn-primary" style="width:100%;justify-content:center;">Talk to Us</a>
-      </div>
-    </div>
-  </nav>
 
   <main id="main" tabindex="-1">
     <!-- ── HERO ─────────────────────────────────────────────────── -->
@@ -1942,18 +430,56 @@
       </div>
     </section>
 
+    <!-- ── FAQ ───────────────────────────────────────────────── -->
+    <section class="section" id="tm-faq" aria-label="Frequently Asked Questions" style="background: var(--canvas);">
+      <div class="container">
+        <p class="kicker">FAQ</p>
+        <h2 class="display-lg" style="margin-bottom:2rem;">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <p class="faq-q">Do we need territory mapping before or after finding distributor candidates?</p>
+            <p class="faq-a">Ideally before. Mapping gives you a clear geographic and priority brief to search against, rather than sourcing candidates first and retrofitting territories around whoever you happen to find.</p>
+          </div>
+          <div class="faq-item reveal reveal-delay-1">
+            <p class="faq-q">Can this be used to review our existing territory structure?</p>
+            <p class="faq-a">Yes. It's commonly used to audit an existing network, comparing current partner coverage against where customers and opportunity actually sit, and surfacing whitespace or overlap.</p>
+          </div>
+          <div class="faq-item reveal reveal-delay-2">
+            <p class="faq-q">How detailed does this get — country level, or more granular?</p>
+            <p class="faq-a">It depends on the market and your product. In some regions, country-level segmentation is sufficient; in dense or high-value markets, we go more granular based on customer clusters and industry concentration.</p>
+          </div>
+          <div class="faq-item reveal reveal-delay-3">
+            <p class="faq-q">What happens with whitespace once it's identified?</p>
+            <p class="faq-a">Whitespace findings typically feed directly into a subsequent Distributor Identification, Dealer Appointment or Channel Partner Search project to actually fill the gap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Do we need territory mapping before or after finding distributor candidates?", "acceptedAnswer": { "@type": "Answer", "text": "Ideally before. Mapping gives you a clear geographic and priority brief to search against, rather than sourcing candidates first and retrofitting territories around whoever you happen to find." } },
+        { "@type": "Question", "name": "Can this be used to review our existing territory structure?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It's commonly used to audit an existing network, comparing current partner coverage against where customers and opportunity actually sit, and surfacing whitespace or overlap." } },
+        { "@type": "Question", "name": "How detailed does this get — country level, or more granular?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the market and your product. In some regions, country-level segmentation is sufficient; in dense or high-value markets, we go more granular based on customer clusters and industry concentration." } },
+        { "@type": "Question", "name": "What happens with whitespace once it's identified?", "acceptedAnswer": { "@type": "Answer", "text": "Whitespace findings typically feed directly into a subsequent Distributor Identification, Dealer Appointment or Channel Partner Search project to actually fill the gap." } }
+      ]
+    }
+    </script>
+
     <!-- ── CTA BAND ───────────────────────────────────────────────── -->
     <section class="section section-dark" id="tm-cta" aria-labelledby="cta-heading">
       <div class="cta-bg-deco" aria-hidden="true"></div>
       <div class="container">
         <div class="cta-band-grid">
           <div class="cta-band-text reveal">
-            <h2 id="cta-heading">Define Your Territory Before<br>You <span class="accent-word">Define Your Partner</span></h2>
+            <h2 id="cta-heading">Map My Growth Territories</h2>
             <p>Whether you are entering a new market, restructuring an existing channel, or appointing your first partner in a region, the territory question needs to be answered before sourcing begins. Talk to DealerGTM about grounding your territory decisions in data.</p>
           </div>
           <div class="cta-band-actions reveal reveal-delay-1">
-            <a href="/contact" class="btn btn-primary">Talk to Us</a>
-            <a href="/services" class="btn btn-ghost-white">All Services</a>
+            <a href="contact.html" class="btn btn-primary" data-contact-modal>Map My Growth Territories</a>
+            <a href="services.html" class="btn btn-ghost-white">All Services</a>
           </div>
         </div>
       </div>
@@ -2030,49 +556,6 @@
       </div>
     </section>
   </main>
-
-  <!-- SHARED FOOTER -->
-  <footer role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/dealergtm-2.png" alt="DealerGTM">
-          <p>Channel Systems That Turn Partner Coverage Into Commercial Performance. Built for manufacturers who compete through their channel.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="/services-distributor-identification">Distributor Identification</a></li>
-            <li><a href="/services-dealer-appointment">Dealer Appointment</a></li>
-            <li><a href="/services-channel-partner-search">Channel Partner Search</a></li>
-            <li><a href="/services-partner-due-diligence">Partner Due Diligence</a></li>
-            <li><a href="/services-territory-mapping">Territory Mapping</a></li>
-            <li><a href="/services-channel-onboarding-activation">Channel Onboarding</a></li>
-            <li><a href="/services-distributor-performance-management">Performance Management</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="/who-we-serve">Who We Serve</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/insights">Insights</a></li>
-            <li><a href="/contact">Talk to Us</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Contact</h4>
-          <ul>
-            <li><a href="mailto:hello@motm.tech">hello@motm.tech</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2025 DealerGTM. All rights reserved.</p>
-        <p style="font-size:0.75rem;color:rgba(255,255,255,0.22);">Channel development services for B2B manufacturers.</p>
-      </div>
-    </div>
-  </footer>
 
   <script>
     const PROJECT_ID = "dealergtm-2";
@@ -2218,199 +701,10 @@
     });
   </script>
 <footer id="footer">
-  <style>
-    #footer {
-      background: #111111;
-      color: rgba(255, 255, 255, 0.75);
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      padding: 4rem 2rem 2rem;
-      margin-top: auto;
-    }
-
-    #footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    #footer-top {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      gap: 3rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    #footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    #footer-logo {
-      display: inline-block;
-      height: 36px;
-    }
-
-    #footer-logo img {
-      height: 36px;
-      width: auto;
-      max-width: 160px;
-      object-fit: contain;
-      display: block;
-      filter: brightness(0) invert(1);
-      opacity: 0.9;
-    }
-
-    #footer-tagline {
-      font-size: 0.875rem;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.55);
-      max-width: 260px;
-    }
-
-    #footer-contact-list {
-      list-style: none;
-      margin: 0.5rem 0 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    #footer-contact-list li a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.84rem;
-      color: rgba(255, 255, 255, 0.55);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    #footer-contact-list li a:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-contact-list li a svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      opacity: 0.6;
-    }
-
-    .footer-col-heading {
-      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.35);
-      margin: 0 0 1rem;
-    }
-
-    .footer-col-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .footer-col-links li a {
-      font-size: 0.875rem;
-      color: rgba(255, 255, 255, 0.65);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      line-height: 1.4;
-    }
-
-    .footer-col-links li a:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-bottom {
-      padding-top: 1.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    #footer-copyright {
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.3);
-    }
-
-    #footer-accent-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    #footer-accent-bar span {
-      display: block;
-      height: 3px;
-      border-radius: 2px;
-      background: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-accent-bar span:nth-child(1) { width: 24px; opacity: 1; }
-    #footer-accent-bar span:nth-child(2) { width: 14px; opacity: 0.55; }
-    #footer-accent-bar span:nth-child(3) { width: 8px; opacity: 0.28; }
-
-    @media (max-width: 960px) {
-      #footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 2.5rem;
-      }
-
-      #footer-brand {
-        grid-column: 1 / -1;
-      }
-
-      #footer-tagline {
-        max-width: 100%;
-      }
-    }
-
-    @media (max-width: 560px) {
-      #footer {
-        padding: 3rem 1.25rem 1.75rem;
-      }
-
-      #footer-top {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      #footer-brand {
-        grid-column: auto;
-      }
-
-      #footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.75rem;
-      }
-    }
-
-    #footer-motm-line {
-      display: inline-block;
-      margin-top: 0.25rem;
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.45);
-      text-decoration: none;
-    }
-    #footer-motm-line strong { color: rgba(255, 255, 255, 0.78); font-weight: 600; }
-    #footer-motm-line:hover, #footer-motm-line:hover strong { color: var(--brand-accent, #cd3e2d); }
-  </style>
-
   <div id="footer-inner">
     <div id="footer-top">
       <div id="footer-brand">
-        <a href="/" id="footer-logo" aria-label="DealerGTM home">
+        <a href="index.html" id="footer-logo" aria-label="DealerGTM home">
           <img
             src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/dealergtm-2.png"
             alt="DealerGTM"
@@ -2437,35 +731,35 @@
       </div>
 
       <div>
-        <p class="footer-col-heading">Solutions</p>
+        <p class="footer-col-heading">Services</p>
         <ul class="footer-col-links">
-          <li><a href="/services-distributor-identification">Distributor Identification</a></li>
-          <li><a href="/services-dealer-appointment">Dealer Appointment</a></li>
-          <li><a href="/services-channel-partner-search">Channel Partner Search</a></li>
-          <li><a href="/services-partner-due-diligence">Partner Due Diligence</a></li>
+          <li><a href="services-distributor-identification.html">Distributor Identification</a></li>
+          <li><a href="services-dealer-appointment.html">Dealer Appointment</a></li>
+          <li><a href="services-channel-partner-search.html">Channel Partner Search</a></li>
+          <li><a href="services-partner-due-diligence.html">Partner Due Diligence</a></li>
         </ul>
       </div>
 
       <div>
         <p class="footer-col-heading">More Solutions</p>
         <ul class="footer-col-links">
-          <li><a href="/services-territory-mapping">Territory Mapping</a></li>
-          <li><a href="/services-channel-onboarding-activation">Onboarding &amp; Activation</a></li>
-          <li><a href="/services-distributor-performance-management">Performance Management</a></li>
-          <li><a href="/how-it-works">How It Works</a></li>
-          <li><a href="/services">All Solutions</a></li>
+          <li><a href="services-territory-mapping.html">Territory Mapping</a></li>
+          <li><a href="services-channel-onboarding-activation.html">Onboarding &amp; Activation</a></li>
+          <li><a href="services-distributor-performance-management.html">Performance Management</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="services.html">All Solutions</a></li>
         </ul>
       </div>
 
       <div>
         <p class="footer-col-heading">Company</p>
         <ul class="footer-col-links">
-          <li><a href="/industries">Industries</a></li>
-          <li><a href="/markets">Markets</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/insights">Resources</a></li>
-          <li><a href="/case-studies">Case Studies</a></li>
-          <li><a href="/contact">Contact</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="markets.html">Markets</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="insights.html">Resources</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -2487,5 +781,69 @@
     })();
   </script>
 </footer>
+<div id="contact-modal-overlay" class="contact-modal-overlay" hidden>
+  <div class="contact-modal-dialog" role="dialog" aria-modal="true" aria-label="Contact form">
+    <button type="button" class="contact-modal-close" aria-label="Close">&times;</button>
+    <div class="contact-modal-body" id="contact-modal-body"></div>
+  </div>
+</div>
+<script>
+  (function () {
+    var overlay = document.getElementById('contact-modal-overlay');
+    var body = document.getElementById('contact-modal-body');
+    var closeBtn = overlay ? overlay.querySelector('.contact-modal-close') : null;
+    var formEl = document.getElementById('contact-form');
+    var contactSection = formEl ? formEl.closest('section') : null;
+    if (!overlay || !body || !contactSection) return;
+
+    var originalParent = contactSection.parentNode;
+    var originalNextSibling = contactSection.nextSibling;
+    var isOpen = false;
+    var lastFocused = null;
+
+    function openModal() {
+      if (isOpen) return;
+      isOpen = true;
+      var mobileMenu = document.getElementById('nav-mobile-menu');
+      var mobileToggle = document.getElementById('nav-mobile-toggle');
+      if (mobileMenu && mobileToggle && mobileMenu.classList.contains('open')) {
+        mobileToggle.click();
+      }
+      body.appendChild(contactSection);
+      overlay.hidden = false;
+      document.body.classList.add('contact-modal-open');
+      lastFocused = document.activeElement;
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      if (!isOpen) return;
+      isOpen = false;
+      overlay.hidden = true;
+      document.body.classList.remove('contact-modal-open');
+      if (originalNextSibling) {
+        originalParent.insertBefore(contactSection, originalNextSibling);
+      } else {
+        originalParent.appendChild(contactSection);
+      }
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) closeModal();
+    });
+
+    document.querySelectorAll('a[href="contact.html"][data-contact-modal]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal();
+      });
+    });
+  })();
+</script>
 </body>
 </html>

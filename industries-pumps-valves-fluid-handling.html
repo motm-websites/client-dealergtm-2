@@ -1,114 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="page-industries-pumps-valves-fluid-handling">
 <head>
-<style id="hero-lock">
-@media (prefers-reduced-motion: reduce) {
-
-      .page-hero-bg { animation: none; }
-}
-
-@media (max-width: 640px) {
-
-      .page-hero { min-height: 100svh; }
-
-      .page-hero h1 { font-size: clamp(1.9rem, 7vw, 2.5rem); }
-}
-
-
-
-    /* ─── HERO ───────────────────────────────────────────────────────────── */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding-top: calc(var(--header-h) + clamp(3rem, 6vw, 5rem));
-      padding-bottom: clamp(4rem, 7vw, 7rem);
-      overflow: hidden;
-    }
-
-
-    .page-hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.2rem, 5vw, 3.75rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      color: #ffffff;
-      margin-bottom: 1.75rem;
-      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
-    }
-
-
-    .page-hero h1 .accent-word {
-      color: var(--brand-accent);
-    }
-
-
-    .page-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/hero-channel-systems.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.03);
-      animation: heroZoom 22s ease-in-out infinite alternate;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(105deg, rgba(10,10,14,0.82) 0%, rgba(10,10,14,0.58) 55%, rgba(10,10,14,0.32) 100%),
-        linear-gradient(to top, rgba(10,10,14,0.6) 0%, transparent 45%);
-    }
-
-
-    .page-hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-    }
-
-
-    .page-hero-inner {
-      max-width: 780px;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      padding: 0.35rem 0.9rem;
-      border: 1px solid rgba(205,62,45,0.5);
-      border-radius: 2px;
-      background: rgba(205,62,45,0.08);
-    }
-
-
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-    }
-
-@keyframes heroZoom {
-      from { transform: scale(1.03); }
-      to   { transform: scale(1.08); }
-    }
-</style>
-
-<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
-
   <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="assets/favicon-motm.png">
+  <link rel="stylesheet" href="assets/style.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pumps, Valves &amp; Fluid Handling | DealerGTM Industries</title>
   <meta name="description" content="DealerGTM builds distributor networks for pumps, valves and fluid-handling equipment around application expertise, existing industrial customer relationships, and long-term after-sales support — not commodity dealer models.">
@@ -124,639 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    /* ─── BRAND TOKENS ─────────────────────────────────────────────── */
-    :root {
-      --brand-bg: #ffffff;
-      --brand-fg: #111111;
-      --brand-accent: #cd3e2d;
-      --brand-accent-2: #942d20;
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-body: 'Inter', system-ui, sans-serif;
 
-      /* extended palette */
-      --canvas: #f9f8f7;
-      --canvas-alt: #f2f0ee;
-      --panel: #ffffff;
-      --panel-raised: #f6f5f3;
-      --border: rgba(17,17,17,.10);
-      --border-strong: rgba(17,17,17,.18);
-      --text-secondary: #5a5855;
-      --text-tertiary: #8a8784;
-      --accent-muted: rgba(205,62,45,.10);
-      --accent-muted-strong: rgba(205,62,45,.18);
-      --shadow-sm: 0 1px 4px rgba(17,17,17,.06), 0 2px 8px rgba(17,17,17,.04);
-      --shadow-md: 0 4px 16px rgba(17,17,17,.08), 0 1px 4px rgba(17,17,17,.04);
-      --shadow-lg: 0 12px 40px rgba(17,17,17,.10), 0 4px 12px rgba(17,17,17,.06);
-      --ease-out: cubic-bezier(.22,.68,0,1.2);
-      --ease-in-out: cubic-bezier(.4,0,.2,1);
-      --radius: 6px;
-      --radius-lg: 12px;
-      --container: 1200px;
-      --header-h: 72px;
-    }
-
-    /* ─── RESET & BASE ─────────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { overflow-x: clip; scroll-behavior: smooth; }
-    body {
-      overflow-x: clip;
-      background: var(--brand-bg);
-      color: var(--brand-fg);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    img, svg, video { max-width: 100%; height: auto; display: block; }
-    a { color: inherit; text-decoration: none; }
-    ul, ol { list-style: none; }
-    button { cursor: pointer; border: none; background: none; font: inherit; }
-
-    /* ─── TYPOGRAPHY ───────────────────────────────────────────────── */
-    .display-xl {
-      font-family: var(--font-display);
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -.02em;
-    }
-    .display-lg {
-      font-family: var(--font-display);
-      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -.018em;
-    }
-    .display-md {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-      font-weight: 600;
-      line-height: 1.22;
-      letter-spacing: -.012em;
-    }
-    .section-kicker {
-      font-family: var(--font-body);
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      display: inline-block;
-      margin-bottom: .75rem;
-    }
-    .section-intro {
-      font-size: 1.08rem;
-      color: var(--text-secondary);
-      max-width: 62ch;
-      line-height: 1.7;
-    }
-    .accent-word { color: var(--brand-accent); }
-
-    /* ─── LAYOUT UTILITIES ─────────────────────────────────────────── */
-    .container {
-      width: min(100%, var(--container));
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 5vw, 2.5rem);
-    }
-    .section-pad { padding-block: clamp(4rem, 8vw, 7rem); }
-    .section-pad-sm { padding-block: clamp(2.5rem, 5vw, 4rem); }
-
-    /* ─── SKIP LINK ─────────────────────────────────────────────────── */
-    .skip-link {
-      position: absolute; left: 1rem; top: -3rem; z-index: 9999;
-      background: var(--brand-accent); color: #fff;
-      padding: .5rem 1rem; border-radius: var(--radius);
-      font-weight: 600; font-size: .875rem;
-      transition: top .2s;
-    }
-    .skip-link:focus { top: 1rem; }
-
-    /* ─── BUTTONS ───────────────────────────────────────────────────── */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: .5rem;
-      font-family: var(--font-body);
-      font-size: .9rem;
-      font-weight: 600;
-      padding: .75rem 1.6rem;
-      border-radius: var(--radius);
-      transition: background .22s var(--ease-in-out), color .22s, border-color .22s, box-shadow .22s, transform .18s var(--ease-out);
-      text-shadow: none;
-      white-space: nowrap;
-    }
-    .btn:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
-    .btn:active { transform: scale(.97); }
-    @media (pointer: coarse) { .btn { min-height: 44px; } }
-
-    .btn-primary {
-      background: var(--brand-accent);
-      color: #fff;
-      box-shadow: 0 2px 12px rgba(205,62,45,.28);
-    }
-    .btn-primary:hover {
-      background: var(--brand-accent-2);
-      box-shadow: 0 4px 20px rgba(205,62,45,.38);
-      transform: translateY(-1px);
-    }
-    .btn-ghost {
-      background: transparent;
-      color: var(--brand-fg);
-      border: 1.5px solid var(--border-strong);
-    }
-    .btn-ghost:hover {
-      border-color: var(--brand-accent);
-      color: var(--brand-accent);
-      background: var(--accent-muted);
-    }
-    .btn-ghost-white {
-      background: transparent;
-      color: #fff;
-      border: 1.5px solid rgba(255,255,255,.45);
-    }
-    .btn-ghost-white:hover {
-      border-color: #fff;
-      background: rgba(255,255,255,.12);
-    }
-
-    /* ─── HERO ──────────────────────────────────────────────────────── */
-    .page-hero {
-      position: relative;
-      min-height: calc(100svh - var(--header-h));
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      overflow: hidden;
-      padding-top: calc(var(--header-h) + 3rem);
-      padding-bottom: 5rem;
-      background: #1a1714;
-    }
-    .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('assets/hero-territory-mapping.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
-    }
-    .page-hero.loaded .page-hero-bg { transform: scale(1); }
-    .page-hero-scrim {
-      position: absolute; inset: 0; z-index: 1;
-      background:
-        linear-gradient(110deg, rgba(15,12,10,.82) 0%, rgba(15,12,10,.55) 50%, rgba(15,12,10,.30) 100%),
-        linear-gradient(to bottom, rgba(15,12,10,.15) 0%, rgba(15,12,10,.50) 100%);
-    }
-    .page-hero-content {
-      position: relative; z-index: 2;
-      display: flex;
-      align-items: flex-start;
-    }
-    .page-hero-inner { max-width: 680px; }
-    .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.6);
-      margin-bottom: 1.1rem;
-    }
-    .page-hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -.022em;
-      color: #fff;
-      text-shadow: 0 2px 24px rgba(10,8,6,.5);
-      margin-bottom: 1.5rem;
-    }
-    .page-hero-body {
-      display: flex;
-      flex-direction: column;
-      gap: .85rem;
-      margin-bottom: 2rem;
-      max-width: 60ch;
-    }
-    .page-hero-body p {
-      font-size: 1rem;
-      line-height: 1.7;
-      color: rgba(255,255,255,.78);
-      text-shadow: 0 1px 6px rgba(10,8,6,.45);
-    }
-    .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-
-    /* hero stat row */
-    .hero-stat-row {
-      position: relative; z-index: 2;
-      border-top: 1px solid rgba(255,255,255,.12);
-      margin-top: auto;
-      padding-top: 1.75rem;
-    }
-    .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
-    .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
-    .hero-stat-value {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1;
-    }
-    .hero-stat-label {
-      font-size: .72rem;
-      font-weight: 600;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.5);
-    }
-
-    /* ─── MARQUEE ───────────────────────────────────────────────────── */
-    .marquee-band {
-      background: var(--brand-fg);
-      overflow: hidden;
-      padding-block: .9rem;
-      border-bottom: 1px solid rgba(255,255,255,.06);
-    }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee-scroll 32s linear infinite;
-      gap: 0;
-    }
-    .marquee-inner {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
-      padding-inline: 1.25rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .marquee-item {
-      font-size: .72rem;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.45);
-    }
-    .marquee-dot {
-      width: 4px; height: 4px;
-      background: var(--brand-accent);
-      border-radius: 50%;
-      flex-shrink: 0;
-      opacity: .7;
-    }
-    @keyframes marquee-scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .marquee-track { animation: none; }
-    }
-
-    /* ─── PROBLEM SECTION ───────────────────────────────────────────── */
-    #pv-problem {
-      background: var(--canvas);
-      border-bottom: 1px solid var(--border);
-    }
-    .problem-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      max-width: 780px;
-    }
-    .problem-heading-group { display: flex; flex-direction: column; gap: .5rem; }
-    .problem-body { display: flex; flex-direction: column; gap: 1.1rem; }
-    .problem-body p {
-      font-size: 1.02rem;
-      line-height: 1.75;
-      color: var(--text-secondary);
-    }
-    .problem-body p:first-child {
-      font-size: 1.08rem;
-      color: var(--brand-fg);
-      font-weight: 500;
-    }
-
-    /* ─── APPROACH SECTION ──────────────────────────────────────────── */
-    #pv-approach { background: var(--brand-bg); }
-    .split-band {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: stretch;
-    }
-    .split-image-col {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      min-height: 320px;
-      align-self: stretch;
-    }
-    .split-image-col img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .split-image-accent {
-      position: absolute;
-      bottom: 1.25rem;
-      left: 1.25rem;
-      background: var(--brand-accent);
-      color: #fff;
-      font-size: .68rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: .4rem .9rem;
-      border-radius: 4px;
-    }
-    .split-content-col { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
-    .approach-body { display: flex; flex-direction: column; gap: 1rem; }
-    .approach-body p { font-size: 1rem; line-height: 1.75; color: var(--text-secondary); }
-    .approach-body p:first-child { color: var(--brand-fg); font-weight: 500; }
-    .approach-body a { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
-    .approach-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
-    .approach-tag {
-      font-size: .72rem;
-      font-weight: 600;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      background: var(--accent-muted);
-      border: 1px solid var(--accent-muted-strong);
-      padding: .35rem .85rem;
-      border-radius: 100px;
-    }
-    a.approach-tag { transition: background .2s, color .2s; }
-    a.approach-tag:hover { background: var(--brand-accent); color: #fff; }
-
-    @media (max-width: 860px) {
-      .split-band { grid-template-columns: 1fr; gap: 2rem; }
-      .split-image-col { min-height: 240px; }
-    }
-
-    /* ─── DELIVERABLES ──────────────────────────────────────────────── */
-    #pv-segments { background: var(--canvas); }
-    #pv-screening { background: var(--brand-bg); }
-    .deliverables-header { max-width: 640px; margin-bottom: 3rem; }
-    .deliverables-header p {
-      font-size: 1.04rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-top: .75rem;
-    }
-    .deliverables-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: 1.25rem;
-    }
-    .deliverable-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      box-shadow: var(--shadow-sm);
-      transition: box-shadow .25s var(--ease-in-out), border-color .25s, transform .25s var(--ease-out);
-      position: relative;
-      overflow: hidden;
-    }
-    .deliverable-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--brand-accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .35s var(--ease-out);
-      border-radius: 0 0 2px 2px;
-    }
-    .deliverable-card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: var(--brand-accent);
-      transform: translateY(-2px);
-    }
-    .deliverable-card:hover::before { transform: scaleX(1); }
-    .deliverable-number {
-      font-family: var(--font-display);
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      color: var(--brand-accent);
-      text-transform: uppercase;
-      margin-bottom: .6rem;
-    }
-    .deliverable-title {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--brand-fg);
-      margin-bottom: .6rem;
-      line-height: 1.3;
-    }
-    .deliverable-text {
-      font-size: .9rem;
-      line-height: 1.7;
-      color: var(--text-secondary);
-    }
-
-    /* ─── CTA BAND ──────────────────────────────────────────────────── */
-    #pv-cta {
-      background: var(--brand-fg);
-      position: relative;
-      overflow: hidden;
-    }
-    #pv-cta::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 80% 120% at 80% 50%, rgba(205,62,45,.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .cta-band-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1.5rem;
-      position: relative; z-index: 1;
-      max-width: 720px;
-    }
-    .cta-band-inner h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.1;
-      letter-spacing: -.018em;
-    }
-    .cta-band-inner p {
-      font-size: 1.02rem;
-      line-height: 1.72;
-      color: rgba(255,255,255,.65);
-      max-width: 60ch;
-    }
-
-    /* ─── FAQ ───────────────────────────────────────────────────────── */
-    #pv-faq { background: var(--canvas); }
-    .faq-list { display: flex; flex-direction: column; gap: 0; max-width: 780px; }
-    .faq-item { border-bottom: 1px solid var(--border); padding-block: 1.5rem; }
-    .faq-item:first-child { border-top: 1px solid var(--border); }
-    .faq-q {
-      font-family: var(--font-display);
-      font-size: 1.0625rem;
-      font-weight: 600;
-      color: var(--brand-fg);
-      margin-bottom: 0.6rem;
-    }
-    .faq-a { font-size: 0.9375rem; color: var(--text-secondary); line-height: 1.7; }
-
-    /* ─── CONTACT FORM ──────────────────────────────────────────────── */
-    #contact-form-section { background: var(--canvas-alt); border-top: 1px solid var(--border); }
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 5rem;
-      align-items: start;
-    }
-    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
-    .contact-info h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3vw, 2rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -.015em;
-    }
-    .contact-info p { font-size: .95rem; color: var(--text-secondary); line-height: 1.7; }
-    .contact-detail {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      font-size: .9rem;
-      color: var(--brand-fg);
-      font-weight: 500;
-    }
-    .contact-detail-icon {
-      width: 36px; height: 36px;
-      background: var(--accent-muted);
-      border: 1px solid var(--accent-muted-strong);
-      border-radius: var(--radius);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .contact-detail-icon svg { width: 16px; height: 16px; stroke: var(--brand-accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .contact-form-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.75rem, 4vw, 2.75rem);
-      box-shadow: var(--shadow-md);
-    }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-group { display: flex; flex-direction: column; gap: .4rem; }
-    .form-group.full { grid-column: 1 / -1; }
-    .form-group label {
-      font-size: .8rem;
-      font-weight: 600;
-      letter-spacing: .04em;
-      color: var(--brand-fg);
-      text-transform: uppercase;
-    }
-    .form-group input,
-    .form-group textarea {
-      font-family: var(--font-body);
-      font-size: .9rem;
-      color: var(--brand-fg);
-      background: var(--canvas);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: .7rem 1rem;
-      width: 100%;
-      transition: border-color .2s, box-shadow .2s;
-      line-height: 1.5;
-      resize: vertical;
-    }
-    .form-group input:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--brand-accent);
-      box-shadow: 0 0 0 3px rgba(205,62,45,.12);
-    }
-    .form-group textarea { min-height: 110px; }
-    .form-submit { margin-top: 1.25rem; }
-    .form-status {
-      margin-top: 1rem;
-      font-size: .88rem;
-      font-weight: 500;
-      border-radius: var(--radius);
-      padding: .75rem 1rem;
-      display: none;
-    }
-    .form-status.success { background: #edfaf2; color: #1a6b3c; border: 1px solid #a3dfbe; display: block; }
-    .form-status.error { background: #fef2f1; color: #8b1e14; border: 1px solid #f5bfba; display: block; }
-
-    @media (max-width: 860px) {
-      .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-      .form-row { grid-template-columns: 1fr; }
-    }
-
-    /* ─── ENTRANCE ANIMATIONS ───────────────────────────────────────── */
-    @media (prefers-reduced-motion: no-preference) {
-      .reveal {
-        opacity: 0;
-        transform: translateY(22px);
-        transition: opacity .6s var(--ease-in-out), transform .6s var(--ease-out);
-      }
-      .reveal.in {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .reveal-delay-1 { transition-delay: .08s; }
-      .reveal-delay-2 { transition-delay: .16s; }
-      .reveal-delay-3 { transition-delay: .24s; }
-      .reveal-delay-4 { transition-delay: .32s; }
-      .reveal-delay-5 { transition-delay: .40s; }
-      .reveal.in.reveal-delay-1 { transition-delay: .08s; }
-      .reveal.in.reveal-delay-2 { transition-delay: .16s; }
-      .reveal.in.reveal-delay-3 { transition-delay: .24s; }
-      .reveal.in.reveal-delay-4 { transition-delay: .32s; }
-      .reveal.in.reveal-delay-5 { transition-delay: .40s; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-    }
-
-    /* ─── DIVIDER LINE ───────────────────────────────────────────────── */
-    .section-divider {
-      width: 100%;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* ─── BACKGROUND ENVIRONMENT LAYER ─────────────────────────────── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(205,62,45,.035) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 50% at 0% 100%, rgba(205,62,45,.025) 0%, transparent 70%);
-      animation: env-pulse 60s ease-in-out infinite;
-    }
-    @keyframes env-pulse {
-      0%, 100% { opacity: .7; }
-      50% { opacity: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      body::before { animation: none; }
-    }
-    main, section, .container { position: relative; z-index: 1; }
-  </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 </head>
 <body>
 <a
@@ -767,506 +30,79 @@
   rel="noopener noreferrer"
   aria-label="Book a call with DealerGTM"
 >Book a Call</a>
-<style>
-  #sticky-book-call {
-    position: fixed;
-    right: clamp(1rem, 3vw, 2rem);
-    bottom: clamp(1rem, 3vw, 2rem);
-    z-index: 1200;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.24);
-  }
-  @media (max-width: 640px) {
-    #sticky-book-call {
-      padding: 0.7rem 1.1rem;
-      font-size: 0.82rem;
-      right: 1rem;
-      bottom: 1rem;
-    }
-  }
-</style>
 <nav id="nav">
-  <style>
-    #nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background: var(--brand-bg, #ffffff);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-    }
-
-    #nav.scrolled {
-      border-color: rgba(17, 17, 17, 0.08);
-      box-shadow: 0 2px 20px rgba(17, 17, 17, 0.06);
-    }
-
-    #nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-    }
-
-    #nav-logo {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-      text-decoration: none;
-      height: 40px;
-    }
-
-    #nav-logo img {
-      height: 40px;
-      width: auto;
-      max-width: 180px;
-      object-fit: contain;
-      display: block;
-    }
-
-    #nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    #nav-links > li {
-      position: relative;
-    }
-
-    #nav-links > li > a,
-    #nav-links > li > button {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.5rem 0.75rem;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      background: none;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: color 0.2s ease, background 0.2s ease;
-      white-space: nowrap;
-      line-height: 1;
-    }
-
-    #nav-links > li > a:hover,
-    #nav-links > li > button:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    #nav-links > li > a.active,
-    #nav-links > li > button.active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-dropdown-arrow {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-    }
-
-    .nav-has-dropdown:hover .nav-dropdown-arrow,
-    .nav-has-dropdown.open .nav-dropdown-arrow {
-      transform: rotate(180deg);
-    }
-
-    .nav-dropdown {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      min-width: 260px;
-      background: var(--brand-bg, #ffffff);
-      border: 1px solid rgba(17, 17, 17, 0.08);
-      border-radius: 10px;
-      box-shadow: 0 8px 32px rgba(17, 17, 17, 0.1), 0 2px 8px rgba(17, 17, 17, 0.06);
-      padding: 0.5rem;
-      list-style: none;
-      margin: 0;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-6px);
-      transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
-      pointer-events: none;
-    }
-
-    .nav-has-dropdown:hover .nav-dropdown,
-    .nav-has-dropdown.open .nav-dropdown {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .nav-dropdown li a {
-      display: block;
-      padding: 0.55rem 0.9rem;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 0.84rem;
-      font-weight: 450;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 6px;
-      transition: color 0.2s ease, background 0.2s ease;
-      line-height: 1.4;
-    }
-
-    .nav-dropdown li a:hover {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    .nav-dropdown li a.active {
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205, 62, 45, 0.06);
-    }
-
-    #nav-cta {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    #nav-cta a {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.55rem 1.25rem;
-      background: var(--brand-accent, #cd3e2d);
-      color: #ffffff;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 0.875rem;
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 7px;
-      transition: background 0.2s ease, transform 0.15s ease;
-      white-space: nowrap;
-    }
-
-    #nav-cta a:hover {
-      background: var(--brand-accent-2, #942d20);
-      transform: translateY(-1px);
-    }
-
-    #nav-mobile-toggle {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      border-radius: 6px;
-      color: var(--brand-fg, #111111);
-      transition: background 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    #nav-mobile-toggle:hover {
-      background: rgba(17, 17, 17, 0.06);
-    }
-
-    #nav-mobile-toggle svg {
-      width: 22px;
-      height: 22px;
-      display: block;
-    }
-
-    #nav-mobile-menu {
-      display: none;
-      position: fixed;
-      top: 68px;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--brand-bg, #ffffff);
-      overflow-y: auto;
-      padding: 1rem 1.5rem 2rem;
-      border-top: 1px solid rgba(17, 17, 17, 0.08);
-      z-index: 999;
-    }
-
-    #nav-mobile-menu.open {
-      display: block;
-    }
-
-    .nav-mobile-item {
-      border-bottom: 1px solid rgba(17, 17, 17, 0.06);
-    }
-
-    .nav-mobile-item:last-child {
-      border-bottom: none;
-    }
-
-    .nav-mobile-link,
-    .nav-mobile-parent-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.875rem 0;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      width: 100%;
-      text-align: left;
-      transition: color 0.2s ease;
-    }
-
-    .nav-mobile-link:hover,
-    .nav-mobile-parent-link:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-mobile-link.active,
-    .nav-mobile-parent-link.active {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-mobile-parent-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 0.875rem 0;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      background: none;
-      border: none;
-      cursor: pointer;
-      text-align: left;
-      transition: color 0.2s ease;
-    }
-
-    .nav-mobile-parent-btn:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    .nav-mobile-arrow {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-      color: currentColor;
-    }
-
-    .nav-mobile-item.open .nav-mobile-arrow {
-      transform: rotate(180deg);
-    }
-
-    .nav-mobile-sub {
-      display: none;
-      padding: 0 0 0.5rem 1rem;
-    }
-
-    .nav-mobile-item.open .nav-mobile-sub {
-      display: block;
-    }
-
-    .nav-mobile-sub a {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 0;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 0.9rem;
-      font-weight: 450;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      opacity: 0.8;
-    }
-
-    .nav-mobile-sub a::before {
-      content: '';
-      display: block;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--brand-accent, #cd3e2d);
-      flex-shrink: 0;
-      opacity: 0.6;
-    }
-
-    .nav-mobile-sub a:hover {
-      color: var(--brand-accent, #cd3e2d);
-      opacity: 1;
-    }
-
-    .nav-mobile-sub a.active {
-      color: var(--brand-accent, #cd3e2d);
-      opacity: 1;
-    }
-
-    .nav-mobile-cta {
-      margin-top: 1.25rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(17, 17, 17, 0.08);
-    }
-
-    .nav-mobile-cta a {
-      display: block;
-      text-align: center;
-      padding: 0.875rem 1.5rem;
-      background: var(--brand-accent, #cd3e2d);
-      color: #ffffff;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 8px;
-      transition: background 0.2s ease;
-    }
-
-    .nav-mobile-cta a:hover {
-      background: var(--brand-accent-2, #942d20);
-    }
-
-    @media (max-width: 900px) {
-      #nav-links,
-      #nav-cta {
-        display: none;
-      }
-
-      #nav-mobile-toggle {
-        display: flex;
-      }
-    }
-
-    @media (min-width: 901px) {
-      #nav-mobile-menu {
-        display: none !important;
-      }
-    }
-
-    /* ── ADDED: brand group (logo + MOTM credit line), tightened nav-links, sticky elements ── */
-    #nav-brand-group {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 1px;
-      flex-shrink: 0;
-    }
-    #nav-motm-line {
-      display: inline-block;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 0.66rem;
-      font-weight: 500;
-      color: var(--brand-fg-tertiary, #767676);
-      text-decoration: none;
-      white-space: nowrap;
-      line-height: 1.2;
-      transition: color 0.2s ease;
-    }
-    #nav-motm-line strong { font-weight: 700; color: var(--brand-fg, #111111); }
-    #nav-motm-line:hover, #nav-motm-line:hover strong { color: var(--brand-accent, #cd3e2d); }
-
-    #nav-links { gap: 0.1rem; }
-    #nav-links > li > a,
-    #nav-links > li > button {
-      padding: 0.5rem 0.55rem;
-      font-size: 0.8rem;
-    }
-    #nav-cta a { padding: 0.55rem 1rem; font-size: 0.82rem; }
-
-    @media (max-width: 640px) {
-      #nav-motm-line { font-size: 0.62rem; }
-    }
-  </style>
-
   <div id="nav-inner">
     <div id="nav-brand-group">
-      <a href="/" id="nav-logo" aria-label="DealerGTM home">
+      <a href="index.html" id="nav-logo" aria-label="DealerGTM home">
         <img
           src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/dealergtm-2.png"
           alt="DealerGTM"
         >
+        <span id="nav-brand-name" style="font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:700;font-size:1.05rem;color:var(--brand-fg,#111111);letter-spacing:-0.01em;margin-left:0.6rem;white-space:nowrap;">DealerGTM</span>
       </a>
       <a href="https://www.motm.tech/" id="nav-motm-line" target="_blank" rel="noopener noreferrer">A brand under <strong>MOTM Technologies</strong></a>
     </div>
 
     <ul id="nav-links" role="list">
       <li class="nav-has-dropdown">
-        <a href="/services">
-          Solutions
+        <a href="services.html">
+          Services
           <svg class="nav-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </a>
         <ul class="nav-dropdown" role="list">
-          <li><a href="/services">All Solutions</a></li>
-          <li><a href="/services-distributor-identification">Distributor Identification</a></li>
-          <li><a href="/services-dealer-appointment">Dealer Appointment</a></li>
-          <li><a href="/services-channel-partner-search">Channel Partner Search</a></li>
-          <li><a href="/services-partner-due-diligence">Partner Due Diligence</a></li>
-          <li><a href="/services-territory-mapping">Territory Mapping</a></li>
-          <li><a href="/services-channel-onboarding-activation">Channel Onboarding &amp; Activation</a></li>
-          <li><a href="/services-distributor-performance-management">Distributor Performance Management</a></li>
+          <li><a href="services.html">All Solutions</a></li>
+          <li><a href="services-distributor-identification.html">Distributor Identification</a></li>
+          <li><a href="services-dealer-appointment.html">Dealer Appointment</a></li>
+          <li><a href="services-channel-partner-search.html">Channel Partner Search</a></li>
+          <li><a href="services-partner-due-diligence.html">Partner Due Diligence</a></li>
+          <li><a href="services-territory-mapping.html">Territory Mapping</a></li>
+          <li><a href="services-channel-onboarding-activation.html">Channel Onboarding &amp; Activation</a></li>
+          <li><a href="services-distributor-performance-management.html">Distributor Performance Management</a></li>
         </ul>
       </li>
       <li class="nav-has-dropdown">
-        <a href="/industries">
+        <a href="industries.html">
           Industries
           <svg class="nav-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </a>
         <ul class="nav-dropdown" role="list">
-          <li><a href="/industries">All Industries</a></li>
-          <li><a href="/industries-pumps-valves-fluid-handling">Pumps, Valves &amp; Fluid Handling</a></li>
-          <li><a href="/industries-industrial-automation-controls">Industrial Automation &amp; Controls</a></li>
-          <li><a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a></li>
-          <li><a href="/industries-electrical-electronics">Electrical &amp; Electronics</a></li>
-          <li><a href="/industries-precision-manufacturing-engineering">Precision Manufacturing &amp; Engineering</a></li>
-          <li><a href="/industries-packaging-processing-equipment">Packaging &amp; Processing Equipment</a></li>
+          <li><a href="industries.html">All Industries</a></li>
+          <li><a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a></li>
+          <li><a href="industries-industrial-automation-controls.html">Industrial Automation &amp; Controls</a></li>
+          <li><a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment</a></li>
+          <li><a href="industries-electrical-electronics.html">Electrical &amp; Electronics</a></li>
+          <li><a href="industries-precision-manufacturing-engineering.html">Precision Manufacturing &amp; Engineering</a></li>
+          <li><a href="industries-packaging-processing-equipment.html">Packaging &amp; Processing Equipment</a></li>
         </ul>
       </li>
       <li class="nav-has-dropdown">
-        <a href="/markets">
+        <a href="markets.html">
           Markets
           <svg class="nav-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </a>
         <ul class="nav-dropdown" role="list">
-          <li><a href="/markets">All Markets</a></li>
-          <li><a href="/markets-middle-east-gcc">Middle East &amp; GCC</a></li>
-          <li><a href="/markets-north-america">North America</a></li>
-          <li><a href="/markets-europe">Europe</a></li>
-          <li><a href="/markets-asia-pacific">Asia Pacific</a></li>
+          <li><a href="markets.html">All Markets</a></li>
+          <li><a href="markets-middle-east-gcc.html">Middle East &amp; GCC</a></li>
+          <li><a href="markets-north-america.html">North America</a></li>
+          <li><a href="markets-europe.html">Europe</a></li>
+          <li><a href="markets-asia-pacific.html">Asia Pacific</a></li>
         </ul>
       </li>
-      <li><a href="/how-it-works">How It Works</a></li>
-      <li><a href="/insights">Resources</a></li>
-      <li><a href="/case-studies">Case Studies</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/contact">Contact</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="insights.html">Resources</a></li>
+      <li><a href="case-studies.html">Case Studies</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
 
     <div id="nav-cta">
-      <a href="/contact">Build My Channel Network</a>
+      <a href="contact.html" data-contact-modal>Build My Channel Network</a>
     </div>
 
     <button id="nav-mobile-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile-menu">
@@ -1282,20 +118,20 @@
     <nav>
       <div class="nav-mobile-item">
         <button class="nav-mobile-parent-btn" aria-expanded="false">
-          Solutions
+          Services
           <svg class="nav-mobile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </button>
         <div class="nav-mobile-sub" role="list">
-          <a href="/services">All Solutions</a>
-          <a href="/services-distributor-identification">Distributor Identification</a>
-          <a href="/services-dealer-appointment">Dealer Appointment</a>
-          <a href="/services-channel-partner-search">Channel Partner Search</a>
-          <a href="/services-partner-due-diligence">Partner Due Diligence</a>
-          <a href="/services-territory-mapping">Territory Mapping</a>
-          <a href="/services-channel-onboarding-activation">Channel Onboarding &amp; Activation</a>
-          <a href="/services-distributor-performance-management">Distributor Performance Management</a>
+          <a href="services.html">All Solutions</a>
+          <a href="services-distributor-identification.html">Distributor Identification</a>
+          <a href="services-dealer-appointment.html">Dealer Appointment</a>
+          <a href="services-channel-partner-search.html">Channel Partner Search</a>
+          <a href="services-partner-due-diligence.html">Partner Due Diligence</a>
+          <a href="services-territory-mapping.html">Territory Mapping</a>
+          <a href="services-channel-onboarding-activation.html">Channel Onboarding &amp; Activation</a>
+          <a href="services-distributor-performance-management.html">Distributor Performance Management</a>
         </div>
       </div>
       <div class="nav-mobile-item">
@@ -1306,13 +142,13 @@
           </svg>
         </button>
         <div class="nav-mobile-sub" role="list">
-          <a href="/industries">All Industries</a>
-          <a href="/industries-pumps-valves-fluid-handling">Pumps, Valves &amp; Fluid Handling</a>
-          <a href="/industries-industrial-automation-controls">Industrial Automation &amp; Controls</a>
-          <a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a>
-          <a href="/industries-electrical-electronics">Electrical &amp; Electronics</a>
-          <a href="/industries-precision-manufacturing-engineering">Precision Manufacturing &amp; Engineering</a>
-          <a href="/industries-packaging-processing-equipment">Packaging &amp; Processing Equipment</a>
+          <a href="industries.html">All Industries</a>
+          <a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a>
+          <a href="industries-industrial-automation-controls.html">Industrial Automation &amp; Controls</a>
+          <a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment</a>
+          <a href="industries-electrical-electronics.html">Electrical &amp; Electronics</a>
+          <a href="industries-precision-manufacturing-engineering.html">Precision Manufacturing &amp; Engineering</a>
+          <a href="industries-packaging-processing-equipment.html">Packaging &amp; Processing Equipment</a>
         </div>
       </div>
       <div class="nav-mobile-item">
@@ -1323,30 +159,30 @@
           </svg>
         </button>
         <div class="nav-mobile-sub" role="list">
-          <a href="/markets">All Markets</a>
-          <a href="/markets-middle-east-gcc">Middle East &amp; GCC</a>
-          <a href="/markets-north-america">North America</a>
-          <a href="/markets-europe">Europe</a>
-          <a href="/markets-asia-pacific">Asia Pacific</a>
+          <a href="markets.html">All Markets</a>
+          <a href="markets-middle-east-gcc.html">Middle East &amp; GCC</a>
+          <a href="markets-north-america.html">North America</a>
+          <a href="markets-europe.html">Europe</a>
+          <a href="markets-asia-pacific.html">Asia Pacific</a>
         </div>
       </div>
       <div class="nav-mobile-item">
-        <a href="/how-it-works" class="nav-mobile-link">How It Works</a>
+        <a href="how-it-works.html" class="nav-mobile-link">How It Works</a>
       </div>
       <div class="nav-mobile-item">
-        <a href="/insights" class="nav-mobile-link">Resources</a>
+        <a href="insights.html" class="nav-mobile-link">Resources</a>
       </div>
       <div class="nav-mobile-item">
-        <a href="/case-studies" class="nav-mobile-link">Case Studies</a>
+        <a href="case-studies.html" class="nav-mobile-link">Case Studies</a>
       </div>
       <div class="nav-mobile-item">
-        <a href="/about" class="nav-mobile-link">About</a>
+        <a href="about.html" class="nav-mobile-link">About</a>
       </div>
       <div class="nav-mobile-item">
-        <a href="/contact" class="nav-mobile-link">Contact</a>
+        <a href="contact.html" class="nav-mobile-link">Contact</a>
       </div>
       <div class="nav-mobile-cta">
-        <a href="/contact">Build My Channel Network</a>
+        <a href="contact.html" data-contact-modal>Build My Channel Network</a>
       </div>
       <div style="margin-top:1rem;text-align:center;">
         <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-body,'Inter',system-ui,sans-serif);font-size:0.78rem;color:rgba(17,17,17,0.5);text-decoration:none;">A brand under <strong style="color:rgba(17,17,17,0.8);">MOTM Technologies</strong></a>
@@ -1435,8 +271,8 @@
             <p>DealerGTM builds fluid-handling channel networks around how these products are actually bought — through relationships with engineering firms, plant operators, water utilities and industrial end users who need ongoing technical support, spare parts and fast service response.</p>
           </div>
           <div class="page-hero-actions">
-            <a href="/contact" class="btn btn-primary">Build My Industrial Partner Network</a>
-            <a href="/industries" class="btn btn-ghost-white">All Industries</a>
+            <a href="contact.html" class="btn btn-primary" data-contact-modal>Build My Industrial Partner Network</a>
+            <a href="industries.html" class="btn btn-ghost-white">All Industries</a>
           </div>
         </div>
       </div>
@@ -1530,9 +366,9 @@
             </div>
             <div class="approach-body reveal reveal-delay-1">
               <p>DealerGTM builds fluid-handling channel networks around how these products are actually bought: through relationships with engineering firms, plant operators, water utilities and industrial end users who need ongoing technical support, spare parts and fast service response, not a single transactional sale. We start by mapping where genuine application expertise already exists in a target market, then work forward from there to assess commercial and territorial fit, rather than starting from a generic distributor list and hoping the technical capability shows up later.</p>
-              <p>We begin with <a href="/services-distributor-identification">distributor identification</a>: building a longlist of candidates against the sub-segment, territory and customer-access criteria that matter for your product line, rather than relying on generic industry directories. That longlist is then run through <a href="/services-partner-due-diligence">partner due diligence</a> — checking technical capability, customer coverage, portfolio conflicts and commercial fit — so you are only spending evaluation time on genuinely qualified candidates.</p>
-              <p>From there we support <a href="/services-territory-mapping">territory mapping</a> to identify where coverage gaps and whitespace actually exist, followed by structured appointment and onboarding so new partners move from signed agreement to active selling quickly. Where you already have a partner base, we can run the same qualification process against your existing network to identify underperformers, coverage gaps and conflict risks before they cost you revenue.</p>
-              <p>Fluid-handling channel development rarely happens in isolation from the wider industrial infrastructure story, particularly in project-driven markets. In regions such as the <a href="/markets-middle-east-gcc">Middle East &amp; GCC</a>, pumps, valves and process equipment are frequently bundled into broader energy and infrastructure buying decisions, which changes who the real decision-makers are and how early a partner needs to be engaged.</p>
+              <p>We begin with <a href="services-distributor-identification.html">distributor identification</a>: building a longlist of candidates against the sub-segment, territory and customer-access criteria that matter for your product line, rather than relying on generic industry directories. That longlist is then run through <a href="services-partner-due-diligence.html">partner due diligence</a> — checking technical capability, customer coverage, portfolio conflicts and commercial fit — so you are only spending evaluation time on genuinely qualified candidates.</p>
+              <p>From there we support <a href="services-territory-mapping.html">territory mapping</a> to identify where coverage gaps and whitespace actually exist, followed by structured appointment and onboarding so new partners move from signed agreement to active selling quickly. Where you already have a partner base, we can run the same qualification process against your existing network to identify underperformers, coverage gaps and conflict risks before they cost you revenue.</p>
+              <p>Fluid-handling channel development rarely happens in isolation from the wider industrial infrastructure story, particularly in project-driven markets. In regions such as the <a href="markets-middle-east-gcc.html">Middle East &amp; GCC</a>, pumps, valves and process equipment are frequently bundled into broader energy and infrastructure buying decisions, which changes who the real decision-makers are and how early a partner needs to be engaged.</p>
             </div>
             <div class="approach-tags reveal reveal-delay-2">
               <span class="approach-tag">Application expertise</span>
@@ -1681,7 +517,7 @@
           <span class="section-kicker" style="color: rgba(255,255,255,.5);">Get Started</span>
           <h2 id="cta-heading">Build a Fluid-Handling Channel Network Built to Perform</h2>
           <p>If you need to identify, qualify or strengthen distributor coverage for pumps, valves or fluid-handling equipment, DealerGTM can structure the search and build a shortlist against your requirements. Reach out to start the conversation.</p>
-          <a href="/contact" class="btn btn-primary">Build My Industrial Partner Network</a>
+          <a href="contact.html" class="btn btn-primary" data-contact-modal>Build My Industrial Partner Network</a>
         </div>
       </div>
     </section>
@@ -1825,199 +661,10 @@
     }
   </script>
 <footer id="footer">
-  <style>
-    #footer {
-      background: #111111;
-      color: rgba(255, 255, 255, 0.75);
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      padding: 4rem 2rem 2rem;
-      margin-top: auto;
-    }
-
-    #footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    #footer-top {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      gap: 3rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    #footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    #footer-logo {
-      display: inline-block;
-      height: 36px;
-    }
-
-    #footer-logo img {
-      height: 36px;
-      width: auto;
-      max-width: 160px;
-      object-fit: contain;
-      display: block;
-      filter: brightness(0) invert(1);
-      opacity: 0.9;
-    }
-
-    #footer-tagline {
-      font-size: 0.875rem;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.55);
-      max-width: 260px;
-    }
-
-    #footer-contact-list {
-      list-style: none;
-      margin: 0.5rem 0 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    #footer-contact-list li a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.84rem;
-      color: rgba(255, 255, 255, 0.55);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    #footer-contact-list li a:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-contact-list li a svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      opacity: 0.6;
-    }
-
-    .footer-col-heading {
-      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.35);
-      margin: 0 0 1rem;
-    }
-
-    .footer-col-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .footer-col-links li a {
-      font-size: 0.875rem;
-      color: rgba(255, 255, 255, 0.65);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      line-height: 1.4;
-    }
-
-    .footer-col-links li a:hover {
-      color: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-bottom {
-      padding-top: 1.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    #footer-copyright {
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.3);
-    }
-
-    #footer-accent-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    #footer-accent-bar span {
-      display: block;
-      height: 3px;
-      border-radius: 2px;
-      background: var(--brand-accent, #cd3e2d);
-    }
-
-    #footer-accent-bar span:nth-child(1) { width: 24px; opacity: 1; }
-    #footer-accent-bar span:nth-child(2) { width: 14px; opacity: 0.55; }
-    #footer-accent-bar span:nth-child(3) { width: 8px; opacity: 0.28; }
-
-    @media (max-width: 960px) {
-      #footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 2.5rem;
-      }
-
-      #footer-brand {
-        grid-column: 1 / -1;
-      }
-
-      #footer-tagline {
-        max-width: 100%;
-      }
-    }
-
-    @media (max-width: 560px) {
-      #footer {
-        padding: 3rem 1.25rem 1.75rem;
-      }
-
-      #footer-top {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      #footer-brand {
-        grid-column: auto;
-      }
-
-      #footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.75rem;
-      }
-    }
-
-    #footer-motm-line {
-      display: inline-block;
-      margin-top: 0.25rem;
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.45);
-      text-decoration: none;
-    }
-    #footer-motm-line strong { color: rgba(255, 255, 255, 0.78); font-weight: 600; }
-    #footer-motm-line:hover, #footer-motm-line:hover strong { color: var(--brand-accent, #cd3e2d); }
-  </style>
-
   <div id="footer-inner">
     <div id="footer-top">
       <div id="footer-brand">
-        <a href="/" id="footer-logo" aria-label="DealerGTM home">
+        <a href="index.html" id="footer-logo" aria-label="DealerGTM home">
           <img
             src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/dealergtm-2.png"
             alt="DealerGTM"
@@ -2044,35 +691,35 @@
       </div>
 
       <div>
-        <p class="footer-col-heading">Solutions</p>
+        <p class="footer-col-heading">Services</p>
         <ul class="footer-col-links">
-          <li><a href="/services-distributor-identification">Distributor Identification</a></li>
-          <li><a href="/services-dealer-appointment">Dealer Appointment</a></li>
-          <li><a href="/services-channel-partner-search">Channel Partner Search</a></li>
-          <li><a href="/services-partner-due-diligence">Partner Due Diligence</a></li>
+          <li><a href="services-distributor-identification.html">Distributor Identification</a></li>
+          <li><a href="services-dealer-appointment.html">Dealer Appointment</a></li>
+          <li><a href="services-channel-partner-search.html">Channel Partner Search</a></li>
+          <li><a href="services-partner-due-diligence.html">Partner Due Diligence</a></li>
         </ul>
       </div>
 
       <div>
         <p class="footer-col-heading">More Solutions</p>
         <ul class="footer-col-links">
-          <li><a href="/services-territory-mapping">Territory Mapping</a></li>
-          <li><a href="/services-channel-onboarding-activation">Onboarding &amp; Activation</a></li>
-          <li><a href="/services-distributor-performance-management">Performance Management</a></li>
-          <li><a href="/how-it-works">How It Works</a></li>
-          <li><a href="/services">All Solutions</a></li>
+          <li><a href="services-territory-mapping.html">Territory Mapping</a></li>
+          <li><a href="services-channel-onboarding-activation.html">Onboarding &amp; Activation</a></li>
+          <li><a href="services-distributor-performance-management.html">Performance Management</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="services.html">All Solutions</a></li>
         </ul>
       </div>
 
       <div>
         <p class="footer-col-heading">Company</p>
         <ul class="footer-col-links">
-          <li><a href="/industries">Industries</a></li>
-          <li><a href="/markets">Markets</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/insights">Resources</a></li>
-          <li><a href="/case-studies">Case Studies</a></li>
-          <li><a href="/contact">Contact</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="markets.html">Markets</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="insights.html">Resources</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -2094,5 +741,69 @@
     })();
   </script>
 </footer>
+<div id="contact-modal-overlay" class="contact-modal-overlay" hidden>
+  <div class="contact-modal-dialog" role="dialog" aria-modal="true" aria-label="Contact form">
+    <button type="button" class="contact-modal-close" aria-label="Close">&times;</button>
+    <div class="contact-modal-body" id="contact-modal-body"></div>
+  </div>
+</div>
+<script>
+  (function () {
+    var overlay = document.getElementById('contact-modal-overlay');
+    var body = document.getElementById('contact-modal-body');
+    var closeBtn = overlay ? overlay.querySelector('.contact-modal-close') : null;
+    var formEl = document.getElementById('contact-form');
+    var contactSection = formEl ? formEl.closest('section') : null;
+    if (!overlay || !body || !contactSection) return;
+
+    var originalParent = contactSection.parentNode;
+    var originalNextSibling = contactSection.nextSibling;
+    var isOpen = false;
+    var lastFocused = null;
+
+    function openModal() {
+      if (isOpen) return;
+      isOpen = true;
+      var mobileMenu = document.getElementById('nav-mobile-menu');
+      var mobileToggle = document.getElementById('nav-mobile-toggle');
+      if (mobileMenu && mobileToggle && mobileMenu.classList.contains('open')) {
+        mobileToggle.click();
+      }
+      body.appendChild(contactSection);
+      overlay.hidden = false;
+      document.body.classList.add('contact-modal-open');
+      lastFocused = document.activeElement;
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      if (!isOpen) return;
+      isOpen = false;
+      overlay.hidden = true;
+      document.body.classList.remove('contact-modal-open');
+      if (originalNextSibling) {
+        originalParent.insertBefore(contactSection, originalNextSibling);
+      } else {
+        originalParent.appendChild(contactSection);
+      }
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) closeModal();
+    });
+
+    document.querySelectorAll('a[href="contact.html"][data-contact-modal]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal();
+      });
+    });
+  })();
+</script>
 </body>
 </html>
