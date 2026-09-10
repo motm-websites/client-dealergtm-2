@@ -917,6 +917,31 @@
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 </head>
 <body>
+<a
+  href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3"
+  id="sticky-book-call"
+  class="btn btn-primary"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Book a call with DealerGTM"
+>Book a Call</a>
+<style>
+  #sticky-book-call {
+    position: fixed;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 1200;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.24);
+  }
+  @media (max-width: 640px) {
+    #sticky-book-call {
+      padding: 0.7rem 1.1rem;
+      font-size: 0.82rem;
+      right: 1rem;
+      bottom: 1rem;
+    }
+  }
+</style>
 <nav id="nav">
   <style>
     #nav {
@@ -1292,25 +1317,64 @@
         display: none !important;
       }
     }
+
+    /* ── ADDED: brand group (logo + MOTM credit line), tightened nav-links, sticky elements ── */
+    #nav-brand-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 1px;
+      flex-shrink: 0;
+    }
+    #nav-motm-line {
+      display: inline-block;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: var(--brand-fg-tertiary, #767676);
+      text-decoration: none;
+      white-space: nowrap;
+      line-height: 1.2;
+      transition: color 0.2s ease;
+    }
+    #nav-motm-line strong { font-weight: 700; color: var(--brand-fg, #111111); }
+    #nav-motm-line:hover, #nav-motm-line:hover strong { color: var(--brand-accent, #cd3e2d); }
+
+    #nav-links { gap: 0.1rem; }
+    #nav-links > li > a,
+    #nav-links > li > button {
+      padding: 0.5rem 0.55rem;
+      font-size: 0.8rem;
+    }
+    #nav-cta a { padding: 0.55rem 1rem; font-size: 0.82rem; }
+
+    @media (max-width: 640px) {
+      #nav-motm-line { font-size: 0.62rem; }
+    }
   </style>
 
   <div id="nav-inner">
-    <a href="/" id="nav-logo" aria-label="DealerGTM home">
-      <img
-        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/dealergtm-2.png"
-        alt="DealerGTM"
-      >
-    </a>
+    <div id="nav-brand-group">
+      <a href="/" id="nav-logo" aria-label="DealerGTM home">
+        <img
+          src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/dealergtm-2.png"
+          alt="DealerGTM"
+        >
+      </a>
+      <a href="https://www.motm.tech/" id="nav-motm-line" target="_blank" rel="noopener noreferrer">A brand under <strong>MOTM Technologies</strong></a>
+    </div>
 
     <ul id="nav-links" role="list">
       <li class="nav-has-dropdown">
         <a href="/services">
-          Services
+          Solutions
           <svg class="nav-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </a>
         <ul class="nav-dropdown" role="list">
+          <li><a href="/services">All Solutions</a></li>
           <li><a href="/services-distributor-identification">Distributor Identification</a></li>
           <li><a href="/services-dealer-appointment">Dealer Appointment</a></li>
           <li><a href="/services-channel-partner-search">Channel Partner Search</a></li>
@@ -1320,13 +1384,47 @@
           <li><a href="/services-distributor-performance-management">Distributor Performance Management</a></li>
         </ul>
       </li>
-      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li class="nav-has-dropdown">
+        <a href="/industries">
+          Industries
+          <svg class="nav-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/industries">All Industries</a></li>
+          <li><a href="/industries-pumps-valves-fluid-handling">Pumps, Valves &amp; Fluid Handling</a></li>
+          <li><a href="/industries-industrial-automation-controls">Industrial Automation &amp; Controls</a></li>
+          <li><a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a></li>
+          <li><a href="/industries-electrical-electronics">Electrical &amp; Electronics</a></li>
+          <li><a href="/industries-precision-manufacturing-engineering">Precision Manufacturing &amp; Engineering</a></li>
+          <li><a href="/industries-packaging-processing-equipment">Packaging &amp; Processing Equipment</a></li>
+        </ul>
+      </li>
+      <li class="nav-has-dropdown">
+        <a href="/markets">
+          Markets
+          <svg class="nav-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/markets">All Markets</a></li>
+          <li><a href="/markets-middle-east-gcc">Middle East &amp; GCC</a></li>
+          <li><a href="/markets-north-america">North America</a></li>
+          <li><a href="/markets-europe">Europe</a></li>
+          <li><a href="/markets-asia-pacific">Asia Pacific</a></li>
+        </ul>
+      </li>
+      <li><a href="/how-it-works">How It Works</a></li>
+      <li><a href="/insights">Resources</a></li>
+      <li><a href="/case-studies">Case Studies</a></li>
       <li><a href="/about">About</a></li>
-      <li><a href="/insights">Insights</a></li>
+      <li><a href="/contact">Contact</a></li>
     </ul>
 
     <div id="nav-cta">
-      <a href="/contact">Talk to Us</a>
+      <a href="/contact">Build My Channel Network</a>
     </div>
 
     <button id="nav-mobile-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile-menu">
@@ -1342,13 +1440,13 @@
     <nav>
       <div class="nav-mobile-item">
         <button class="nav-mobile-parent-btn" aria-expanded="false">
-          Services
+          Solutions
           <svg class="nav-mobile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </button>
         <div class="nav-mobile-sub" role="list">
-          <a href="/services">All Services</a>
+          <a href="/services">All Solutions</a>
           <a href="/services-distributor-identification">Distributor Identification</a>
           <a href="/services-dealer-appointment">Dealer Appointment</a>
           <a href="/services-channel-partner-search">Channel Partner Search</a>
@@ -1359,16 +1457,57 @@
         </div>
       </div>
       <div class="nav-mobile-item">
-        <a href="/who-we-serve" class="nav-mobile-link">Who We Serve</a>
+        <button class="nav-mobile-parent-btn" aria-expanded="false">
+          Industries
+          <svg class="nav-mobile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="nav-mobile-sub" role="list">
+          <a href="/industries">All Industries</a>
+          <a href="/industries-pumps-valves-fluid-handling">Pumps, Valves &amp; Fluid Handling</a>
+          <a href="/industries-industrial-automation-controls">Industrial Automation &amp; Controls</a>
+          <a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a>
+          <a href="/industries-electrical-electronics">Electrical &amp; Electronics</a>
+          <a href="/industries-precision-manufacturing-engineering">Precision Manufacturing &amp; Engineering</a>
+          <a href="/industries-packaging-processing-equipment">Packaging &amp; Processing Equipment</a>
+        </div>
+      </div>
+      <div class="nav-mobile-item">
+        <button class="nav-mobile-parent-btn" aria-expanded="false">
+          Markets
+          <svg class="nav-mobile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="nav-mobile-sub" role="list">
+          <a href="/markets">All Markets</a>
+          <a href="/markets-middle-east-gcc">Middle East &amp; GCC</a>
+          <a href="/markets-north-america">North America</a>
+          <a href="/markets-europe">Europe</a>
+          <a href="/markets-asia-pacific">Asia Pacific</a>
+        </div>
+      </div>
+      <div class="nav-mobile-item">
+        <a href="/how-it-works" class="nav-mobile-link">How It Works</a>
+      </div>
+      <div class="nav-mobile-item">
+        <a href="/insights" class="nav-mobile-link">Resources</a>
+      </div>
+      <div class="nav-mobile-item">
+        <a href="/case-studies" class="nav-mobile-link">Case Studies</a>
       </div>
       <div class="nav-mobile-item">
         <a href="/about" class="nav-mobile-link">About</a>
       </div>
       <div class="nav-mobile-item">
-        <a href="/insights" class="nav-mobile-link">Insights</a>
+        <a href="/contact" class="nav-mobile-link">Contact</a>
       </div>
       <div class="nav-mobile-cta">
-        <a href="/contact">Talk to Us</a>
+        <a href="/contact">Build My Channel Network</a>
+      </div>
+      <div style="margin-top:1rem;text-align:center;">
+        <a href="https://www.motm.tech/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-body,'Inter',system-ui,sans-serif);font-size:0.78rem;color:rgba(17,17,17,0.5);text-decoration:none;">A brand under <strong style="color:rgba(17,17,17,0.8);">MOTM Technologies</strong></a>
       </div>
     </nav>
   </div>
@@ -2014,6 +2153,16 @@
         gap: 0.75rem;
       }
     }
+
+    #footer-motm-line {
+      display: inline-block;
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+    }
+    #footer-motm-line strong { color: rgba(255, 255, 255, 0.78); font-weight: 600; }
+    #footer-motm-line:hover, #footer-motm-line:hover strong { color: var(--brand-accent, #cd3e2d); }
   </style>
 
   <div id="footer-inner">
@@ -2028,6 +2177,7 @@
         <p id="footer-tagline">
           Specialist channel development for manufacturers entering and expanding in complex markets.
         </p>
+        <a href="https://www.motm.tech/" id="footer-motm-line" target="_blank" rel="noopener noreferrer">A brand under <strong>MOTM Technologies</strong></a>
         <ul id="footer-contact-list">
           <li>
             <a href="mailto:hello@motm.tech">
@@ -2035,11 +2185,17 @@
               hello@motm.tech
             </a>
           </li>
+          <li>
+            <a href="tel:+918885831688">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              +91 8885831688
+            </a>
+          </li>
         </ul>
       </div>
 
       <div>
-        <p class="footer-col-heading">Services</p>
+        <p class="footer-col-heading">Solutions</p>
         <ul class="footer-col-links">
           <li><a href="/services-distributor-identification">Distributor Identification</a></li>
           <li><a href="/services-dealer-appointment">Dealer Appointment</a></li>
@@ -2049,22 +2205,25 @@
       </div>
 
       <div>
-        <p class="footer-col-heading">More Services</p>
+        <p class="footer-col-heading">More Solutions</p>
         <ul class="footer-col-links">
           <li><a href="/services-territory-mapping">Territory Mapping</a></li>
           <li><a href="/services-channel-onboarding-activation">Onboarding &amp; Activation</a></li>
           <li><a href="/services-distributor-performance-management">Performance Management</a></li>
-          <li><a href="/services">All Services</a></li>
+          <li><a href="/how-it-works">How It Works</a></li>
+          <li><a href="/services">All Solutions</a></li>
         </ul>
       </div>
 
       <div>
         <p class="footer-col-heading">Company</p>
         <ul class="footer-col-links">
-          <li><a href="/who-we-serve">Who We Serve</a></li>
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/markets">Markets</a></li>
           <li><a href="/about">About</a></li>
-          <li><a href="/insights">Insights</a></li>
-          <li><a href="/contact">Talk to Us</a></li>
+          <li><a href="/insights">Resources</a></li>
+          <li><a href="/case-studies">Case Studies</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
     </div>
