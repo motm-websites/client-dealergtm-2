@@ -523,7 +523,7 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.35);
-      margin: 0 0 1rem;
+      margin: 0 0 1.25rem;
     }
 
     .footer-col-links {
@@ -1432,14 +1432,14 @@ html.page-about .divider {
       background: var(--border);
     }
 /* ── RESPONSIVE ──────────────────────────────────────────────── */
-html.page-about @media (max-width: 900px) {
-      .philosophy-inner { grid-template-columns: 1fr; }
-      .philosophy-headline { position: static; }
-      .approach-intro { grid-template-columns: 1fr; }
-      .approach-steps { grid-template-columns: 1fr 1fr; }
-      .global-inner { grid-template-columns: 1fr; }
-      .global-regions { grid-template-columns: 1fr 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+      html.page-about .philosophy-inner { grid-template-columns: 1fr; }
+      html.page-about .philosophy-headline { position: static; }
+      html.page-about .approach-intro { grid-template-columns: 1fr; }
+      html.page-about .approach-steps { grid-template-columns: 1fr 1fr; }
+      html.page-about .global-inner { grid-template-columns: 1fr; }
+      html.page-about .global-regions { grid-template-columns: 1fr 1fr; }
+      html.page-about .contact-grid { grid-template-columns: 1fr; }
     }
 @media (max-width: 620px) {
 html.page-about .approach-steps { grid-template-columns: 1fr; }
@@ -8484,24 +8484,25 @@ html.page-industries .reveal-left.in {
       transform: translateX(0);
     }
 /* ─── RESPONSIVE ─────────────────────────────────────────────── */
-html.page-industries @media (max-width: 1024px) {
-      .services-cards-grid {
+@media (max-width: 1024px) {
+      html.page-industries .services-cards-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .split-band {
+      html.page-industries .split-band {
         grid-template-columns: 1fr;
+        gap: 2rem;
       }
-      .split-image-col {
+      html.page-industries .split-image-col {
         min-height: 280px;
         position: relative;
       }
-      .split-image-col img {
+      html.page-industries .split-image-col img {
         position: relative;
         width: 100%;
         height: 280px;
         object-fit: cover;
       }
-      .cta-band-inner {
+      html.page-industries .cta-band-inner {
         grid-template-columns: 1fr;
         gap: 2rem;
       }
@@ -12428,24 +12429,25 @@ html.page-markets .reveal-left.in {
       transform: translateX(0);
     }
 /* ─── RESPONSIVE ─────────────────────────────────────────────── */
-html.page-markets @media (max-width: 1024px) {
-      .services-cards-grid {
+@media (max-width: 1024px) {
+      html.page-markets .services-cards-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .split-band {
+      html.page-markets .split-band {
         grid-template-columns: 1fr;
+        gap: 2rem;
       }
-      .split-image-col {
+      html.page-markets .split-image-col {
         min-height: 280px;
         position: relative;
       }
-      .split-image-col img {
+      html.page-markets .split-image-col img {
         position: relative;
         width: 100%;
         height: 280px;
         object-fit: cover;
       }
-      .cta-band-inner {
+      html.page-markets .cta-band-inner {
         grid-template-columns: 1fr;
         gap: 2rem;
       }
@@ -19701,24 +19703,25 @@ html.page-services .reveal-left.in {
       transform: translateX(0);
     }
 /* ─── RESPONSIVE ─────────────────────────────────────────────── */
-html.page-services @media (max-width: 1024px) {
-      .services-cards-grid {
+@media (max-width: 1024px) {
+      html.page-services .services-cards-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .split-band {
+      html.page-services .split-band {
         grid-template-columns: 1fr;
+        gap: 2rem;
       }
-      .split-image-col {
+      html.page-services .split-image-col {
         min-height: 280px;
         position: relative;
       }
-      .split-image-col img {
+      html.page-services .split-image-col img {
         position: relative;
         width: 100%;
         height: 280px;
         object-fit: cover;
       }
-      .cta-band-inner {
+      html.page-services .cta-band-inner {
         grid-template-columns: 1fr;
         gap: 2rem;
       }
