@@ -3816,7 +3816,14 @@ html.page-index .diff-intro-row { grid-template-columns: 1fr; }
 html.page-index .diff-right-img { height: 240px; }
 }
 /* ─── HOW IT WORKS ───────────────────────────────────────────────────── */
-html.page-index .process-section { padding-block: var(--section-gap); background: var(--brand-fg); color: #f0ede8; }
+html.page-index .process-section {
+      padding-block: var(--section-gap);
+      background:
+        linear-gradient(160deg, rgba(17,17,17,0.90) 0%, rgba(17,17,17,0.78) 45%, rgba(17,17,17,0.93) 100%),
+        url('../assets/home-how-it-works-bg.jpg') center 30% / cover no-repeat;
+      background-color: var(--brand-fg);
+      color: #f0ede8;
+    }
 html.page-index .process-section .section-header .kicker { color: var(--brand-accent); }
 html.page-index .process-section .section-header h2 { color: #ffffff; }
 html.page-index .process-section .section-header p { color: rgba(240,237,232,0.7); }
