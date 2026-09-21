@@ -28,9 +28,698 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <style>
+    /* ============================================================
+       index.html — page-specific styles (self-contained).
+       Reuses assets/style.css only for the shared nav + footer.
+       Everything inside <main> is styled here so no other page
+       is affected by this redesign. This design is shared verbatim
+       with demohomepage.html (scope renamed to page-index).
+       ============================================================ */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #cd3e2d;
+      --brand-accent-2: #942d20;
+      --brand-muted: #f5f4f2;
+      --brand-border: #e0ddd8;
+      --brand-fg-secondary: #4a4a4a;
+      --brand-fg-tertiary: #767676;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+      --radius: 6px;
+      --radius-lg: 16px;
+      --container: 1200px;
+      --section-gap: clamp(4.5rem, 7vw, 7.5rem);
+      --header-h: 68px;
+    }
 
+    html.page-index, html.page-index body { background: var(--brand-bg); }
+    html.page-index * , html.page-index *::before, html.page-index *::after { box-sizing: border-box; }
+    html.page-index { scroll-behavior: smooth; overflow-x: clip; }
+    html.page-index body {
+      font-family: var(--font-body);
+      color: var(--brand-fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    html.page-index img, html.page-index svg, html.page-index video { max-width: 100%; display: block; }
+    html.page-index a { color: inherit; }
+    html.page-index ul { list-style: none; }
+    html.page-index h1, html.page-index h2, html.page-index h3, html.page-index h4 {
+      font-family: var(--font-display);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    /* ── Skip link ─────────────────────────────────────────────── */
+    html.page-index .skip-link {
+      position: absolute; top: -100%; left: 1rem;
+      background: var(--brand-fg); color: var(--brand-bg);
+      padding: 0.5rem 1rem; border-radius: var(--radius);
+      font-size: 0.875rem; z-index: 9999;
+      transition: top 0.2s;
+    }
+    html.page-index .skip-link:focus { top: 1rem; }
+
+    /* ── Scroll progress bar ──────────────────────────────────── */
+    #dh-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--brand-accent), #ff8a6e);
+      z-index: 1300; transition: width 0.1s linear;
+    }
+
+    /* ── Layout primitives ────────────────────────────────────── */
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
+    .dh-section { padding-block: var(--section-gap); position: relative; }
+    .dh-section--muted { background: var(--brand-muted); }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-display); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-accent);
+      margin-bottom: 1rem;
+    }
+    .kicker::before { content: ''; width: 22px; height: 2px; background: var(--brand-accent); border-radius: 2px; }
+    .kicker--light { color: #ffbfa8; }
+    .kicker--light::before { background: #ffbfa8; }
+    .display-xl { font-size: clamp(2.4rem, 5.4vw, 4.4rem); letter-spacing: -0.02em; }
+    .display-lg { font-size: clamp(1.9rem, 3.6vw, 2.75rem); letter-spacing: -0.015em; }
+    .display-md { font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.01em; }
+    .body-lg { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--brand-fg-secondary); }
+    .body-md { font-size: 1rem; color: var(--brand-fg-secondary); }
+    .accent-word { color: var(--brand-accent); }
+    .section-header { max-width: 720px; margin: 0 auto 3rem; text-align: center; }
+    .section-header p { margin-top: 1rem; }
+    .section-header.left-align { margin-left: 0; text-align: left; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-family: var(--font-body); font-weight: 600; font-size: 0.95rem;
+      padding: 0.9rem 1.6rem; border-radius: 999px; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background 0.25s ease, color 0.25s ease, border-color .25s ease;
+      white-space: nowrap;
+    }
+    .btn svg { width: 16px; height: 16px; transition: transform 0.25s var(--ease-out); }
+    .btn:hover { transform: translateY(-3px); }
+    .btn:active { transform: translateY(-1px); }
+    /* NOTE: chained as .btn.btn-primary (etc.) — not just .btn-primary — so these
+       color declarations reliably beat the `html.page-index a { color: inherit; }`
+       reset above: that rule's specificity (1 class + 2 elements) otherwise outranks
+       a single-class selector and silently turns button text near-black. */
+    .btn.btn-primary { background: var(--brand-accent); color: #fff; box-shadow: 0 10px 24px rgba(205,62,45,0.28); }
+    .btn.btn-primary:hover { background: var(--brand-accent-2); box-shadow: 0 16px 32px rgba(205,62,45,0.36); }
+    .btn.btn-primary:hover svg { transform: translateX(3px); }
+    .btn.btn-ghost-white { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.4); backdrop-filter: blur(6px); }
+    .btn.btn-ghost-white:hover { background: rgba(255,255,255,0.18); border-color: #fff; }
+    .btn.btn-outline { background: transparent; color: var(--brand-fg); border-color: var(--brand-border); }
+    .btn.btn-outline:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+
+    /* Reveal-on-scroll */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1.in { transition-delay: 0.06s; }
+    .reveal-delay-2.in { transition-delay: 0.12s; }
+    .reveal-delay-3.in { transition-delay: 0.18s; }
+    .reveal-delay-4.in { transition-delay: 0.24s; }
+    .reveal-delay-5.in { transition-delay: 0.30s; }
+    .reveal-delay-6.in { transition-delay: 0.36s; }
+    .reveal-delay-7.in { transition-delay: 0.42s; }
+    body.dh-paused .reveal { transition: none; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .dh-hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: calc(var(--header-h) + 2.5rem) 3.75rem;
+      overflow: hidden;
+      background: #0c0c0e;
+    }
+    /* Grid texture removed — this layer is now inert (kept only because the
+       markup still references it as a decorative, aria-hidden div). */
+    .dh-hero-bg {
+      position: absolute; inset: 0;
+    }
+    /* Realistic B2B/channel-development photo as the hero's true background —
+       a dark scrim sits on top and stays strongest behind the text column
+       for readability, then eases to a lighter tint so the photo reads
+       clearly across the center and right. */
+    .dh-hero-scrim {
+      /* Tracks the text column's actual right edge (container gutter + its
+         640px max-width) rather than a fixed %, so the safe zone stays
+         correct at any viewport width instead of drifting on wide screens. */
+      --dh-fade-1: calc(clamp(1.5rem, 8vw, 8rem) + 640px + 2.5rem);
+      --dh-fade-2: calc(clamp(1.5rem, 8vw, 8rem) + 640px + 8rem);
+      --dh-fade-3: calc(clamp(1.5rem, 8vw, 8rem) + 640px + 16rem);
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(ellipse 55% 65% at 80% 42%, rgba(205,62,45,0.22) 0%, transparent 70%),
+        linear-gradient(90deg, rgba(8,8,10,0.68) 0%, rgba(8,8,10,0.68) var(--dh-fade-1), rgba(9,9,11,0.46) var(--dh-fade-2), rgba(10,10,12,0.28) var(--dh-fade-3), rgba(10,10,12,0.16) 100%),
+        url('assets/hero-channel-systems.jpg');
+      background-size: auto, auto, cover;
+      background-position: center, center, right center;
+      background-repeat: no-repeat, no-repeat, no-repeat;
+    }
+    .dh-hero-glow {
+      position: absolute; width: 620px; height: 620px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(205,62,45,0.22), transparent 70%);
+      top: -180px; right: -160px; filter: blur(10px);
+      animation: dhGlowPulse 7s ease-in-out infinite;
+    }
+    @keyframes dhGlowPulse { 0%,100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.12); } }
+    .dh-hero-content { position: relative; z-index: 2; }
+    /* Wider than the standard 1200px container so the text hugs a fixed,
+       modest gutter from the true edge instead of floating in a large
+       centered dead-zone on wide screens, giving the image more of the
+       right side and keeping left/right spacing visually balanced. */
+    .dh-hero-content.container { max-width: none; padding-inline: clamp(1.5rem, 8vw, 8rem); margin-inline: 0; }
+    .dh-hero-row { display: block; }
+    .dh-hero-inner { max-width: 640px; }
+    .dh-hero .page-hero-kicker {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-family: var(--font-display); font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-accent);
+      background: transparent; border: none;
+      padding: 0; border-radius: 0; margin-bottom: 1.5rem;
+      backdrop-filter: none;
+    }
+    .dh-hero .page-hero-kicker::before { content: ''; width: 22px; height: 2px; border-radius: 2px; background: var(--brand-accent); box-shadow: none; animation: none; }
+    .dh-hero h1 { color: #fff; margin-bottom: 1.75rem; font-size: clamp(1.9rem, 4vw, 3.35rem); }
+    .dh-hero .page-hero-body { color: rgba(240,237,232,0.86); max-width: 56ch; }
+    .page-hero-body p { font-size: clamp(0.98rem, 1.2vw, 1.08rem); margin-bottom: 1.1rem; }
+    .page-hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.25rem; }
+    .dh-hero .btn.btn-ghost-white {
+      background: rgba(255,255,255,0.08); color: #fff;
+      border-color: rgba(255,255,255,0.4); backdrop-filter: blur(6px);
+      box-shadow: none;
+    }
+    .dh-hero .btn.btn-ghost-white:hover { background: rgba(255,255,255,0.18); border-color: #fff; }
+
+    /* The boxed image collage is superseded by the full-bleed photo background
+       in .dh-hero-scrim — hidden rather than deleted so the markup is untouched. */
+    .dh-hero-visual { position: relative; z-index: 2; display: none; }
+    .dh-hero-visual-main {
+      position: relative; border-radius: 0; overflow: hidden;
+      flex: 1 1 auto; width: 100%; aspect-ratio: auto;
+      box-shadow: none;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 36%);
+      mask-image: linear-gradient(to right, transparent 0%, black 36%);
+    }
+    .dh-hero-visual-main img { width: 100%; height: 100%; object-fit: cover; transition: transform 8s var(--ease-out); }
+    .dh-hero-visual:hover .dh-hero-visual-main img { transform: scale(1.08); }
+    /* Reuses the existing network-graphic asset as a soft "global network" map
+       overlay blended on top of the photo, rather than a separate floating tile —
+       multiply keeps its white background transparent so only the linework shows. */
+    .dh-hero-visual-accent {
+      position: absolute; inset: 0; z-index: 3;
+      width: 100%; height: 100%;
+      border-radius: 0; overflow: hidden; border: none; box-shadow: none;
+      mix-blend-mode: multiply; opacity: 0.5;
+      -webkit-mask-image: linear-gradient(115deg, black 0%, black 45%, transparent 78%);
+      mask-image: linear-gradient(115deg, black 0%, black 45%, transparent 78%);
+    }
+    .dh-hero-visual-accent img { width: 100%; height: 100%; object-fit: cover; }
+    .dh-hero-visual-badge {
+      position: absolute; top: 1.1rem; right: 1.1rem; z-index: 3;
+      background: rgba(255,255,255,0.85); border: 1px solid rgba(17,17,17,0.08); backdrop-filter: blur(10px);
+      border-radius: 12px; padding: 0.7rem 1rem; display: flex; flex-direction: column; gap: 0.15rem;
+      box-shadow: 0 12px 28px -14px rgba(17,17,17,0.22);
+    }
+    .dh-hero-visual-badge strong { font-family: var(--font-display); font-size: 1.3rem; color: var(--brand-fg); line-height: 1; }
+    .dh-hero-visual-badge span { font-size: 0.68rem; color: var(--brand-fg-tertiary); letter-spacing: 0.03em; }
+
+    .hero-stat-row {
+      position: relative; z-index: 2; margin-top: clamp(2.75rem, 6vw, 4.5rem);
+    }
+    .hero-stat-row .container {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: rgba(255,255,255,0.12); border-radius: var(--radius-lg);
+      overflow: hidden; border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px -34px rgba(0,0,0,0.45);
+    }
+    .hero-stat {
+      background: rgba(12,12,14,0.55); padding: 1.5rem 1.25rem; text-align: left;
+      display: flex; flex-direction: column; gap: 0.35rem;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .hero-stat:hover { background: rgba(205,62,45,0.22); transform: translateY(-4px); }
+    .hero-stat-value { font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; color: #fff; }
+    .hero-stat-label { font-size: 0.8rem; color: rgba(240,237,232,0.68); letter-spacing: 0.01em; }
+
+    /* ============================================================
+       MARQUEE
+       ============================================================ */
+    .dh-marquee {
+      position: relative; overflow: hidden; background: var(--brand-fg); padding: 0.95rem 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .dh-marquee-track { display: flex; gap: 2.5rem; width: max-content; animation: dhMarquee 42s linear infinite; }
+    .dh-marquee:hover .dh-marquee-track { animation-play-state: paused; }
+    @keyframes dhMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-item { display: inline-flex; align-items: center; gap: 0.6rem; color: rgba(245,244,242,0.86); font-size: 0.85rem; font-weight: 500; white-space: nowrap; }
+    .marquee-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); flex-shrink: 0; }
+
+    /* ============================================================
+       PROBLEM
+       ============================================================ */
+    .dh-problem-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: stretch; }
+    .dh-problem-media { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 30px 60px -20px rgba(17,17,17,0.35); min-height: 480px; }
+    .dh-problem-media img { width: 100%; height: 100%; min-height: 480px; object-fit: cover; transition: transform 0.7s var(--ease-out); }
+    .dh-problem-media:hover img { transform: scale(1.06); }
+    .dh-problem-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(17,17,17,0.55), transparent 45%); }
+    .dh-problem-badge {
+      position: absolute; left: 1.25rem; bottom: 1.25rem; z-index: 2;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(6px);
+      padding: 0.7rem 1rem; border-radius: var(--radius); font-size: 0.82rem; font-weight: 600;
+      display: flex; align-items: center; gap: 0.55rem; box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+    }
+    .dh-problem-badge svg { width: 18px; height: 18px; color: var(--brand-accent); flex-shrink: 0; }
+    .dh-problem-list { display: flex; flex-direction: column; gap: 0; margin-top: 1.5rem; }
+    .dh-problem-row { display: grid; grid-template-columns: 40px 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--brand-border); }
+    .dh-problem-row:last-child { border-bottom: none; }
+    .dh-problem-row-num {
+      width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--brand-border);
+      display: flex; align-items: center; justify-content: center; font-family: var(--font-display);
+      font-weight: 700; font-size: 0.9rem; color: var(--brand-fg-tertiary); flex-shrink: 0;
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    .dh-problem-row.in .dh-problem-row-num { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+    .dh-problem-row p { color: var(--brand-fg-secondary); font-size: 0.98rem; }
+    .dh-problem-row strong { color: var(--brand-fg); }
+
+    /* ============================================================
+       AUDIENCE / WHO WE SERVE
+       ============================================================ */
+    #home-who-we-serve { position: relative; overflow: hidden; }
+    #home-who-we-serve .container { position: relative; z-index: 2; }
+    .dh-wws-bg {
+      position: absolute; top: 0; right: 0; z-index: 0;
+      width: min(78%, 980px); height: min(640px, 82%);
+      background-image: url('assets/wws-hero-bg.jpg');
+      background-size: cover; background-position: 68% 28%;
+      opacity: 0.9;
+      /* Radial mask (not a linear/diagonal one) so the photo fades smoothly in
+         every direction — left, bottom AND its own top/right edges — instead of
+         reading as a rectangle with one blurred corner. */
+      -webkit-mask-image: radial-gradient(ellipse 78% 88% at 84% 14%, #000 0%, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.4) 55%, transparent 80%);
+      mask-image: radial-gradient(ellipse 78% 88% at 84% 14%, #000 0%, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.4) 55%, transparent 80%);
+      pointer-events: none;
+    }
+    .dh-wws-bg-fade {
+      position: absolute; inset: 0; z-index: 1;
+      background: radial-gradient(ellipse 70% 80% at 84% 10%, rgba(245,244,242,0.12) 0%, rgba(245,244,242,0.45) 40%, var(--brand-muted) 72%);
+      pointer-events: none;
+    }
+    .dh-audience-intro { max-width: 660px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+    .audience-intro { font-weight: 600; font-family: var(--font-display); font-size: 1.05rem; margin-top: 0.5rem; }
+    .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; }
+    .audience-card {
+      background: var(--brand-bg); border: 1px solid var(--brand-border); border-radius: var(--radius-lg);
+      padding: 1.75rem 1.6rem; position: relative; overflow: hidden;
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s ease;
+    }
+    .audience-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--brand-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease-out); }
+    .audience-card:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -18px rgba(17,17,17,0.22); border-color: transparent; }
+    .audience-card:hover::before { transform: scaleX(1); }
+    .audience-card-icon {
+      width: 46px; height: 46px; border-radius: 12px; background: rgba(205,62,45,0.08);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 1.1rem;
+      color: var(--brand-accent); transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .audience-card-icon svg { width: 22px; height: 22px; }
+    .audience-card:hover .audience-card-icon { background: var(--brand-accent); color: #fff; transform: scale(1.08) rotate(-4deg); }
+    .audience-card h3 { font-size: 1.05rem; margin-bottom: 0.55rem; }
+    .audience-card p { font-size: 0.92rem; color: var(--brand-fg-secondary); }
+    .audience-card--cta {
+      background: linear-gradient(135deg, var(--brand-accent), var(--brand-accent-2));
+      border-color: transparent; display: flex; flex-direction: column;
+    }
+    .audience-card--cta::before { display: none; }
+    .audience-card--cta:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -18px rgba(148,45,32,0.45); }
+    .audience-card--cta .audience-card-icon { background: rgba(255,255,255,0.16); color: #fff; }
+    .audience-card--cta:hover .audience-card-icon { background: rgba(255,255,255,0.24); color: #fff; transform: scale(1.08) rotate(-4deg); }
+    .audience-card--cta h3 { color: #fff; }
+    .audience-card--cta p { color: rgba(255,255,255,0.85); flex: 1; }
+    .btn.audience-card-cta-btn { background: #fff; color: var(--brand-accent); box-shadow: none; margin-top: 1.1rem; align-self: flex-start; }
+    .btn.audience-card-cta-btn:hover { background: #fff; color: var(--brand-accent-2); box-shadow: 0 10px 22px rgba(0,0,0,0.22); }
+
+    /* ============================================================
+       SERVICES GRID
+       ============================================================ */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem; }
+    .services-view-all { display: flex; justify-content: center; margin-top: 2.75rem; }
+    .service-card {
+      display: flex; flex-direction: column; background: var(--brand-bg); border-radius: var(--radius-lg);
+      overflow: hidden; text-decoration: none; color: inherit; border: 1px solid var(--brand-border);
+      transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), border-color 0.4s ease;
+      position: relative;
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 30px 55px -20px rgba(17,17,17,0.28); border-color: transparent; }
+    .service-card-media { position: relative; height: 190px; overflow: hidden; }
+    .service-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
+    .service-card:hover .service-card-media img { transform: scale(1.1); }
+    .service-card-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,12,14,0.75), transparent 60%); }
+    .service-card-body { padding: 1.75rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .service-card h3 { font-size: 1.12rem; margin-bottom: 0.6rem; }
+    .service-card p { font-size: 0.92rem; color: var(--brand-fg-secondary); flex: 1; margin-bottom: 1.1rem; }
+    .service-link-hint { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; font-weight: 600; color: var(--brand-accent); }
+    .service-link-hint svg { width: 15px; height: 15px; transition: transform 0.3s var(--ease-out); }
+    .service-card:hover .service-link-hint svg { transform: translateX(5px); }
+
+    /* ============================================================
+       BEST FIT + WHAT WE MEASURE
+       ============================================================ */
+    /* Section background photo — anchored bottom-left, fading out toward the
+       right/top so it reads as an ambient backdrop rather than competing
+       with the heading, cards or accordion text. Same radial-mask technique
+       already used for the "Who We Serve" section background. */
+    #home-best-fit { position: relative; overflow: hidden; }
+    #home-best-fit .container { position: relative; z-index: 2; }
+    .dh-bestfit-bg {
+      position: absolute; left: 0; bottom: 0; z-index: 0;
+      width: min(76%, 880px); height: min(600px, 94%);
+      background-image: url('assets/approach-data-analysis.jpg');
+      background-size: cover; background-position: 28% 60%;
+      opacity: 1;
+      -webkit-mask-image: radial-gradient(ellipse 88% 96% at 8% 96%, #000 0%, #000 34%, rgba(0,0,0,0.55) 58%, transparent 86%);
+      mask-image: radial-gradient(ellipse 88% 96% at 8% 96%, #000 0%, #000 34%, rgba(0,0,0,0.55) 58%, transparent 86%);
+      pointer-events: none;
+    }
+    .dh-bestfit-bg-fade {
+      position: absolute; inset: 0; z-index: 1;
+      background: radial-gradient(ellipse 82% 94% at 8% 98%, rgba(245,244,242,0.06) 0%, rgba(245,244,242,0.32) 46%, var(--brand-muted) 76%);
+      pointer-events: none;
+    }
+    .dh-bestfit-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: stretch; }
+    .dh-bestfit-col { display: flex; flex-direction: column; height: 100%; }
+    .dh-measure-col { display: flex; flex-direction: column; height: 100%; }
+    .measure-ring {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      background: conic-gradient(var(--brand-accent) 0deg, var(--brand-accent) 0deg, rgba(205,62,45,0.12) 0deg);
+      display: flex; align-items: center; justify-content: center; transition: background 1.2s var(--ease-out);
+      position: relative;
+    }
+    .measure-ring::after { content: ''; width: 32px; height: 32px; border-radius: 50%; background: #fff; }
+    .measure-ring svg.measure-icon { position: absolute; width: 16px; height: 16px; color: var(--brand-accent); }
+    /* Vertical accordion — same expand/collapse mechanism as the homepage FAQ
+       (grid-template-rows 0fr -> 1fr) reused here so the interaction language
+       stays consistent across the page. */
+    .measure-accordion { display: flex; flex-direction: column; gap: 0.85rem; }
+    .measure-accordion-item {
+      background: #fff; border: 1px solid var(--brand-border); border-radius: var(--radius-lg);
+      overflow: hidden; transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s var(--ease-out);
+    }
+    .measure-accordion-item:hover { transform: translateY(-3px); }
+    .measure-accordion-item.measure-open { border-color: var(--brand-accent); box-shadow: 0 16px 32px -18px rgba(205,62,45,0.25); }
+    .measure-accordion-btn {
+      width: 100%; display: flex; align-items: center; gap: 1rem;
+      background: none; border: none; cursor: pointer; text-align: left;
+      padding: 1.1rem 1.25rem; font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; color: var(--brand-fg);
+    }
+    .measure-accordion-title { flex: 1; }
+    .measure-accordion-chevron {
+      width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--brand-border); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; position: relative;
+      transition: background .3s ease, border-color .3s ease, transform .3s ease;
+    }
+    .measure-accordion-chevron::before, .measure-accordion-chevron::after { content: ''; position: absolute; background: var(--brand-fg); transition: background .3s ease, transform .3s ease; }
+    .measure-accordion-chevron::before { width: 10px; height: 2px; }
+    .measure-accordion-chevron::after { width: 2px; height: 10px; }
+    .measure-open .measure-accordion-chevron { background: var(--brand-accent); border-color: var(--brand-accent); transform: rotate(180deg); }
+    .measure-open .measure-accordion-chevron::before, .measure-open .measure-accordion-chevron::after { background: #fff; }
+    .measure-open .measure-accordion-chevron::after { transform: scaleY(0); }
+    .measure-accordion-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s var(--ease-out); }
+    .measure-open .measure-accordion-wrap { grid-template-rows: 1fr; }
+    .measure-accordion-inner { overflow: hidden; }
+    .measure-accordion-desc { padding: 0 1.25rem 1.25rem 4.75rem; font-size: 0.87rem; color: var(--brand-fg-secondary); line-height: 1.6; }
+    @media (max-width: 640px) {
+      .measure-accordion-btn { padding: 1rem; gap: 0.75rem; }
+      .measure-accordion-desc { padding: 0 1rem 1.1rem 1rem; }
+    }
+
+    /* ============================================================
+       DIFFERENTIATORS
+       ============================================================ */
+    .dh-diff-intro {
+      position: relative; overflow: hidden; border-radius: var(--radius-lg);
+      padding: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 5vw, 3rem);
+      margin-bottom: clamp(2.5rem, 5vw, 4rem); text-align: center;
+    }
+    .dh-diff-intro-bg {
+      position: absolute; inset: 0;
+      background-image: url('assets/differentiators-structured-process.jpg');
+      background-size: cover; background-position: center;
+      transform: scale(1.02);
+    }
+    .dh-diff-intro-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,12,0.88) 0%, rgba(10,10,12,0.82) 55%, rgba(10,10,12,0.92) 100%);
+    }
+    .dh-diff-intro .section-header { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; }
+    .dh-diff-intro .section-header h2 { color: #fff; }
+    .dh-diff-intro .section-header p { color: rgba(240,237,232,0.82); }
+    .diff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .diff-item {
+      background: #fff; border: 1px solid var(--brand-border); border-radius: var(--radius-lg);
+      padding: 1.75rem; position: relative; overflow: hidden;
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color .35s ease;
+    }
+    .diff-item:hover { transform: translateY(-6px); box-shadow: 0 22px 42px -18px rgba(17,17,17,0.22); border-color: transparent; }
+    .diff-item-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+    .diff-item-num { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: var(--brand-fg-tertiary); letter-spacing: 0.05em; }
+    .diff-item-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(205,62,45,0.08); color: var(--brand-accent); display: flex; align-items: center; justify-content: center; transition: background .3s ease, color .3s ease, transform .3s ease; }
+    .diff-item-icon svg { width: 19px; height: 19px; }
+    .diff-item:hover .diff-item-icon { background: var(--brand-accent); color: #fff; transform: rotate(-6deg) scale(1.06); }
+    .diff-item h3 { font-size: 1.02rem; margin-bottom: 0.55rem; }
+    .diff-item p { font-size: 0.9rem; color: var(--brand-fg-secondary); }
+
+    /* ============================================================
+       HOW IT WORKS / PROCESS
+       ============================================================ */
+    .dh-process-section { position: relative; background: var(--brand-muted); overflow: hidden; }
+    /* Subtle technical/blueprint grid — square-style, not a photo, so it can
+       never overpower the section. Fades out via mask toward the edges. */
+    .dh-process-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(17,17,17,0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17,17,17,0.055) 1px, transparent 1px);
+      background-size: 42px 42px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 0%, rgba(0,0,0,0.6) 45%, transparent 85%);
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 0%, rgba(0,0,0,0.6) 45%, transparent 85%);
+    }
+    .dh-process-glow {
+      position: absolute; width: 560px; height: 560px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(205,62,45,0.14), transparent 70%);
+      top: -200px; right: -140px; pointer-events: none;
+    }
+    .dh-process-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(245,244,242,0.15) 0%, rgba(245,244,242,0.55) 55%, var(--brand-muted) 100%);
+    }
+    .dh-process-section .container { position: relative; z-index: 2; }
+
+    /* Interactive step timeline */
+    .dh-timeline { position: relative; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+    .dh-timeline-rail {
+      position: absolute; top: 26px; left: calc(100% / 14); right: calc(100% / 14); height: 2px;
+      background: var(--brand-border); z-index: 1;
+    }
+    .dh-timeline-rail-fill {
+      position: absolute; inset: 0; width: 0%; background: linear-gradient(90deg, var(--brand-accent), #ff8a6e);
+      transition: width 1s var(--ease-out);
+    }
+    .dh-timeline-steps { display: flex; gap: 0.5rem; position: relative; z-index: 2; list-style: none; margin: 0; padding: 0; }
+    .dh-timeline-step { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+    .dh-timeline-node {
+      width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--brand-border);
+      display: flex; align-items: center; justify-content: center; font-family: var(--font-display);
+      font-weight: 700; font-size: 1.1rem; color: var(--brand-fg); margin-bottom: 1.15rem; background: #fff;
+      box-shadow: 0 6px 16px -8px rgba(17,17,17,0.18);
+      transition: background 0.4s var(--ease-out), border-color 0.4s ease, color 0.4s ease, transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+      position: relative; cursor: pointer; padding: 0; flex-shrink: 0;
+    }
+    .dh-timeline-node svg { width: 20px; height: 20px; position: absolute; opacity: 0; transition: opacity .4s ease; }
+    .dh-timeline-step.in .dh-timeline-node { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+    .dh-timeline-step.in .dh-timeline-node span { opacity: 0; }
+    .dh-timeline-step.in .dh-timeline-node svg { opacity: 1; }
+    .dh-timeline-node:hover, .dh-timeline-node:focus-visible { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(205,62,45,0.18); outline: none; }
+    .dh-timeline-step.active .dh-timeline-node { transform: scale(1.18); box-shadow: 0 0 0 8px rgba(205,62,45,0.22); }
+    .dh-timeline-card {
+      background: #fff; border: 1px solid var(--brand-border); border-radius: var(--radius-lg);
+      padding: 1.1rem 1rem; width: 100%; transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-out);
+      flex: 1 1 auto; display: flex; flex-direction: column;
+      box-shadow: 0 12px 28px -20px rgba(17,17,17,0.2);
+    }
+    .dh-timeline-step.active .dh-timeline-card { background: rgba(205,62,45,0.07); border-color: rgba(205,62,45,0.35); transform: translateY(-4px); }
+    .dh-timeline-card h3 { color: var(--brand-fg); font-size: 1rem; margin-bottom: 0.4rem; }
+    .dh-timeline-card p { color: var(--brand-fg-secondary); font-size: 0.85rem; }
+    @media (max-width: 900px) {
+      .dh-timeline-rail { left: 25px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+      .dh-timeline-rail-fill { width: 100%; height: 0%; }
+      .dh-timeline-steps { flex-direction: column; gap: 2rem; }
+      .dh-timeline-step { flex-direction: row; text-align: left; align-items: flex-start; gap: 1.1rem; }
+      .dh-timeline-node { margin-bottom: 0; }
+      .dh-timeline-card { flex: 1; }
+    }
+
+    /* ============================================================
+       FAQ ACCORDION
+       ============================================================ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.85rem; }
+    .faq-item {
+      background: #fff; border: 1px solid var(--brand-border); border-radius: var(--radius-lg);
+      overflow: hidden; transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .faq-item.faq-open { border-color: var(--brand-accent); box-shadow: 0 16px 32px -18px rgba(205,62,45,0.25); }
+    .faq-q-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      background: none; border: none; cursor: pointer; text-align: left;
+      padding: 1.25rem 1.5rem; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--brand-fg);
+    }
+    .faq-q-btn .faq-icon {
+      width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--brand-border); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; position: relative; transition: background .3s ease, border-color .3s ease, transform .3s ease;
+    }
+    .faq-q-btn .faq-icon::before, .faq-q-btn .faq-icon::after { content: ''; position: absolute; background: var(--brand-fg); transition: background .3s ease, transform .3s ease; }
+    .faq-q-btn .faq-icon::before { width: 10px; height: 2px; }
+    .faq-q-btn .faq-icon::after { width: 2px; height: 10px; }
+    .faq-open .faq-q-btn .faq-icon { background: var(--brand-accent); border-color: var(--brand-accent); transform: rotate(180deg); }
+    .faq-open .faq-q-btn .faq-icon::before, .faq-open .faq-q-btn .faq-icon::after { background: #fff; }
+    .faq-open .faq-q-btn .faq-icon::after { transform: scaleY(0); }
+    .faq-a-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s var(--ease-out); }
+    .faq-open .faq-a-wrap { grid-template-rows: 1fr; }
+    .faq-a-inner { overflow: hidden; }
+    .faq-a { padding: 0 1.5rem 1.4rem; font-size: 0.94rem; color: var(--brand-fg-secondary); max-width: 68ch; }
+
+    /* ============================================================
+       CTA BAND
+       ============================================================ */
+    .cta-band-section { position: relative; overflow: hidden; padding-block: clamp(4.5rem, 8vw, 7rem); }
+    .cta-band-bg { position: absolute; inset: 0; background-image: url('assets/cta-conversation.jpg'); background-size: cover; background-position: center; }
+    .cta-band-scrim { position: absolute; inset: 0; background: linear-gradient(110deg, rgba(10,10,14,0.92) 0%, rgba(10,10,14,0.78) 55%, rgba(10,10,14,0.5) 100%); }
+    .cta-band-content { position: relative; z-index: 2; max-width: 640px; }
+    .cta-band-content h2 { color: #fff; font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom: 1.25rem; }
+    .cta-band-body p { color: rgba(240,237,232,0.82); margin-bottom: 0.9rem; font-size: 1rem; }
+    .cta-band-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.75rem; }
+    .cta-band-glow { position: absolute; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(205,62,45,0.4), transparent 70%); bottom: -180px; right: -120px; z-index: 1; }
+
+    /* ============================================================
+       CONTACT
+       ============================================================ */
+    /* flex-wrap (not grid) on purpose: this section can be re-parented into the
+       fixed-width contact modal, so it must respond to its own container's
+       width rather than the viewport's, which a media query cannot do. */
+    .contact-grid { display: flex; flex-wrap: wrap; gap: clamp(2rem, 5vw, 4rem); align-items: flex-start; }
+    .contact-info-col { flex: 1 1 300px; min-width: 0; }
+    .contact-form-col { flex: 2 1 380px; min-width: 0; }
+    .contact-info-col { position: relative; border-radius: var(--radius-lg); overflow: hidden; padding: 2.25rem; background: linear-gradient(160deg, #17151c 0%, #0c0c0e 100%); color: #fff; }
+    .contact-info-col::before { content: ''; position: absolute; inset: 0; background-image: url('assets/contact-hero-bg.jpg'); background-size: cover; background-position: center; opacity: 0.22; }
+    .contact-info-col::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(12,12,14,0.72), rgba(12,12,14,0.92)); }
+    .contact-info-col > * { position: relative; z-index: 2; }
+    .contact-info-col h2 { color: #fff; }
+    .contact-info-col p.body-md { color: rgba(240,237,232,0.78) !important; }
+    .contact-detail-row { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    .contact-detail { display: flex; align-items: center; gap: 0.9rem; }
+    .contact-detail-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--brand-accent); flex-shrink: 0; }
+    .contact-detail-icon svg { width: 18px; height: 18px; }
+    .contact-detail-text a { font-weight: 600; font-size: 0.98rem; text-decoration: none; transition: color .2s ease; }
+    .contact-detail-text a:hover { color: var(--brand-accent); }
+    .contact-form-col {
+      background: #fff; border: 1px solid var(--brand-border); border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 3vw, 2.5rem); box-shadow: 0 30px 60px -30px rgba(17,17,17,0.25);
+    }
+    .form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.1rem; margin-bottom: 1.1rem; }
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.1rem; min-width: 0; }
+    .form-field input, .form-field textarea { width: 100%; min-width: 0; }
+    .form-row .form-field { margin-bottom: 0; }
+    .form-field label { font-size: 0.82rem; font-weight: 600; color: var(--brand-fg-secondary); }
+    .form-field input, .form-field textarea {
+      font-family: var(--font-body); font-size: 0.95rem; padding: 0.8rem 1rem; border-radius: var(--radius);
+      border: 1.5px solid var(--brand-border); background: var(--brand-muted); transition: border-color .2s ease, background .2s ease;
+    }
+    .form-field input:focus, .form-field textarea:focus { outline: none; border-color: var(--brand-accent); background: #fff; }
+    .form-field textarea { min-height: 120px; resize: vertical; }
+    .form-submit { margin-top: 0.5rem; }
+    .form-status { margin-top: 0.85rem; font-size: 0.88rem; min-height: 1.2em; }
+    .form-status.success { color: #1a7a3e; }
+    .form-status.error { color: var(--brand-accent); }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .dh-problem-grid, .dh-bestfit-grid { grid-template-columns: 1fr; }
+      .dh-problem-media img { height: 280px; }
+      .dh-wws-bg { width: 75%; height: min(480px, 70%); opacity: 0.8; }
+      .dh-bestfit-bg { width: 88%; height: min(420px, 68%); opacity: 0.8; }
+      .hero-stat-row .container { grid-template-columns: repeat(2, 1fr); }
+      .dh-hero-row { grid-template-columns: 1fr; }
+      .dh-hero-inner { max-width: 100%; }
+      .dh-hero-visual { max-width: 420px; margin: 2.5rem auto 0; }
+      .dh-hero-visual-main { aspect-ratio: 4 / 5; -webkit-mask-image: none; mask-image: none; }
+      /* The text column now runs much closer to full width, so the photo
+         needs to stay mostly hidden behind a wider opaque zone to keep it
+         readable — only a hint of the image shows at the far right edge. */
+      .dh-hero-scrim { --dh-fade-1: 80%; --dh-fade-2: 90%; --dh-fade-3: 97%; }
+    }
+    @media (max-width: 640px) {
+      .dh-hero { padding-block: calc(var(--header-h) + 1.5rem) 3.25rem; }
+      .page-hero-actions { flex-direction: column; align-items: stretch; }
+      .page-hero-actions .btn { justify-content: center; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .contact-info-col { padding: 1.75rem; }
+      .dh-wws-bg { width: 92%; height: 260px; opacity: 0.65; }
+      .dh-bestfit-bg { width: 96%; height: 220px; opacity: 0.6; }
+      .dh-hero-visual-accent, .dh-hero-visual-badge { display: none; }
+      .dh-hero-visual { max-width: 300px; }
+      .dh-hero-visual-main { aspect-ratio: 1 / 1; }
+      .dh-hero-scrim { --dh-fade-1: 92%; --dh-fade-2: 97%; --dh-fade-3: 100%; }
+    }
+
+    /* ============================================================
+       CONTACT MODAL — page-scoped fix (overrides assets/style.css
+       so the popup stays centered and its content stays scrollable
+       and reachable even when it is taller than the viewport).
+       ============================================================ */
+    html.page-index .contact-modal-overlay { padding: 1.5rem 1rem; }
+    html.page-index .contact-modal-dialog {
+      display: flex; flex-direction: column;
+      max-height: calc(100vh - 3rem);
+      padding: 0; overflow: hidden;
+    }
+    html.page-index .contact-modal-close { position: absolute; top: 1rem; right: 1rem; z-index: 6; }
+    html.page-index .contact-modal-body {
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 2.75rem 2.5rem 2.5rem;
+    }
+    html.page-index .contact-modal-body::-webkit-scrollbar { width: 8px; }
+    html.page-index .contact-modal-body::-webkit-scrollbar-thumb { background: var(--brand-border); border-radius: 8px; }
+    @media (max-width: 640px) {
+      html.page-index .contact-modal-overlay { padding: 1rem 0.6rem; }
+      html.page-index .contact-modal-dialog { max-height: calc(100vh - 1.5rem); border-radius: 14px; }
+      html.page-index .contact-modal-body { padding: 2.5rem 1.25rem 1.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.page-index .reveal, html.page-index .dh-hero-bg, html.page-index .dh-hero-glow, html.page-index .dh-marquee-track {
+        animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
+<div id="dh-progress" aria-hidden="true"></div>
 <a
   href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3"
   id="sticky-book-call"
@@ -49,7 +738,7 @@
         >
       </a>
       <span class="nav-brand-sep" aria-hidden="true"></span>
-      <a href="index.html" id="nav-brand-name" aria-label="DealerGTM home">DealerGTM</a>
+      <a href="index.html" id="nav-brand-name" aria-label="DealerGTM home"><span class="brand-dealer">Dealer</span><span class="brand-gtm">GTM</span></a>
       <span class="nav-brand-sep nav-brand-sep-tagline" aria-hidden="true"></span>
       <a href="https://www.motm.tech/" id="nav-motm-line" target="_blank" rel="noopener noreferrer">A brand under <strong>MOTM Technologies</strong></a>
     </div>
@@ -106,9 +795,18 @@
         </ul>
       </li>
       <li><a href="how-it-works.html">How It Works</a></li>
-      <li><a href="insights.html">Resources</a></li>
-      <li><a href="case-studies.html">Case Studies</a></li>
-      <li><a href="about.html">About</a></li>
+      <li class="nav-has-dropdown">
+        <a href="about.html">
+          About
+          <svg class="nav-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+        </ul>
+      </li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
 
@@ -181,13 +879,17 @@
         <a href="how-it-works.html" class="nav-mobile-link">How It Works</a>
       </div>
       <div class="nav-mobile-item">
-        <a href="insights.html" class="nav-mobile-link">Resources</a>
-      </div>
-      <div class="nav-mobile-item">
-        <a href="case-studies.html" class="nav-mobile-link">Case Studies</a>
-      </div>
-      <div class="nav-mobile-item">
-        <a href="about.html" class="nav-mobile-link">About</a>
+        <button class="nav-mobile-parent-btn" aria-expanded="false">
+          About
+          <svg class="nav-mobile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="nav-mobile-sub" role="list">
+          <a href="about.html">About</a>
+          <a href="resources.html">Resources</a>
+          <a href="case-studies.html">Case Studies</a>
+        </div>
       </div>
       <div class="nav-mobile-item">
         <a href="contact.html" class="nav-mobile-link">Contact</a>
@@ -229,12 +931,37 @@
       });
 
       // Mobile accordion
-      mobileMenu.querySelectorAll('.nav-mobile-parent-btn').forEach(function (btn) {
+      var mobileParentBtns = mobileMenu.querySelectorAll('.nav-mobile-parent-btn');
+      mobileParentBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           const item = btn.closest('.nav-mobile-item');
           const isOpen = item.classList.contains('open');
+          mobileParentBtns.forEach(function (otherBtn) {
+            otherBtn.closest('.nav-mobile-item').classList.remove('open');
+            otherBtn.setAttribute('aria-expanded', 'false');
+          });
           item.classList.toggle('open', !isOpen);
           btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+
+      // Desktop dropdowns: keep existing hover behavior, add click/tap toggle
+      var dropdownItems = nav.querySelectorAll('.nav-has-dropdown');
+      dropdownItems.forEach(function (item) {
+        var arrow = item.querySelector('.nav-dropdown-arrow');
+        if (!arrow) return;
+        arrow.addEventListener('click', function (e) {
+          e.preventDefault();
+          item.classList.toggle('open');
+        });
+      });
+
+      // Clicking outside an open dropdown closes it
+      document.addEventListener('click', function (e) {
+        dropdownItems.forEach(function (item) {
+          if (item.classList.contains('open') && !item.contains(e.target)) {
+            item.classList.remove('open');
+          }
         });
       });
 
@@ -269,30 +996,45 @@
 <main id="main" tabindex="-1">
 
   <!-- ── HERO ────────────────────────────────────────────────────────────── -->
-  <section class="page-hero" id="home-hero" aria-label="Hero">
-    <div class="page-hero-bg" aria-hidden="true"></div>
-    <div class="page-hero-scrim" aria-hidden="true"></div>
-    <div class="page-hero-content container">
-      <div class="page-hero-inner">
-        <span class="page-hero-kicker">Global Channel Development</span>
-        <h1 class="display-xl">
-          Build a Dealer &amp; Distributor Network<br>That Actually
-          <span class="accent-word"> Drives Revenue</span>
-        </h1>
-        <div class="page-hero-body">
-          <p>Adding another name to a distributor spreadsheet is not the same as building a channel. Every partner needs customer access in the territory that matters, product fit against what the market actually buys, technical or service capability to support installation and after-sales work, and enough commercial commitment to invest in stock, training and local marketing.</p>
-          <p>DealerGTM works with B2B manufacturers and industrial companies to find, qualify, appoint, onboard and activate dealers, distributors and channel partners across priority territories. We also help existing networks sell more consistently when the problem is not partner count but coverage, capability, accountability or activation.</p>
+  <section class="dh-hero" id="home-hero" aria-label="Hero">
+    <div class="dh-hero-bg" aria-hidden="true"></div>
+    <div class="dh-hero-glow" aria-hidden="true"></div>
+    <div class="dh-hero-scrim" aria-hidden="true"></div>
+    <div class="dh-hero-content container">
+      <div class="dh-hero-row">
+        <div class="dh-hero-inner">
+          <span class="page-hero-kicker">Global Channel Development</span>
+          <h1 class="display-xl">
+            Build a Dealer &amp; Distributor Network<br>That Actually
+            <span class="accent-word"> Drives Revenue</span>
+          </h1>
+          <div class="page-hero-body">
+            <p>Adding another name to a distributor spreadsheet is not the same as building a channel. Every partner needs customer access in the territory that matters, product fit against what the market actually buys, technical or service capability to support installation and after-sales work, and enough commercial commitment to invest in stock, training and local marketing.</p>
+            <p>DealerGTM works with B2B manufacturers and industrial companies to find, qualify, appoint, onboard and activate dealers, distributors and channel partners across priority territories. We also help existing networks sell more consistently when the problem is not partner count but coverage, capability, accountability or activation.</p>
+          </div>
+          <div class="page-hero-actions">
+            <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a href="services.html" class="btn btn-ghost-white">See Our Services</a>
+          </div>
         </div>
-        <div class="page-hero-actions">
-          <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to Us</a>
-          <a href="services.html" class="btn btn-ghost-white">See Our Services</a>
+        <div class="dh-hero-visual reveal" aria-hidden="true">
+          <div class="dh-hero-visual-main">
+            <img src="assets/hero-channel-systems.jpg" alt="Global logistics and channel network supporting DealerGTM's dealer and distributor programmes" loading="eager" decoding="async">
+          </div>
+          <div class="dh-hero-visual-accent">
+            <img src="assets/dpm-hero-network.jpg" alt="Distributor performance network" loading="lazy" decoding="async">
+          </div>
+          <div class="dh-hero-visual-badge">
+            <strong><span class="dh-count" data-target="7">0</span></strong>
+            <span>Specialist Services</span>
+          </div>
         </div>
       </div>
     </div>
-    <div class="hero-stat-row" aria-hidden="true">
+    <div class="hero-stat-row">
       <div class="container">
         <div class="hero-stat">
-          <span class="hero-stat-value">7</span>
+          <span class="hero-stat-value"><span class="dh-count" data-target="7">0</span></span>
           <span class="hero-stat-label">Specialist Services</span>
         </div>
         <div class="hero-stat">
@@ -312,8 +1054,8 @@
   </section>
 
   <!-- ── MARQUEE ──────────────────────────────────────────────────────────── -->
-  <div class="marquee-band" aria-hidden="true">
-    <div class="marquee-track">
+  <div class="dh-marquee" aria-hidden="true">
+    <div class="dh-marquee-track">
       <!-- set 1 -->
       <span class="marquee-item"><span class="marquee-dot"></span>Distributor Identification</span>
       <span class="marquee-item"><span class="marquee-dot"></span>Dealer Appointment</span>
@@ -342,21 +1084,40 @@
   </div>
 
   <!-- ── PROBLEM ──────────────────────────────────────────────────────────── -->
-  <section class="problem-section" id="home-problem" aria-label="Channel Development Is Harder Than It Looks">
+  <section class="dh-section" id="home-problem" aria-label="Channel Development Is Harder Than It Looks">
     <div class="container">
-      <div class="split-band">
-        <div class="split-image-col reveal">
-          <img src="assets/problem-channel-gaps.jpg" alt="Executive reviewing a channel territory map highlighting coverage gaps and overlapping distributor boundaries" loading="lazy">
+      <div class="dh-problem-grid">
+        <div class="dh-problem-media reveal">
+          <img src="assets/problem-channel-gaps.jpg" alt="Executive reviewing a channel territory map highlighting coverage gaps and overlapping distributor boundaries" loading="lazy" decoding="async">
+          <div class="dh-problem-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3,6 9,3 15,6 21,3 21,18 15,21 9,18 3,21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+            Territory &amp; coverage review
+          </div>
         </div>
-        <div class="split-content-col">
+        <div class="dh-problem-content">
           <span class="kicker reveal">The Problem</span>
           <h2 class="display-lg reveal">Channel Development Is Harder Than It Looks</h2>
-          <div class="problem-body">
-            <p class="reveal reveal-delay-1">For manufacturers and industrial companies where local relationships, geographic coverage, and technical support materially influence whether a sale happens, the channel partner question is never simple.</p>
-            <p class="reveal reveal-delay-2">Generic directories return unqualified candidates. Manual filtering consumes months of internal time without producing confident answers. Appointment decisions get rushed because there is no consistent evaluation framework, and the wrong partner gets signed.</p>
-            <p class="reveal reveal-delay-3">Territory boundaries are drawn on convenience or legacy lines rather than where customers actually are, leaving genuine whitespace unaddressed while over-serving low-value areas.</p>
-            <p class="reveal reveal-delay-4">Then the signed partner sits dormant. Onboarding amounts to a product catalog handover. Performance drifts after year one with no structured review. Underperformance goes unnoticed until annual renewal, by which point months of lost commercial opportunity have already passed.</p>
-            <p class="reveal reveal-delay-5"><strong>These are not isolated failures.</strong> They are predictable consequences of treating channel development as a series of one-off decisions rather than a connected system. DealerGTM exists to change that.</p>
+          <div class="dh-problem-list">
+            <div class="dh-problem-row reveal reveal-delay-1">
+              <div class="dh-problem-row-num">01</div>
+              <p>For manufacturers and industrial companies where local relationships, geographic coverage, and technical support materially influence whether a sale happens, the channel partner question is never simple.</p>
+            </div>
+            <div class="dh-problem-row reveal reveal-delay-2">
+              <div class="dh-problem-row-num">02</div>
+              <p>Generic directories return unqualified candidates. Manual filtering consumes months of internal time without producing confident answers. Appointment decisions get rushed because there is no consistent evaluation framework, and the wrong partner gets signed.</p>
+            </div>
+            <div class="dh-problem-row reveal reveal-delay-3">
+              <div class="dh-problem-row-num">03</div>
+              <p>Territory boundaries are drawn on convenience or legacy lines rather than where customers actually are, leaving genuine whitespace unaddressed while over-serving low-value areas.</p>
+            </div>
+            <div class="dh-problem-row reveal reveal-delay-4">
+              <div class="dh-problem-row-num">04</div>
+              <p>Then the signed partner sits dormant. Onboarding amounts to a product catalog handover. Performance drifts after year one with no structured review. Underperformance goes unnoticed until annual renewal, by which point months of lost commercial opportunity have already passed.</p>
+            </div>
+            <div class="dh-problem-row reveal reveal-delay-5">
+              <div class="dh-problem-row-num">05</div>
+              <p><strong>These are not isolated failures.</strong> They are predictable consequences of treating channel development as a series of one-off decisions rather than a connected system. DealerGTM exists to change that.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -364,49 +1125,64 @@
   </section>
 
   <!-- ── WHO WE SERVE ─────────────────────────────────────────────────────── -->
-  <section class="audience-section section" id="home-who-we-serve" aria-label="Who We Serve">
+  <section class="dh-section dh-section--muted" id="home-who-we-serve" aria-label="Who We Serve">
+    <div class="dh-wws-bg" aria-hidden="true"></div>
+    <div class="dh-wws-bg-fade" aria-hidden="true"></div>
     <div class="container">
-      <div class="section-header">
+      <div class="dh-audience-intro">
         <span class="kicker reveal">Who We Serve</span>
         <h2 class="display-lg reveal">Built for Manufacturers Who Compete Through Their Channel</h2>
         <p class="body-lg reveal">DealerGTM works with B2B manufacturers and industrial companies for whom the channel is a core commercial variable, not a secondary concern. If channel access, technical reseller capability, geographic coverage, or local relationships determine whether a sale happens, the quality of your partner network directly limits your revenue ceiling.</p>
+        <p class="audience-intro reveal">The manufacturers we work with are typically facing one of these situations:</p>
       </div>
-      <p class="audience-intro body-md reveal">The manufacturers we work with are typically facing one of these situations:</p>
       <div class="audience-grid" id="audience-grid">
         <div class="audience-card reveal reveal-delay-1">
+          <div class="audience-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg></div>
           <h3>Entering a new geographic market</h3>
           <p>No existing partner relationships in the territory, and no reliable way to identify which candidates are worth appointing.</p>
         </div>
         <div class="audience-card reveal reveal-delay-2">
+          <div class="audience-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></div>
           <h3>Replacing an underperforming or exiting partner</h3>
           <p>A distributor or dealer is leaving, or has stopped delivering, and the replacement decision needs to be made carefully and quickly.</p>
         </div>
         <div class="audience-card reveal reveal-delay-3">
+          <div class="audience-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
           <h3>Expanding an existing distribution footprint</h3>
           <p>Adjacent territories represent commercial opportunity, but the internal capacity to source and qualify new partners is limited.</p>
         </div>
         <div class="audience-card reveal reveal-delay-4">
+          <div class="audience-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7" stroke-dasharray="3 3"/></svg></div>
           <h3>Managing coverage gaps and overlaps</h3>
           <p>An existing network has underperforming territories, unclear boundaries, or structural gaps that are quietly costing revenue.</p>
         </div>
         <div class="audience-card reveal reveal-delay-5">
+          <div class="audience-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg></div>
           <h3>Building a multi-partner network across partner types</h3>
           <p>The right model may involve distributors, agents, dealers, or representatives across different territories, and the approach needs to reflect that complexity.</p>
         </div>
         <div class="audience-card reveal reveal-delay-6">
+          <div class="audience-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
           <h3>Onboarding multiple partners at once</h3>
           <p>A wave of new appointments requires a repeatable, structured onboarding process rather than an improvised one-by-one approach.</p>
         </div>
         <div class="audience-card reveal reveal-delay-7">
+          <div class="audience-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
           <h3>Formalising performance management</h3>
           <p>A mature network lacks a consistent review cadence, making it difficult to distinguish partners who need replacing from those who need better enablement.</p>
+        </div>
+        <div class="audience-card audience-card--cta reveal reveal-delay-1">
+          <div class="audience-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Don't See Your Situation?</h3>
+          <p>Every channel challenge is a little different. Talk to us about yours.</p>
+          <a href="contact.html" class="btn btn-primary audience-card-cta-btn" data-contact-modal>Talk to Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ── SERVICES GRID ────────────────────────────────────────────────────── -->
-  <section class="services-section" id="home-services-overview" aria-label="Services">
+  <section class="dh-section" id="home-services-overview" aria-label="Services">
     <div class="container">
       <div class="section-header">
         <span class="kicker reveal">Our Services</span>
@@ -416,161 +1192,204 @@
       <div class="services-grid">
 
         <a href="services-distributor-identification.html" class="service-card reveal reveal-delay-1">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <div class="service-card-media">
+            <img src="assets/di-hero-bg.jpg" alt="Warehouse and distribution facility representing distributor identification research" loading="lazy" decoding="async">
           </div>
-          <h3>Distributor Identification</h3>
-          <p>Research-driven identification of distributor candidates that match a defined profile, screened against your market, product category, and commercial requirements before you ever make contact.</p>
-          <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          <div class="service-card-body">
+            <h3>Distributor Identification</h3>
+            <p>Research-driven identification of distributor candidates that match a defined profile, screened against your market, product category, and commercial requirements before you ever make contact.</p>
+            <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
         </a>
 
         <a href="services-dealer-appointment.html" class="service-card reveal reveal-delay-2">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <div class="service-card-media">
+            <img src="assets/da-hero-bg.jpg" alt="Formal handshake representing a structured dealer appointment process" loading="lazy" decoding="async">
           </div>
-          <h3>Dealer Appointment</h3>
-          <p>A structured appointment process with a consistent evaluation framework, so the partner you sign is chosen on evidence, not availability or timing pressure.</p>
-          <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          <div class="service-card-body">
+            <h3>Dealer Appointment</h3>
+            <p>A structured appointment process with a consistent evaluation framework, so the partner you sign is chosen on evidence, not availability or timing pressure.</p>
+            <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
         </a>
 
         <a href="services-channel-partner-search.html" class="service-card reveal reveal-delay-3">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <div class="service-card-media">
+            <img src="assets/cps-hero-bg.jpg" alt="Global map view representing broad-remit channel partner search" loading="lazy" decoding="async">
           </div>
-          <h3>Channel Partner Search</h3>
-          <p>Broad-remit partner search across distributors, dealers, agents, and representatives, covering any region and any partner model appropriate to your go-to-market.</p>
-          <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          <div class="service-card-body">
+            <h3>Channel Partner Search</h3>
+            <p>Broad-remit partner search across distributors, dealers, agents, and representatives, covering any region and any partner model appropriate to your go-to-market.</p>
+            <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
         </a>
 
         <a href="services-partner-due-diligence.html" class="service-card reveal reveal-delay-4">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+          <div class="service-card-media">
+            <img src="assets/pdd-hero-bg.jpg" alt="Documents and reports representing partner due diligence assessment" loading="lazy" decoding="async">
           </div>
-          <h3>Partner Due Diligence</h3>
-          <p>Documented assessment of shortlisted candidates covering portfolio conflicts, customer coverage claims, service resourcing, and financial stability, before you commit.</p>
-          <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          <div class="service-card-body">
+            <h3>Partner Due Diligence</h3>
+            <p>Documented assessment of shortlisted candidates covering portfolio conflicts, customer coverage claims, service resourcing, and financial stability, before you commit.</p>
+            <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
         </a>
 
         <a href="services-territory-mapping.html" class="service-card reveal reveal-delay-5">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3,6 9,3 15,6 21,3 21,18 15,21 9,18 3,21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          <div class="service-card-media">
+            <img src="assets/hero-territory-mapping.jpg" alt="Territory map used to define distributor coverage boundaries" loading="lazy" decoding="async">
           </div>
-          <h3>Territory Mapping</h3>
-          <p>Territory definition based on customer location data and commercial logic, establishing clear boundaries before sourcing begins to prevent disputes and coverage gaps after appointment.</p>
-          <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          <div class="service-card-body">
+            <h3>Territory Mapping</h3>
+            <p>Territory definition based on customer location data and commercial logic, establishing clear boundaries before sourcing begins to prevent disputes and coverage gaps after appointment.</p>
+            <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
         </a>
 
         <a href="services-channel-onboarding-activation.html" class="service-card reveal reveal-delay-6">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"/></svg>
+          <div class="service-card-media">
+            <img src="assets/hero-activation.jpg" alt="Team activating a new channel partner into pipeline-generating activity" loading="lazy" decoding="async">
           </div>
-          <h3>Channel Onboarding &amp; Activation</h3>
-          <p>A structured activation plan designed to move signed partners from agreement to pipeline-generating activity within 60 to 120 days, rather than leaving productivity to chance.</p>
-          <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          <div class="service-card-body">
+            <h3>Channel Onboarding &amp; Activation</h3>
+            <p>A structured activation plan designed to move signed partners from agreement to pipeline-generating activity within 60 to 120 days, rather than leaving productivity to chance.</p>
+            <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
         </a>
 
-        <a href="services-distributor-performance-management.html" class="service-card reveal reveal-delay-7">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          </div>
-          <h3>Distributor Performance Management</h3>
-          <p>Ongoing structured review of partner performance against milestones set during activation, with a quarterly cadence that distinguishes underperformance from under-enablement.</p>
-          <span class="service-link-hint">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </a>
-
+      </div>
+      <div class="services-view-all reveal">
+        <a href="services.html" class="btn btn-outline">View All Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>
 
   <!-- ── BEST FIT + WHAT WE MEASURE ──────────────────────────────────────── -->
-  <section class="audience-section section" id="home-best-fit" aria-label="Best Fit and What We Measure">
+  <section class="dh-section dh-section--muted" id="home-best-fit" aria-label="Best Fit and What We Measure">
+    <div class="dh-bestfit-bg" aria-hidden="true"></div>
+    <div class="dh-bestfit-bg-fade" aria-hidden="true"></div>
     <div class="container">
-      <div class="section-header">
-        <span class="kicker reveal">Best Fit</span>
-        <h2 class="display-lg reveal">Who DealerGTM Is Built For</h2>
-        <p class="reveal">Manufacturers and industrial B2B companies where channel access, technical support, geographic coverage, or local relationships materially influence whether a sale happens.</p>
-      </div>
-      <p class="audience-intro body-md reveal" style="margin-top:-1rem;">What We Measure</p>
-      <div class="audience-grid" id="what-we-measure-grid">
-        <div class="audience-card reveal reveal-delay-1">
-          <h3>Qualified Partner Shortlist Size</h3>
-          <p>The number of candidates who have actually been screened against your defined criteria, not the size of a raw contact list.</p>
+      <div class="dh-bestfit-grid">
+        <div class="dh-bestfit-col">
+          <span class="kicker reveal">Best Fit</span>
+          <h2 class="display-lg reveal">Who DealerGTM Is Built For</h2>
+          <p class="reveal">Manufacturers and industrial B2B companies where channel access, technical support, geographic coverage, or local relationships materially influence whether a sale happens.</p>
         </div>
-        <div class="audience-card reveal reveal-delay-2">
-          <h3>Shortlist-to-Appointment Conversion Rate</h3>
-          <p>How effectively a validated shortlist translates into signed, active partners.</p>
-        </div>
-        <div class="audience-card reveal reveal-delay-3">
-          <h3>Time-to-First-Opportunity</h3>
-          <p>How quickly a newly appointed partner moves from agreement to genuine pipeline activity.</p>
-        </div>
-        <div class="audience-card reveal reveal-delay-4">
-          <h3>Revenue Per Active Partner</h3>
-          <p>The commercial output each partner is actually generating, tracked over time.</p>
+        <div class="dh-measure-col">
+          <p class="audience-intro body-md reveal">What We Measure</p>
+          <div class="measure-accordion" id="what-we-measure-grid">
+            <div class="measure-accordion-item measure-open reveal reveal-delay-1">
+              <button type="button" class="measure-accordion-btn" aria-expanded="true">
+                <span class="measure-ring" data-ring><svg class="measure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span>
+                <span class="measure-accordion-title">Qualified Partner Shortlist Size</span>
+                <span class="measure-accordion-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="measure-accordion-wrap">
+                <div class="measure-accordion-inner">
+                  <p class="measure-accordion-desc">The number of candidates who have actually been screened against your defined criteria, not the size of a raw contact list.</p>
+                </div>
+              </div>
+            </div>
+            <div class="measure-accordion-item reveal reveal-delay-2">
+              <button type="button" class="measure-accordion-btn" aria-expanded="false">
+                <span class="measure-ring" data-ring><svg class="measure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span>
+                <span class="measure-accordion-title">Shortlist-to-Appointment Conversion Rate</span>
+                <span class="measure-accordion-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="measure-accordion-wrap">
+                <div class="measure-accordion-inner">
+                  <p class="measure-accordion-desc">How effectively a validated shortlist translates into signed, active partners.</p>
+                </div>
+              </div>
+            </div>
+            <div class="measure-accordion-item reveal reveal-delay-3">
+              <button type="button" class="measure-accordion-btn" aria-expanded="false">
+                <span class="measure-ring" data-ring><svg class="measure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                <span class="measure-accordion-title">Time-to-First-Opportunity</span>
+                <span class="measure-accordion-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="measure-accordion-wrap">
+                <div class="measure-accordion-inner">
+                  <p class="measure-accordion-desc">How quickly a newly appointed partner moves from agreement to genuine pipeline activity.</p>
+                </div>
+              </div>
+            </div>
+            <div class="measure-accordion-item reveal reveal-delay-4">
+              <button type="button" class="measure-accordion-btn" aria-expanded="false">
+                <span class="measure-ring" data-ring><svg class="measure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+                <span class="measure-accordion-title">Revenue Per Active Partner</span>
+                <span class="measure-accordion-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="measure-accordion-wrap">
+                <div class="measure-accordion-inner">
+                  <p class="measure-accordion-desc">The commercial output each partner is actually generating, tracked over time.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ── DIFFERENTIATORS ──────────────────────────────────────────────────── -->
-  <section class="diff-section section" id="home-differentiators" aria-label="Why DealerGTM">
+  <section class="dh-section" id="home-differentiators" aria-label="Why DealerGTM">
     <div class="container">
-      <div class="diff-intro-row">
-        <div>
-          <span class="kicker reveal">Why DealerGTM</span>
-          <h2 class="display-lg reveal" style="margin-bottom:1.25rem;">Process-Level Answers to Process-Level Problems</h2>
-          <p class="diff-intro-body body-md reveal">Most channel development problems are not caused by a lack of effort. They are caused by process gaps: sourcing without a defined profile, appointing without a consistent framework, onboarding without an activation plan, and reviewing performance without a structured cadence. DealerGTM is built around closing those gaps at each stage.</p>
-        </div>
-        <div class="diff-right-img reveal">
-          <img src="assets/differentiators-structured-process.jpg" alt="Business professionals conducting a structured partner evaluation process in a modern boardroom" loading="lazy">
+      <div class="dh-diff-intro">
+        <div class="dh-diff-intro-bg" aria-hidden="true"></div>
+        <div class="dh-diff-intro-scrim" aria-hidden="true"></div>
+        <div class="section-header">
+          <span class="kicker kicker--light reveal">Why DealerGTM</span>
+          <h2 class="display-lg reveal">Process-Level Answers to Process-Level Problems</h2>
+          <p class="reveal">Most channel development problems are not caused by a lack of effort. They are caused by process gaps: sourcing without a defined profile, appointing without a consistent framework, onboarding without an activation plan, and reviewing performance without a structured cadence. DealerGTM is built around closing those gaps at each stage.</p>
         </div>
       </div>
       <div class="diff-grid">
 
         <div class="diff-item reveal reveal-delay-1">
-          <div class="diff-item-num">01</div>
+          <div class="diff-item-top"><div class="diff-item-num">01</div><div class="diff-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div></div>
           <h3>Profile before sourcing</h3>
           <p>A distributor profile is built and agreed before any candidate search begins. Shortlists are screened against that profile, producing candidates you can evaluate quickly rather than a long list requiring months of internal filtering.</p>
         </div>
 
         <div class="diff-item reveal reveal-delay-2">
-          <div class="diff-item-num">02</div>
+          <div class="diff-item-top"><div class="diff-item-num">02</div><div class="diff-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div></div>
           <h3>Documented evaluation at every stage</h3>
           <p>Every candidate considered receives a documented, criteria-based assessment. You receive context and reasoning, not just a recommendation, so the appointment decision is made on evidence.</p>
         </div>
 
         <div class="diff-item reveal reveal-delay-3">
-          <div class="diff-item-num">03</div>
+          <div class="diff-item-top"><div class="diff-item-num">03</div><div class="diff-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3,6 9,3 15,6 21,3 21,18 15,21 9,18 3,21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></div></div>
           <h3>Territory defined before sourcing starts</h3>
           <p>Territory boundaries are established using customer location data and commercial logic before any partner search begins. This prevents scope disputes, coverage overlaps, and territorial ambiguity from emerging after appointment.</p>
         </div>
 
         <div class="diff-item reveal reveal-delay-4">
-          <div class="diff-item-num">04</div>
+          <div class="diff-item-top"><div class="diff-item-num">04</div><div class="diff-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg></div></div>
           <h3>Due diligence that surfaces risk early</h3>
           <p>Undisclosed portfolio conflicts, overstated customer coverage, weak service resourcing, and financial instability are identified before commitment. Poor-fit partners are expensive and time-consuming to unwind.</p>
         </div>
 
         <div class="diff-item reveal reveal-delay-5">
-          <div class="diff-item-num">05</div>
+          <div class="diff-item-top"><div class="diff-item-num">05</div><div class="diff-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"/></svg></div></div>
           <h3>Activation built into the process</h3>
           <p>Signed partners are moved toward pipeline-generating activity within 60 to 120 days through a structured activation plan. The milestones set during activation become the baseline for ongoing performance tracking.</p>
         </div>
 
         <div class="diff-item reveal reveal-delay-6">
-          <div class="diff-item-num">06</div>
+          <div class="diff-item-top"><div class="diff-item-num">06</div><div class="diff-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div></div>
           <h3>Performance management with real distinction</h3>
           <p>A structured quarterly review cadence across the full partner network makes it possible to distinguish between a partner who needs replacing and one who needs better enablement or a corrected territory.</p>
         </div>
 
         <div class="diff-item reveal reveal-delay-7">
-          <div class="diff-item-num">07</div>
+          <div class="diff-item-top"><div class="diff-item-num">07</div><div class="diff-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div></div>
           <h3>Regional depth in Middle East, GCC, and Asia Pacific</h3>
           <p>Regional expertise in these markets improves the quality and relevance of candidates surfaced. The remit is global, with no artificial restriction to a single country or region.</p>
         </div>
 
         <div class="diff-item reveal reveal-delay-1">
-          <div class="diff-item-num">08</div>
+          <div class="diff-item-top"><div class="diff-item-num">08</div><div class="diff-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div></div>
           <h3>Works within your existing infrastructure</h3>
           <p>DealerGTM integrates with your existing CRM and reporting systems. No separate infrastructure is required, and no context is lost as you move between stages of the channel lifecycle.</p>
         </div>
@@ -580,98 +1399,104 @@
   </section>
 
   <!-- ── HOW IT WORKS ─────────────────────────────────────────────────────── -->
-  <section class="process-section section" id="home-how-it-works" aria-label="How It Works">
+  <section class="dh-section dh-process-section" id="home-how-it-works" aria-label="How It Works">
+    <div class="dh-process-bg" aria-hidden="true"></div>
+    <div class="dh-process-glow" aria-hidden="true"></div>
+    <div class="dh-process-scrim" aria-hidden="true"></div>
     <div class="container">
       <div class="section-header">
         <span class="kicker reveal">How It Works</span>
-        <h2 class="display-lg reveal" style="color:#ffffff;">From Market Coverage to Active Channel Revenue</h2>
+        <h2 class="display-lg reveal">From Market Coverage to Active Channel Revenue</h2>
       </div>
-      <div class="process-steps" role="list">
+      <div class="dh-timeline">
+        <div class="dh-timeline-rail" aria-hidden="true"><div class="dh-timeline-rail-fill" id="dh-rail-fill"></div></div>
+        <div class="dh-timeline-steps" role="list">
 
-        <div class="process-step reveal" role="listitem">
-          <div class="process-step-num" aria-hidden="true">1</div>
-          <div class="process-step-content">
-            <h3>Map</h3>
-            <p>Define products, territories, customer segments and channel requirements.</p>
+          <div class="dh-timeline-step reveal" role="listitem">
+            <button type="button" class="dh-timeline-node" aria-label="Step 1: Map"><span>1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+            <div class="dh-timeline-card">
+              <h3>Map</h3>
+              <p>Define products, territories, customer segments and channel requirements.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="process-step reveal reveal-delay-1" role="listitem">
-          <div class="process-step-num" aria-hidden="true">2</div>
-          <div class="process-step-content">
-            <h3>Identify</h3>
-            <p>Build a qualified partner universe against agreed criteria.</p>
+          <div class="dh-timeline-step reveal reveal-delay-1" role="listitem">
+            <button type="button" class="dh-timeline-node" aria-label="Step 2: Identify"><span>2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+            <div class="dh-timeline-card">
+              <h3>Identify</h3>
+              <p>Build a qualified partner universe against agreed criteria.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="process-step reveal reveal-delay-2" role="listitem">
-          <div class="process-step-num" aria-hidden="true">3</div>
-          <div class="process-step-content">
-            <h3>Evaluate</h3>
-            <p>Assess fit, capability, conflicts and genuine market reach.</p>
+          <div class="dh-timeline-step reveal reveal-delay-2" role="listitem">
+            <button type="button" class="dh-timeline-node" aria-label="Step 3: Evaluate"><span>3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button>
+            <div class="dh-timeline-card">
+              <h3>Evaluate</h3>
+              <p>Assess fit, capability, conflicts and genuine market reach.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="process-step reveal reveal-delay-3" role="listitem">
-          <div class="process-step-num" aria-hidden="true">4</div>
-          <div class="process-step-content">
-            <h3>Appoint</h3>
-            <p>Support commercial negotiation and formal partner selection.</p>
+          <div class="dh-timeline-step reveal reveal-delay-3" role="listitem">
+            <button type="button" class="dh-timeline-node" aria-label="Step 4: Appoint"><span>4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M9 13.5 7 22l5-3 5 3-2-8.5"/></svg></button>
+            <div class="dh-timeline-card">
+              <h3>Appoint</h3>
+              <p>Support commercial negotiation and formal partner selection.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="process-step reveal reveal-delay-4" role="listitem">
-          <div class="process-step-num" aria-hidden="true">5</div>
-          <div class="process-step-content">
-            <h3>Onboard</h3>
-            <p>Align product, sales, technical and service requirements.</p>
+          <div class="dh-timeline-step reveal reveal-delay-4" role="listitem">
+            <button type="button" class="dh-timeline-node" aria-label="Step 5: Onboard"><span>5</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></button>
+            <div class="dh-timeline-card">
+              <h3>Onboard</h3>
+              <p>Align product, sales, technical and service requirements.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="process-step reveal reveal-delay-5" role="listitem">
-          <div class="process-step-num" aria-hidden="true">6</div>
-          <div class="process-step-content">
-            <h3>Activate</h3>
-            <p>Create early opportunities and market activity.</p>
+          <div class="dh-timeline-step reveal reveal-delay-5" role="listitem">
+            <button type="button" class="dh-timeline-node" aria-label="Step 6: Activate"><span>6</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"/></svg></button>
+            <div class="dh-timeline-card">
+              <h3>Activate</h3>
+              <p>Create early opportunities and market activity.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="process-step reveal reveal-delay-6" role="listitem">
-          <div class="process-step-num" aria-hidden="true">7</div>
-          <div class="process-step-content">
-            <h3>Measure</h3>
-            <p>Monitor performance and improve coverage.</p>
+          <div class="dh-timeline-step reveal reveal-delay-6" role="listitem">
+            <button type="button" class="dh-timeline-node" aria-label="Step 7: Measure"><span>7</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></button>
+            <div class="dh-timeline-card">
+              <h3>Measure</h3>
+              <p>Monitor performance and improve coverage.</p>
+            </div>
           </div>
-        </div>
 
+        </div>
       </div>
-      <p class="reveal" style="margin-top:2.5rem;color:rgba(240,237,232,0.72);font-size:0.9375rem;line-height:1.7;max-width:68ch;">Every engagement should define partner criteria, territory priorities, evaluation standards, appointment milestones, activation checkpoints and performance measures before scale.</p>
+      <p class="reveal" style="margin-top:2.5rem;color:var(--brand-fg-secondary);font-size:0.9375rem;line-height:1.7;max-width:68ch;">Every engagement should define partner criteria, territory priorities, evaluation standards, appointment milestones, activation checkpoints and performance measures before scale.</p>
     </div>
   </section>
 
   <!-- ── HOMEPAGE FAQ ─────────────────────────────────────────────────────── -->
-  <section class="faq-section" id="home-faq" aria-label="Frequently Asked Questions">
+  <section class="dh-section" id="home-faq" aria-label="Frequently Asked Questions">
     <div class="container">
       <div class="section-header">
-        <span class="kicker reveal">Homepage FAQ</span>
+        <span class="kicker reveal">FAQ</span>
         <h2 class="display-lg reveal">Common Questions About Building a Channel Network</h2>
       </div>
       <div class="faq-list">
         <div class="faq-item reveal">
-          <p class="faq-q">How do you find distributors for industrial products?</p>
-          <p class="faq-a">Distributor identification starts with defined partner criteria — territory, product fit, and customer access — then researches and scores potential distributors against those criteria.</p>
+          <button class="faq-q-btn" aria-expanded="false">How do you find distributors for industrial products?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Distributor identification starts with defined partner criteria — territory, product fit, and customer access — then researches and scores potential distributors against those criteria.</p></div></div>
         </div>
         <div class="faq-item reveal reveal-delay-1">
-          <p class="faq-q">How many distributors should a manufacturer appoint per region?</p>
-          <p class="faq-a">The right number depends on market potential, customer density, and each partner's coverage capability; territory mapping should answer this per region.</p>
+          <button class="faq-q-btn" aria-expanded="false">How many distributors should a manufacturer appoint per region?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">The right number depends on market potential, customer density, and each partner's coverage capability; territory mapping should answer this per region.</p></div></div>
         </div>
         <div class="faq-item reveal reveal-delay-2">
-          <p class="faq-q">What is the difference between a distributor, dealer, and agent?</p>
-          <p class="faq-a">A distributor typically buys and resells stock, a dealer usually operates a fixed retail or service point, and an agent represents the manufacturer commercially without owning stock.</p>
+          <button class="faq-q-btn" aria-expanded="false">What is the difference between a distributor, dealer, and agent?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">A distributor typically buys and resells stock, a dealer usually operates a fixed retail or service point, and an agent represents the manufacturer commercially without owning stock.</p></div></div>
         </div>
         <div class="faq-item reveal reveal-delay-3">
-          <p class="faq-q">How is a new distributor activated after signing?</p>
-          <p class="faq-a">Activation combines training, a joint target-account plan, and 30/60/90-day checkpoints.</p>
+          <button class="faq-q-btn" aria-expanded="false">How is a new distributor activated after signing?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Activation combines training, a joint target-account plan, and 30/60/90-day checkpoints.</p></div></div>
         </div>
       </div>
     </div>
@@ -709,16 +1534,17 @@
   <section class="cta-band-section" id="home-cta-band" aria-label="Get in Touch">
     <div class="cta-band-bg" aria-hidden="true"></div>
     <div class="cta-band-scrim" aria-hidden="true"></div>
+    <div class="cta-band-glow" aria-hidden="true"></div>
     <div class="container">
       <div class="cta-band-content">
-        <span class="kicker reveal">Start a Conversation</span>
+        <span class="kicker kicker--light reveal">Start a Conversation</span>
         <h2 class="reveal">Start With a Conversation About Your Channel</h2>
         <div class="cta-band-body reveal">
           <p>Whether you are entering a new market, replacing an underperforming partner, building out a network from scratch, or trying to get more from an existing one, the first step is understanding what your channel development actually requires.</p>
           <p>If your network has grown without the structure to support it, or if it has not grown when it should have, talk to us.</p>
         </div>
         <div class="cta-band-actions reveal">
-          <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to Us</a>
+          <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           <a href="services.html" class="btn btn-ghost-white">See All Services</a>
         </div>
       </div>
@@ -726,13 +1552,13 @@
   </section>
 
   <!-- ── CONTACT FORM ──────────────────────────────────────────────────────── -->
-  <section class="contact-section" id="contact" aria-label="Contact Us">
+  <section class="dh-section" id="contact" aria-label="Contact Us">
     <div class="container">
       <div class="contact-grid">
         <div class="contact-info-col">
           <span class="kicker reveal">Get in Touch</span>
           <h2 class="display-md reveal" style="margin-bottom:1rem;">Let's Talk About Your Channel</h2>
-          <p class="body-md reveal" style="color:var(--brand-fg-secondary);max-width:44ch;margin-bottom:2.5rem;">Send us a message and we will come back to you. No obligation, no sales script, just a direct conversation about what your channel development requires.</p>
+          <p class="body-md reveal" style="max-width:44ch;margin-bottom:2.5rem;">Send us a message and we will come back to you. No obligation, no sales script, just a direct conversation about what your channel development requires.</p>
           <div class="contact-detail-row">
             <div class="contact-detail reveal reveal-delay-1">
               <div class="contact-detail-icon" aria-hidden="true">
@@ -787,6 +1613,18 @@
 
   const PROJECT_ID = "dealergtm-2";
 
+  /* ── SCROLL PROGRESS BAR ───────────────────────────────────────── */
+  const progressBar = document.getElementById('dh-progress');
+  function updateProgress() {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const scrollHeight = (doc.scrollHeight || document.body.scrollHeight) - doc.clientHeight;
+    const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
   /* ── SCROLL REVEAL ─────────────────────────────────────────────── */
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -816,10 +1654,106 @@
   /* ── PAUSE ANIMATIONS WHEN TAB HIDDEN ──────────────────────────── */
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      document.body.classList.add('paused');
+      document.body.classList.add('dh-paused');
     } else {
-      document.body.classList.remove('paused');
+      document.body.classList.remove('dh-paused');
     }
+  });
+
+  /* ── HERO COUNTER ──────────────────────────────────────────────── */
+  document.querySelectorAll('.dh-count').forEach(function (el) {
+    const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+    let current = 0;
+    const duration = 1200;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      current = Math.round(progress * target);
+      el.textContent = current;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+
+  /* ── MEASURE RING FILL ON SCROLL ──────────────────────────────── */
+  const rings = document.querySelectorAll('[data-ring]');
+  if ('IntersectionObserver' in window && rings.length) {
+    const ringIo = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.background = 'conic-gradient(var(--brand-accent) 360deg, rgba(205,62,45,0.12) 0deg)';
+          ringIo.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    rings.forEach(r => ringIo.observe(r));
+  }
+
+  /* ── HOW IT WORKS TIMELINE ────────────────────────────────────── */
+  const timelineSteps = document.querySelectorAll('.dh-timeline-step');
+  const railFill = document.getElementById('dh-rail-fill');
+  const isVerticalTimeline = () => window.matchMedia('(max-width: 900px)').matches;
+
+  function updateRailFill() {
+    if (!railFill || !timelineSteps.length) return;
+    const revealedCount = document.querySelectorAll('.dh-timeline-step.in').length;
+    const pct = (revealedCount / timelineSteps.length) * 100;
+    if (isVerticalTimeline()) {
+      railFill.style.width = '100%';
+      railFill.style.height = pct + '%';
+    } else {
+      railFill.style.height = '100%';
+      railFill.style.width = pct + '%';
+    }
+  }
+
+  if ('IntersectionObserver' in window && timelineSteps.length) {
+    const timelineIo = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          updateRailFill();
+        }
+      });
+    }, { threshold: 0.4 });
+    timelineSteps.forEach(step => timelineIo.observe(step));
+  }
+  window.addEventListener('resize', updateRailFill);
+
+  timelineSteps.forEach(function (step) {
+    const node = step.querySelector('.dh-timeline-node');
+    if (!node) return;
+    node.addEventListener('click', function () {
+      const isActive = step.classList.contains('active');
+      timelineSteps.forEach(s => s.classList.remove('active'));
+      step.classList.toggle('active', !isActive);
+    });
+  });
+
+  /* ── WHAT WE MEASURE ACCORDION ───────────────────────────────────── */
+  document.querySelectorAll('.measure-accordion-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const item = btn.closest('.measure-accordion-item');
+      const isOpen = item.classList.contains('measure-open');
+      document.querySelectorAll('.measure-accordion-item').forEach(function (other) {
+        other.classList.remove('measure-open');
+        other.querySelector('.measure-accordion-btn').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('measure-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ── FAQ ACCORDION ─────────────────────────────────────────────── */
+  document.querySelectorAll('.faq-q-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('faq-open');
+      item.classList.toggle('faq-open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
   });
 
   /* ── CONTACT FORM ──────────────────────────────────────────────── */
@@ -878,12 +1812,7 @@
   <div id="footer-inner">
     <div id="footer-top">
       <div id="footer-brand">
-        <a href="index.html" id="footer-logo" aria-label="DealerGTM home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/dealergtm-2.png"
-            alt="DealerGTM"
-          >
-        </a>
+        <a href="index.html" id="footer-logo" aria-label="DealerGTM home"><span class="brand-dealer">Dealer</span><span class="brand-gtm">GTM</span></a>
         <p id="footer-tagline">
           Specialist channel development for manufacturers entering and expanding in complex markets.
         </p>
@@ -920,7 +1849,6 @@
           <li><a href="services-territory-mapping.html">Territory Mapping</a></li>
           <li><a href="services-channel-onboarding-activation.html">Onboarding &amp; Activation</a></li>
           <li><a href="services-distributor-performance-management.html">Performance Management</a></li>
-          <li><a href="how-it-works.html">How It Works</a></li>
           <li><a href="services.html">All Solutions</a></li>
         </ul>
       </div>
@@ -931,7 +1859,7 @@
           <li><a href="industries.html">Industries</a></li>
           <li><a href="markets.html">Markets</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="insights.html">Resources</a></li>
+          <li><a href="resources.html">Resources</a></li>
           <li><a href="case-studies.html">Case Studies</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -1019,5 +1947,6 @@
     });
   })();
 </script>
+<script src="assets/contact-offcanvas.js" defer></script>
 </body>
 </html>
