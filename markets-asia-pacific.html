@@ -49,7 +49,7 @@
         >
       </a>
       <span class="nav-brand-sep" aria-hidden="true"></span>
-      <a href="index.html" id="nav-brand-name" aria-label="DealerGTM home">DealerGTM</a>
+      <a href="index.html" id="nav-brand-name" aria-label="DealerGTM home"><span class="brand-dealer">Dealer</span><span class="brand-gtm">GTM</span></a>
       <span class="nav-brand-sep nav-brand-sep-tagline" aria-hidden="true"></span>
       <a href="https://www.motm.tech/" id="nav-motm-line" target="_blank" rel="noopener noreferrer">A brand under <strong>MOTM Technologies</strong></a>
     </div>
@@ -106,9 +106,18 @@
         </ul>
       </li>
       <li><a href="how-it-works.html">How It Works</a></li>
-      <li><a href="insights.html">Resources</a></li>
-      <li><a href="case-studies.html">Case Studies</a></li>
-      <li><a href="about.html">About</a></li>
+      <li class="nav-has-dropdown">
+        <a href="about.html">
+          About
+          <svg class="nav-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+        </ul>
+      </li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
 
@@ -181,13 +190,17 @@
         <a href="how-it-works.html" class="nav-mobile-link">How It Works</a>
       </div>
       <div class="nav-mobile-item">
-        <a href="insights.html" class="nav-mobile-link">Resources</a>
-      </div>
-      <div class="nav-mobile-item">
-        <a href="case-studies.html" class="nav-mobile-link">Case Studies</a>
-      </div>
-      <div class="nav-mobile-item">
-        <a href="about.html" class="nav-mobile-link">About</a>
+        <button class="nav-mobile-parent-btn" aria-expanded="false">
+          About
+          <svg class="nav-mobile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="nav-mobile-sub" role="list">
+          <a href="about.html">About</a>
+          <a href="resources.html">Resources</a>
+          <a href="case-studies.html">Case Studies</a>
+        </div>
       </div>
       <div class="nav-mobile-item">
         <a href="contact.html" class="nav-mobile-link">Contact</a>
@@ -229,12 +242,37 @@
       });
 
       // Mobile accordion
-      mobileMenu.querySelectorAll('.nav-mobile-parent-btn').forEach(function (btn) {
+      var mobileParentBtns = mobileMenu.querySelectorAll('.nav-mobile-parent-btn');
+      mobileParentBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           const item = btn.closest('.nav-mobile-item');
           const isOpen = item.classList.contains('open');
+          mobileParentBtns.forEach(function (otherBtn) {
+            otherBtn.closest('.nav-mobile-item').classList.remove('open');
+            otherBtn.setAttribute('aria-expanded', 'false');
+          });
           item.classList.toggle('open', !isOpen);
           btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+
+      // Desktop dropdowns: keep existing hover behavior, add click/tap toggle
+      var dropdownItems = nav.querySelectorAll('.nav-has-dropdown');
+      dropdownItems.forEach(function (item) {
+        var arrow = item.querySelector('.nav-dropdown-arrow');
+        if (!arrow) return;
+        arrow.addEventListener('click', function (e) {
+          e.preventDefault();
+          item.classList.toggle('open');
+        });
+      });
+
+      // Clicking outside an open dropdown closes it
+      document.addEventListener('click', function (e) {
+        dropdownItems.forEach(function (item) {
+          if (item.classList.contains('open') && !item.contains(e.target)) {
+            item.classList.remove('open');
+          }
         });
       });
 
@@ -271,7 +309,9 @@
     <section class="page-hero" id="apac-hero" aria-label="Asia Pacific Overview">
       <div class="page-hero-bg" aria-hidden="true"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
+    <div class="page-hero-grid" aria-hidden="true"></div>
       <div class="page-hero-content container">
+      <div class="page-hero-row">
         <div class="page-hero-inner">
           <span class="page-hero-kicker">Asia Pacific</span>
           <h1 class="display-xl">
@@ -286,7 +326,13 @@
             <a href="markets.html" class="btn btn-ghost-white">All Markets</a>
           </div>
         </div>
+        <div class="page-hero-visual" aria-hidden="true">
+          <div class="page-hero-visual-frame">
+            <img src="assets/hero-activation.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
       </div>
+    </div>
       <div class="hero-stat-row" aria-hidden="true">
         <div class="container">
           <div class="hero-stat">
@@ -498,7 +544,7 @@
     </script>
 
     <!-- ─── CTA BAND ───────────────────────────────────────────────── -->
-    <section id="apac-cta" class="section-pad" aria-labelledby="cta-heading">
+    <section id="apac-cta" class="section-pad dgtm-cta-band" aria-labelledby="cta-heading">
       <div class="container">
         <div class="cta-band-inner reveal">
           <span class="section-kicker" style="color: rgba(255,255,255,.5);">Get Started</span>
@@ -539,7 +585,7 @@
                 </div>
                 <div class="form-group">
                   <label for="cf-phone">Phone</label>
-                  <input type="tel" id="cf-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
+                  <input type="tel" required id="cf-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
                 </div>
                 <div class="form-group">
                   <label for="cf-company">Company</label>
@@ -651,12 +697,7 @@
   <div id="footer-inner">
     <div id="footer-top">
       <div id="footer-brand">
-        <a href="index.html" id="footer-logo" aria-label="DealerGTM home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/dealergtm-2.png"
-            alt="DealerGTM"
-          >
-        </a>
+        <a href="index.html" id="footer-logo" aria-label="DealerGTM home"><span class="brand-dealer">Dealer</span><span class="brand-gtm">GTM</span></a>
         <p id="footer-tagline">
           Specialist channel development for manufacturers entering and expanding in complex markets.
         </p>
@@ -688,12 +729,11 @@
       </div>
 
       <div>
-        <p class="footer-col-heading">More Solutions</p>
+        <p class="footer-col-heading">More Services</p>
         <ul class="footer-col-links">
           <li><a href="services-territory-mapping.html">Territory Mapping</a></li>
           <li><a href="services-channel-onboarding-activation.html">Onboarding &amp; Activation</a></li>
           <li><a href="services-distributor-performance-management.html">Performance Management</a></li>
-          <li><a href="how-it-works.html">How It Works</a></li>
           <li><a href="services.html">All Solutions</a></li>
         </ul>
       </div>
@@ -704,7 +744,7 @@
           <li><a href="industries.html">Industries</a></li>
           <li><a href="markets.html">Markets</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="insights.html">Resources</a></li>
+          <li><a href="resources.html">Resources</a></li>
           <li><a href="case-studies.html">Case Studies</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -792,5 +832,6 @@
     });
   })();
 </script>
+<script src="assets/contact-offcanvas.js" defer></script>
 </body>
 </html>

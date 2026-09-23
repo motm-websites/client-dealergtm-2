@@ -6,23 +6,117 @@
    - site navigation (#nav)
    - site footer (#footer)
    Page-specific styles remain inline on each page.
-   ============================================================ */
+   ============================================================
 
-/* ---- Sticky Book a Call button ---- */
+   TABLE OF CONTENTS
+   ------------------------------------------------------------
+   1. GLOBAL (shared verbatim by every page, in this order)
+      - Sticky "Book a Call" button
+      - Site navigation (#nav, dropdowns, mobile menu)
+      - Site footer (#footer)
+      - Global image/svg/video reset
+      - Legacy hero override (kept verbatim — see note at its
+        definition; parts of it are still relied on by every
+        page's mobile/reduced-motion hero behaviour)
+      - Split-band image fix
+      - Contact form popup/modal
+      - Sticky "Contact Us" button + right-side offcanvas contact panel
+        (button and panel markup are injected by assets/contact-offcanvas.js;
+        the panel reproduces the contact.html enquiry form design so it
+        looks identical regardless of which page it is opened from)
+
+   2. PAGE-SPECIFIC (one block per page, scoped under its own
+      html.page-<name> selector so pages never affect each
+      other; each block defines its own custom properties,
+      resets, typography, layout, hero, sections, buttons/forms,
+      footer-area overrides and responsive media queries, in
+      that order). Blocks appear in this file in this order:
+        about.html, case-studies.html, contact.html,
+        how-it-works.html,
+        industries-electrical-electronics.html,
+        industries-industrial-automation-controls.html,
+        industries-machinery-capital-equipment.html,
+        industries-packaging-processing-equipment.html,
+        industries-precision-manufacturing-engineering.html,
+        industries-pumps-valves-fluid-handling.html,
+        industries.html, resources.html (scope: .page-insights),
+        markets-asia-pacific.html, markets-europe.html,
+        markets-middle-east-gcc.html, markets-north-america.html,
+        markets.html,
+        resources-distributor-vs-dealer-vs-agent.html,
+        resources-exclusive-vs-non-exclusive-distributor-agreement.html,
+        services-channel-onboarding-activation.html,
+        services-channel-partner-search.html,
+        services-dealer-appointment.html,
+        services-distributor-identification.html,
+        services-distributor-performance-management.html,
+        services-partner-due-diligence.html,
+        services-territory-mapping.html, services.html,
+        who-we-serve.html
+      index.html is NOT in this list: like demohomepage.html, it is
+      fully self-contained with its own inline <style> block (scope
+      html.page-index), so it has no block here.
+      Each block is marked with a banner:
+        /* ==================== <file>.html (scope: .page-X) ==================== *\/
+      Use that banner text to jump to a page's styles.
+   ------------------------------------------------------------ */
+
+/* ---- Sticky Book a Call button ----
+   Icon-only fab: the "Book a Call" label is kept in the DOM (and via
+   aria-label) for accessibility/SEO, but visually hidden (font-size: 0)
+   in favour of a calendar glyph drawn with a CSS mask so no page markup
+   needs to change. ---- */
   #sticky-book-call {
     position: fixed;
     right: clamp(1rem, 3vw, 2rem);
     bottom: clamp(1rem, 3vw, 2rem);
     z-index: 1200;
+    display: block;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    font-size: 0;
+    line-height: 0;
+    text-indent: -9999px;
+    overflow: hidden;
     box-shadow: 0 10px 30px rgba(0,0,0,0.24);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  #sticky-book-call:hover { transform: translateY(-2px) scale(1.04); }
+  /* Absolutely centered (not flex-centered) so the hidden "Book a Call"
+     text node — kept in the DOM for accessibility — can never skew the
+     icon's position, regardless of its zero-size layout box. */
+  #sticky-book-call::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    background-color: currentColor;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
   }
   @media (max-width: 640px) {
     #sticky-book-call {
-      padding: 0.7rem 1.1rem;
-      font-size: 0.82rem;
+      width: 48px;
+      height: 48px;
       right: 1rem;
       bottom: 1rem;
     }
+    #sticky-book-call::before { width: 20px; height: 20px; }
   }
 
 /* ---- Site navigation ---- */
@@ -426,7 +520,8 @@
       white-space: nowrap;
       transition: color 0.2s ease;
     }
-    #nav-brand-name:hover { color: var(--brand-accent, #cd3e2d); }
+    #nav-brand-name .brand-dealer { color: var(--brand-fg, #111111); }
+    #nav-brand-name .brand-gtm { color: var(--brand-accent, #cd3e2d); }
     #nav-motm-line {
       display: inline-block;
       font-family: var(--font-body, 'Inter', system-ui, sans-serif);
@@ -445,7 +540,7 @@
     #nav-links > li > a,
     #nav-links > li > button {
       padding: 0.5rem 0.42rem;
-      font-size: 0.77rem;
+      font-size: 0.82rem;
     }
     #nav-cta a { padding: 0.55rem 1rem; font-size: 0.82rem; }
 
@@ -500,7 +595,17 @@
     #footer-logo {
       display: inline-block;
       height: 36px;
+      line-height: 36px;
+      font-family: var(--font-display, 'Space Grotesk', sans-serif);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      text-decoration: none;
     }
+
+    #footer-logo .brand-dealer { color: rgba(255, 255, 255, 0.92); }
+    #footer-logo .brand-gtm { color: var(--brand-accent, #cd3e2d); }
 
     #footer-logo img {
       height: 36px;
@@ -609,6 +714,17 @@
     #footer-accent-bar span:nth-child(2) { width: 14px; opacity: 0.55; }
     #footer-accent-bar span:nth-child(3) { width: 8px; opacity: 0.28; }
 
+    #footer-motm-line {
+      display: inline-block;
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+    }
+    #footer-motm-line strong { color: rgba(255, 255, 255, 0.78); font-weight: 600; }
+    #footer-motm-line:hover, #footer-motm-line:hover strong { color: var(--brand-accent, #cd3e2d); }
+
+    /* ---- Footer responsive breakpoints ---- */
     @media (max-width: 960px) {
       #footer-top {
         grid-template-columns: 1fr 1fr;
@@ -644,17 +760,6 @@
         gap: 0.75rem;
       }
     }
-
-    #footer-motm-line {
-      display: inline-block;
-      margin-top: 0.25rem;
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.45);
-      text-decoration: none;
-    }
-    #footer-motm-line strong { color: rgba(255, 255, 255, 0.78); font-weight: 600; }
-    #footer-motm-line:hover, #footer-motm-line:hover strong { color: var(--brand-accent, #cd3e2d); }
-  
 
 
 /* ---- Global image/svg/video reset (was duplicated inline on every page) ---- */
@@ -816,6 +921,516 @@ img,svg,video{max-width:100%;height:auto;display:block}
 body.contact-modal-open { overflow: hidden; }
 @media (max-width: 640px) {
   .contact-modal-dialog { padding: 1.75rem 1.25rem; border-radius: 8px; }
+}
+
+/* ---- Sticky "Contact Us" button + right-side offcanvas contact panel ----
+   Markup for these elements is injected by assets/contact-offcanvas.js on
+   every page. Values below are hardcoded (rather than using each page's
+   scoped custom properties) so the panel always matches the contact.html
+   form design, regardless of which page it is opened from. ---- */
+#sticky-contact-btn {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  padding: 1.6rem 0.9rem;
+  background: linear-gradient(165deg, #d8503e 0%, #cd3e2d 50%, #a53321 100%);
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.25s ease, padding 0.25s ease;
+}
+#sticky-contact-btn:hover {
+  background: linear-gradient(165deg, #e25b48 0%, #cd3e2d 45%, #8f2c1d 100%);
+  padding-right: 1.15rem;
+}
+#sticky-contact-btn:focus-visible { outline: 2px solid #cd3e2d; outline-offset: 3px; }
+#sticky-contact-btn svg { display: none; }
+@media (max-width: 640px) {
+  #sticky-contact-btn { padding: 1.3rem 0.7rem; font-size: 0.72rem; letter-spacing: 0.16em; border-radius: 12px 0 0 12px; }
+  #sticky-contact-btn:hover { padding-right: 0.85rem; }
+}
+
+#contact-offcanvas-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(17, 17, 17, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+#contact-offcanvas-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease;
+}
+
+#contact-offcanvas-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  height: 100dvh;
+  width: min(480px, 100vw);
+  max-width: 100vw;
+  background: #ffffff;
+  z-index: 10001;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.25);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#contact-offcanvas-panel.is-open { transform: translateX(0); }
+
+body.contact-offcanvas-open { overflow: hidden; }
+
+#contact-offcanvas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e0e0e0;
+  flex: none;
+}
+#contact-offcanvas-header h2 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111111;
+  margin: 0;
+}
+#contact-offcanvas-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(17, 17, 17, 0.06);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease;
+}
+#contact-offcanvas-close:hover { background: rgba(17, 17, 17, 0.12); }
+#contact-offcanvas-close:focus-visible { outline: 2px solid #cd3e2d; outline-offset: 2px; }
+
+#contact-offcanvas-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+#contact-offcanvas-body .oc-kicker {
+  display: inline-block;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #cd3e2d;
+  margin-bottom: 0.6rem;
+}
+#contact-offcanvas-body h3 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.25;
+  margin: 0 0 0.6rem;
+}
+#contact-offcanvas-body > p {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.92rem;
+  color: #555555;
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+}
+#contact-offcanvas-panel .form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+#contact-offcanvas-panel .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+#contact-offcanvas-panel .form-group label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #555555;
+}
+#contact-offcanvas-panel .form-group input,
+#contact-offcanvas-panel .form-group select,
+#contact-offcanvas-panel .form-group textarea {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: #111111;
+  background: #ffffff;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 0.65rem 0.9rem;
+  width: 100%;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+}
+#contact-offcanvas-panel .form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+#contact-offcanvas-panel .form-group input:focus,
+#contact-offcanvas-panel .form-group select:focus,
+#contact-offcanvas-panel .form-group textarea:focus {
+  border-color: #cd3e2d;
+  box-shadow: 0 0 0 3px rgba(205, 62, 45, 0.12);
+}
+#contact-offcanvas-panel .form-group textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+#contact-offcanvas-panel .form-group input::placeholder,
+#contact-offcanvas-panel .form-group textarea::placeholder { color: #aaaaaa; }
+#contact-offcanvas-panel .form-submit-row {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+#contact-offcanvas-panel .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2.25rem;
+  border-radius: 4px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+}
+#contact-offcanvas-panel .btn:active { transform: translateY(0); }
+#contact-offcanvas-panel .btn:focus-visible { outline: 2px solid #cd3e2d; outline-offset: 3px; }
+#contact-offcanvas-panel .btn-primary { background: #cd3e2d; color: #ffffff; }
+#contact-offcanvas-panel .btn-primary:hover { background: #942d20; box-shadow: 0 6px 24px rgba(205, 62, 45, 0.25); }
+#contact-offcanvas-panel .btn-primary[disabled] { opacity: 0.7; cursor: not-allowed; }
+#contact-offcanvas-panel .form-note {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: #555555;
+  line-height: 1.5;
+  margin: 0;
+}
+#contact-offcanvas-panel .form-note a { color: #cd3e2d; text-decoration: underline; text-underline-offset: 2px; }
+#contact-offcanvas-panel .form-note a:hover { color: #942d20; }
+#contact-offcanvas-panel .form-status {
+  display: none;
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+#contact-offcanvas-panel .form-status.success { display: block; background: rgba(40, 160, 80, 0.1); border: 1px solid rgba(40, 160, 80, 0.3); color: #1a6630; }
+#contact-offcanvas-panel .form-status.error { display: block; background: rgba(205, 62, 45, 0.08); border: 1px solid rgba(205, 62, 45, 0.3); color: #942d20; }
+
+@media (max-width: 640px) {
+  #contact-offcanvas-panel { width: 100vw; }
+  #contact-offcanvas-header { padding: 1rem 1.25rem; }
+  #contact-offcanvas-body { padding: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #contact-offcanvas-overlay,
+  #contact-offcanvas-panel,
+  #sticky-contact-btn { transition-duration: 0.001s; }
+}
+
+/* ---- Shared dark CTA band (Services / Industries / Markets pages) ----
+   One definition governs the "bottom CTA band above the contact form"
+   on services.html, industries.html, markets.html and every one of
+   their subpages. Added via an extra `dgtm-cta-band` class on each
+   page's existing CTA <section> — its own id, other classes, and every
+   piece of inner markup/text/links are left exactly as they were.
+   `!important` is used deliberately: each page still carries its own
+   older, more specific `html.page-X .cta-band-inner / .cta-inner /
+   .section-kicker / ...` rules, and several of those class names
+   (.kicker, .section-kicker, .page-hero-actions, .btn-primary, ...)
+   are reused elsewhere on the same page for unrelated sections, so
+   deleting them page-by-page risks breaking something outside this
+   component. Scoping every override under the `.dgtm-cta-band`
+   ancestor keeps the effect confined to this one section on this one
+   page, so `!important` here is safe. ---- */
+.dgtm-cta-band {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background: #0a0a0c !important;
+  padding-block: clamp(4.5rem, 8vw, 7.5rem) !important;
+}
+.dgtm-cta-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.09) 1px, transparent 1px);
+  background-size: 92px 92px;
+  -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, transparent 22%, #000 74%);
+  mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, transparent 22%, #000 74%);
+  pointer-events: none;
+}
+/* Four corner glows (not one centered glow) — matches the reference:
+   a subtle #cd3e2d bloom in each corner that fades toward the clean
+   center, rather than a single glow behind the heading. */
+.dgtm-cta-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle 420px at 0% 0%, rgba(205,62,45,0.38) 0%, transparent 68%),
+    radial-gradient(circle 420px at 100% 0%, rgba(205,62,45,0.38) 0%, transparent 68%),
+    radial-gradient(circle 420px at 0% 100%, rgba(205,62,45,0.32) 0%, transparent 68%),
+    radial-gradient(circle 420px at 100% 100%, rgba(205,62,45,0.32) 0%, transparent 68%);
+  pointer-events: none;
+}
+.dgtm-cta-band > .container {
+  position: relative !important;
+  z-index: 2 !important;
+}
+/* Targets whichever wrapper div each page already uses (.cta-band-inner,
+   .cta-inner, .cta-band-grid, ...) positionally, so no page needs its
+   wrapper renamed. */
+.dgtm-cta-band > .container > div {
+  max-width: 700px !important;
+  margin-inline: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 1.15rem !important;
+}
+.dgtm-cta-band h2 {
+  color: #ffffff !important;
+  font-family: 'Space Grotesk', system-ui, sans-serif !important;
+  font-size: clamp(1.6rem, 3vw, 2.35rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  max-width: 28ch;
+  margin: 0 !important;
+}
+.dgtm-cta-band p {
+  color: rgba(240,237,232,0.72) !important;
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+  max-width: 62ch;
+  margin: 0 !important;
+}
+.dgtm-cta-band p a { color: #ffffff; text-decoration: underline; text-underline-offset: 2px; }
+.dgtm-cta-band p a:hover { color: #cd3e2d; }
+.dgtm-cta-band .kicker,
+.dgtm-cta-band .section-kicker,
+.dgtm-cta-band .section-label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: #ffbfa8 !important;
+  justify-content: center !important;
+  margin: 0 !important;
+}
+.dgtm-cta-band .kicker::before,
+.dgtm-cta-band .section-kicker::before,
+.dgtm-cta-band .section-label::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: #cd3e2d;
+  border-radius: 2px;
+}
+.dgtm-cta-band .cta-band-action,
+.dgtm-cta-band .cta-band-actions,
+.dgtm-cta-band .page-hero-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 1rem !important;
+  justify-content: center !important;
+  margin: 0.35rem 0 0 !important;
+}
+.dgtm-cta-band .btn.btn-primary {
+  background: #cd3e2d !important;
+  border-color: #cd3e2d !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 26px rgba(205,62,45,0.32) !important;
+}
+.dgtm-cta-band .btn.btn-primary:hover {
+  background: #a53321 !important;
+  border-color: #a53321 !important;
+}
+.dgtm-cta-band .btn.btn-ghost-white {
+  background: rgba(255,255,255,0.06) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255,255,255,0.35) !important;
+}
+.dgtm-cta-band .btn.btn-ghost-white:hover {
+  background: rgba(255,255,255,0.14) !important;
+  border-color: #ffffff !important;
+}
+@media (max-width: 640px) {
+  .dgtm-cta-band { padding-block: clamp(3.5rem, 12vw, 5rem) !important; }
+  /* Smaller corner-glow radius on narrow viewports — at full 420px radius
+     the four corner blooms overlap into a near-solid wash on a ~390px
+     screen, which reads as heavy rather than subtle. */
+  .dgtm-cta-band::after {
+    background:
+      radial-gradient(circle 200px at 0% 0%, rgba(205,62,45,0.34) 0%, transparent 68%),
+      radial-gradient(circle 200px at 100% 0%, rgba(205,62,45,0.34) 0%, transparent 68%),
+      radial-gradient(circle 200px at 0% 100%, rgba(205,62,45,0.28) 0%, transparent 68%),
+      radial-gradient(circle 200px at 100% 100%, rgba(205,62,45,0.28) 0%, transparent 68%);
+  }
+  .dgtm-cta-band .cta-band-action,
+  .dgtm-cta-band .cta-band-actions,
+  .dgtm-cta-band .page-hero-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .dgtm-cta-band .btn { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dgtm-cta-band::before { transition: none; }
+}
+
+/* ---- Shared "Key Highlights" hero strip (Services pages) ----
+   One definition governs the 4-item highlight strip at the bottom of the
+   hero on services.html and every one of its subpages. Added via an
+   extra `dgtm-hero-stats` class on each page's existing
+   `.hero-stat-row` — its position within the hero (order, margin-top,
+   z-index, etc.) is untouched, only its own look and its descendants'
+   layout/typography are restyled here. `!important` is used for the
+   same reason as `.dgtm-cta-band` above: each page still carries its
+   own older, more specific `html.page-X .hero-stat...` rules, and
+   `.hero-stat`/`.hero-stat-value`/`.hero-stat-label` are reused as-is
+   (same class names, no markup change) so those old rules would
+   otherwise still apply. No content/text was added — the circular
+   check icon is drawn entirely with a CSS pseudo-element. ---- */
+.dgtm-hero-stats {
+  background: transparent !important;
+  border-top: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding-block: 1.5rem !important;
+}
+.dgtm-hero-stats .container {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 0 !important;
+  background: rgba(9,7,7,0.86) !important;
+  border: 1px solid rgba(205,62,45,0.28) !important;
+  border-radius: 14px !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  overflow: hidden !important;
+  box-shadow: 0 18px 40px -22px rgba(0,0,0,0.55) !important;
+}
+.dgtm-hero-stats .hero-stat {
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: auto 1fr !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  column-gap: 0.85rem !important;
+  row-gap: 0.1rem !important;
+  padding: 1.2rem 1.4rem !important;
+  border-right: 1px solid rgba(205,62,45,0.18) !important;
+  text-align: left !important;
+}
+.dgtm-hero-stats .hero-stat:last-child { border-right: none !important; }
+.dgtm-hero-stats .hero-stat::before {
+  content: '';
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid rgba(205,62,45,0.55);
+  background-color: rgba(205,62,45,0.12);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+}
+.dgtm-hero-stats .hero-stat-value {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  align-self: end !important;
+  font-family: 'Space Grotesk', system-ui, sans-serif !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  color: #ffffff !important;
+  line-height: 1.25 !important;
+}
+.dgtm-hero-stats .hero-stat-label {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  align-self: start !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: rgba(240,237,232,0.62) !important;
+  line-height: 1.3 !important;
+}
+@media (max-width: 720px) {
+  /* Smoothly wrap to a 2x2 grid before stacking fully on small phones. */
+  .dgtm-hero-stats .container { grid-template-columns: 1fr 1fr !important; }
+  .dgtm-hero-stats .hero-stat:nth-child(2n) { border-right: none !important; }
+  .dgtm-hero-stats .hero-stat:nth-child(-n+2) { border-bottom: 1px solid rgba(205,62,45,0.18) !important; }
+}
+@media (max-width: 460px) {
+  .dgtm-hero-stats .container { grid-template-columns: 1fr !important; }
+  .dgtm-hero-stats .hero-stat {
+    border-right: none !important;
+    border-bottom: 1px solid rgba(205,62,45,0.18) !important;
+  }
+  .dgtm-hero-stats .hero-stat:last-child { border-bottom: none !important; }
 }
 
 
@@ -991,11 +1606,11 @@ html.page-about .page-hero {
 html.page-about .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('../assets/about-hero-network.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      will-change: transform;
-      animation: heroBgDrift__page-about 28s ease-in-out infinite alternate;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 @keyframes heroBgDrift__page-about {
       from { transform: scale(1.0) translateY(0); }
@@ -1043,6 +1658,59 @@ html.page-about .page-hero-actions {
       flex-wrap: wrap;
       padding-bottom: 0.25rem;
     }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-about .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-about .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-about .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-about .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-about .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-about .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-about .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-about .page-hero-row { grid-template-columns: 1fr; }
+  html.page-about .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-about .page-hero-inner { order: 1; }
+}
+
 /* Hero stat row */
 html.page-about .hero-stat-row {
       position: relative;
@@ -1052,6 +1720,14 @@ html.page-about .hero-stat-row {
       background: rgba(10,10,14,0.55);
       backdrop-filter: blur(10px);
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-about .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-about .hero-stat-row .container {
       display: flex;
       flex-wrap: wrap;
@@ -1242,12 +1918,59 @@ html.page-about .step-card p {
       line-height: 1.65;
     }
 /* ── GLOBAL SECTION ─────────────────────────────────────────── */
-html.page-about .global-section { background: var(--panel-dark); color: #ffffff; }
+html.page-about .global-section { background: var(--panel-dark); color: #ffffff; position: relative; }
+html.page-about .global-section .container { position: relative; z-index: 2; }
+/* World-map background photo (reuses the same asset already used in this
+   page's own hero) — starts directly below the kicker/accent-bar/heading
+   block and fills the space underneath it, staying prominent on the left
+   and fading out via a mask toward the right (and softly at its own top/
+   bottom edges) so it reads as an ambient backdrop rather than competing
+   with the copy. Pure CSS (pseudo-elements), so no markup changes are
+   needed and the sticky headline column's positioning is unaffected —
+   deliberately NOT using `overflow: hidden` on `.global-section` here,
+   since that would break `.global-headline-col`'s `position: sticky`
+   above. The `top` offset is an approximate clearance for the heading
+   block above it (kicker + accent bar + two-line h2 + section padding),
+   which is intentional: the soft mask means a little overlap with the
+   heading's own bottom margin blends rather than looking cut off. */
+html.page-about .global-section::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 260px;
+      z-index: 0;
+      width: min(60%, 740px);
+      height: min(480px, 62%);
+      background-image: url('../assets/about-hero-network.jpg');
+      background-size: cover;
+      background-position: 22% 45%;
+      opacity: 0.9;
+      -webkit-mask-image: radial-gradient(ellipse 80% 88% at 6% 46%, #000 0%, #000 30%, rgba(0,0,0,0.5) 58%, transparent 88%);
+      mask-image: radial-gradient(ellipse 80% 88% at 6% 46%, #000 0%, #000 30%, rgba(0,0,0,0.5) 58%, transparent 88%);
+      pointer-events: none;
+    }
+html.page-about .global-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(17,17,17,0.02) 0%, rgba(17,17,17,0.3) 42%, var(--panel-dark) 74%);
+      pointer-events: none;
+    }
 html.page-about .global-inner {
       display: grid;
       grid-template-columns: 1fr 1.4fr;
       gap: clamp(3rem, 7vw, 6rem);
       align-items: start;
+    }
+/* Sticky headline column — same pattern already used for the sibling
+   "Philosophy" section (.philosophy-headline) so a short kicker/heading
+   block next to much taller body content (paragraphs + region cards)
+   stays in view while scrolling instead of leaving empty space below
+   it once the body column runs on past its height. */
+html.page-about .global-headline-col {
+      position: sticky;
+      top: 120px;
     }
 html.page-about .global-headline-col h2 { color: #ffffff; margin-bottom: 1.25rem; }
 html.page-about .global-headline-col .kicker { color: var(--brand-accent); }
@@ -1268,16 +1991,18 @@ html.page-about .global-regions {
       margin-top: 2.5rem;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      gap: 1.25rem;
     }
 html.page-about .region-card {
       background: rgba(255,255,255,0.05);
       border: 1px solid rgba(255,255,255,0.10);
       border-radius: 6px;
-      padding: 1.5rem;
-      transition: background 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+      padding: 1.6rem;
+      transition: background 0.25s var(--ease-out), border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
     }
 html.page-about .region-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.35);
       background: rgba(255,255,255,0.08);
       border-color: rgba(205,62,45,0.5);
     }
@@ -1469,12 +2194,15 @@ html.page-about .divider {
       html.page-about .approach-intro { grid-template-columns: 1fr; }
       html.page-about .approach-steps { grid-template-columns: 1fr 1fr; }
       html.page-about .global-inner { grid-template-columns: 1fr; }
+      html.page-about .global-headline-col { position: static; }
+      html.page-about .global-section::before { top: 190px; width: 80%; height: min(300px, 40%); opacity: 0.5; }
       html.page-about .global-regions { grid-template-columns: 1fr 1fr; }
       html.page-about .contact-grid { grid-template-columns: 1fr; }
     }
 @media (max-width: 620px) {
 html.page-about .approach-steps { grid-template-columns: 1fr; }
 html.page-about .global-regions { grid-template-columns: 1fr; }
+html.page-about .global-section::before { top: 150px; width: 100%; height: 190px; opacity: 0.35; }
 html.page-about .form-row { grid-template-columns: 1fr; }
 html.page-about .hero-stat { flex: 1 1 50%; }
 }
@@ -1670,12 +2398,13 @@ html.page-case-studies .page-hero {
       background: #1a1714;
     }
 html.page-case-studies .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url(../assets/cta-conversation.jpg);
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-case-studies .page-hero.loaded .page-hero-bg { transform: scale(1); }
 html.page-case-studies .page-hero-scrim {
@@ -1724,6 +2453,59 @@ html.page-case-studies .page-hero-body p {
       text-shadow: 0 1px 6px rgba(10,8,6,.45);
     }
 html.page-case-studies .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-case-studies .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-case-studies .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-case-studies .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-case-studies .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-case-studies .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-case-studies .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-case-studies .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-case-studies .page-hero-row { grid-template-columns: 1fr; }
+  html.page-case-studies .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-case-studies .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-case-studies .hero-stat-row {
       position: relative; z-index: 2;
@@ -1731,6 +2513,14 @@ html.page-case-studies .hero-stat-row {
       margin-top: auto;
       padding-top: 1.75rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-case-studies .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-case-studies .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
 html.page-case-studies .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
 html.page-case-studies .hero-stat-value {
@@ -2310,11 +3100,11 @@ html.page-contact .page-hero {
 html.page-contact .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('../assets/contact-hero-bg.jpg');
-      background-size: cover;
-      background-position: center 30%;
-      transform: scale(1.04);
-      animation: heroBgSettle__page-contact 1.4s var(--ease-out) forwards;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 @keyframes heroBgSettle__page-contact {
       to { transform: scale(1); }
@@ -2389,6 +3179,59 @@ html.page-contact .page-hero-actions {
       opacity: 0;
       animation: heroActionsIn__page-contact 0.6s 0.75s var(--ease-out) forwards;
     }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-contact .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-contact .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-contact .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-contact .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-contact .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-contact .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-contact .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-contact .page-hero-row { grid-template-columns: 1fr; }
+  html.page-contact .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-contact .page-hero-inner { order: 1; }
+}
+
 @keyframes heroActionsIn__page-contact {
       from { opacity: 0; transform: translateY(12px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -3326,804 +4169,6 @@ html.page-how-it-works section,
 html.page-how-it-works .container { position: relative; z-index: 1; }
 
 
-/* ==================== index.html (scope: .page-index) ==================== */
-/* ─── TOKENS ─────────────────────────────────────────────────────────── */
-html.page-index {
-      --brand-bg: #ffffff;
-      --brand-fg: #111111;
-      --brand-accent: #cd3e2d;
-      --brand-accent-2: #942d20;
-      --brand-muted: #f5f4f2;
-      --brand-border: #e0ddd8;
-      --brand-fg-secondary: #4a4a4a;
-      --brand-fg-tertiary: #767676;
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-body: 'Inter', system-ui, sans-serif;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-      --radius: 4px;
-      --radius-lg: 8px;
-      --container: 1200px;
-      --section-gap: clamp(5rem, 8vw, 9rem);
-      --header-h: 72px;
-    }
-/* ─── RESET ──────────────────────────────────────────────────────────── */
-html.page-index *,
-html.page-index *::before,
-html.page-index *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html.page-index { overflow-x: hidden; scroll-behavior: smooth; }
-html.page-index body {
-      overflow-x: clip;
-      background: var(--brand-bg);
-      color: var(--brand-fg);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-html.page-index img,
-html.page-index svg,
-html.page-index video { max-width: 100%; height: auto; display: block; }
-html.page-index a { color: inherit; text-decoration: none; }
-html.page-index ul,
-html.page-index ol { list-style: none; }
-html.page-index button { cursor: pointer; border: none; background: none; font: inherit; }
-/* ─── SKIP LINK ──────────────────────────────────────────────────────── */
-html.page-index .skip-link {
-      position: absolute; top: -100%; left: 1rem;
-      background: var(--brand-fg); color: var(--brand-bg);
-      padding: 0.5rem 1rem; border-radius: var(--radius);
-      font-size: 0.875rem; z-index: 9999;
-      transition: top 0.2s;
-    }
-html.page-index .skip-link:focus { top: 1rem; }
-/* ─── CONTAINER ──────────────────────────────────────────────────────── */
-html.page-index .container {
-      width: 100%;
-      max-width: var(--container);
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-    }
-/* ─── TYPOGRAPHY SCALE ───────────────────────────────────────────────── */
-html.page-index .display-xl {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5vw, 4rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-html.page-index .display-lg {
-      font-family: var(--font-display);
-      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-html.page-index .display-md {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 2.5vw, 2rem);
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-    }
-html.page-index .body-lg { font-size: clamp(1.0625rem, 1.5vw, 1.1875rem); line-height: 1.7; }
-html.page-index .body-md { font-size: 1rem; line-height: 1.7; }
-html.page-index .body-sm { font-size: 0.875rem; line-height: 1.6; }
-html.page-index .label {
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-html.page-index .kicker {
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-    }
-/* ─── BUTTONS ────────────────────────────────────────────────────────── */
-html.page-index .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.875rem 2rem;
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      border-radius: var(--radius);
-      transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.22s var(--ease-out);
-      text-shadow: none;
-    }
-html.page-index .btn-primary {
-      background: var(--brand-accent);
-      color: #fff;
-    }
-html.page-index .btn-primary:hover,
-html.page-index .btn-primary:focus-visible {
-      background: var(--brand-accent-2);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(205, 62, 45, 0.28);
-    }
-html.page-index .btn-outline {
-      background: transparent;
-      color: var(--brand-fg);
-      border: 2px solid var(--brand-fg);
-    }
-html.page-index .btn-outline:hover,
-html.page-index .btn-outline:focus-visible {
-      background: var(--brand-fg);
-      color: var(--brand-bg);
-      transform: translateY(-2px);
-    }
-html.page-index .btn-ghost-white {
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      border: 2px solid rgba(255,255,255,0.5);
-    }
-html.page-index .btn-ghost-white:hover,
-html.page-index .btn-ghost-white:focus-visible {
-      background: #fff;
-      color: var(--brand-fg);
-      transform: translateY(-2px);
-    }
-html.page-index :focus-visible {
-      outline: 2px solid var(--brand-accent);
-      outline-offset: 3px;
-    }
-@media (pointer: coarse) {
-html.page-index .btn { min-height: 44px; }
-}
-/* ─── SECTION WRAPPER ────────────────────────────────────────────────── */
-html.page-index .section { padding-block: var(--section-gap); }
-html.page-index .section--muted { background: var(--brand-muted); }
-html.page-index .section--dark {
-      background: #111111;
-      color: #f0ede8;
-    }
-html.page-index .section-header { margin-bottom: clamp(2.5rem, 4vw, 4rem); }
-html.page-index .section-header .kicker { margin-bottom: 0.75rem; }
-html.page-index .section-header p {
-      max-width: 68ch;
-      color: var(--brand-fg-secondary);
-      margin-top: 1rem;
-    }
-html.page-index .section--dark .section-header p { color: rgba(240,237,232,0.7); }
-/* ─── BACKGROUND ENVIRONMENT LAYER ──────────────────────────────────── */
-html.page-index body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(205,62,45,0.04) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 50% at 0% 100%, rgba(205,62,45,0.03) 0%, transparent 70%);
-      animation: envShift__page-index 60s ease-in-out infinite alternate;
-    }
-@keyframes envShift__page-index {
-      from { opacity: 0.6; }
-      to   { opacity: 1; }
-    }
-html.page-index main { position: relative; z-index: 1; }
-/* ─── HERO ───────────────────────────────────────────────────────────── */
-html.page-index .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-top: calc(var(--header-h) + clamp(3rem, 6vw, 5rem));
-      padding-bottom: clamp(4rem, 7vw, 7rem);
-      overflow: hidden;
-    }
-html.page-index .page-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('../assets/hero-channel-systems.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.03);
-      animation: heroZoom__page-index 22s ease-in-out infinite alternate;
-    }
-@keyframes heroZoom__page-index {
-      from { transform: scale(1.03); }
-      to   { transform: scale(1.08); }
-    }
-html.page-index .page-hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(105deg, rgba(10,10,14,0.82) 0%, rgba(10,10,14,0.58) 55%, rgba(10,10,14,0.32) 100%),
-        linear-gradient(to top, rgba(10,10,14,0.6) 0%, transparent 45%);
-    }
-html.page-index .page-hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-    }
-html.page-index .page-hero-inner {
-      max-width: 780px;
-    }
-html.page-index .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      padding: 0.35rem 0.9rem;
-      border: 1px solid rgba(205,62,45,0.5);
-      border-radius: 2px;
-      background: rgba(205,62,45,0.08);
-    }
-html.page-index .page-hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.2rem, 5vw, 3.75rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      color: #ffffff;
-      margin-bottom: 1.75rem;
-      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
-    }
-html.page-index .page-hero h1 .accent-word {
-      color: var(--brand-accent);
-    }
-html.page-index .page-hero-body {
-      color: rgba(240, 237, 232, 0.88);
-      font-size: clamp(1rem, 1.5vw, 1.125rem);
-      line-height: 1.75;
-      max-width: 62ch;
-      margin-bottom: 2.5rem;
-      text-shadow: 0 1px 8px rgba(0,0,0,0.3);
-    }
-html.page-index .page-hero-body p + p { margin-top: 1.1em; }
-html.page-index .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-    }
-html.page-index .hero-stat-row {
-      position: relative;
-      z-index: 2;
-      margin-top: auto;
-      padding-top: 1.75rem;
-      border-top: 1px solid rgba(240,237,232,0.15);
-    }
-html.page-index .hero-stat-row .container {
-      display: flex;
-      gap: 2.5rem;
-      flex-wrap: wrap;
-    }
-html.page-index .hero-stat {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-html.page-index .hero-stat-value {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-html.page-index .hero-stat-label {
-      font-size: 0.78rem;
-      color: rgba(240,237,232,0.65);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-@media (max-width: 600px) {
-html.page-index .hero-stat-row { display: none; }
-}
-/* ─── MARQUEE ────────────────────────────────────────────────────────── */
-html.page-index .marquee-band {
-      padding-block: 1.1rem;
-      background: var(--brand-fg);
-      overflow: hidden;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-html.page-index .marquee-track {
-      display: flex;
-      gap: 0;
-      width: max-content;
-      animation: marqueeScroll__page-index 36s linear infinite;
-    }
-@media (prefers-reduced-motion: reduce) {
-html.page-index .marquee-track { animation: none; }
-}
-@keyframes marqueeScroll__page-index {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
-html.page-index .marquee-item {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding-inline: 2.5rem;
-      white-space: nowrap;
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.55);
-    }
-html.page-index .marquee-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--brand-accent);
-      flex-shrink: 0;
-    }
-/* ─── PROBLEM SECTION ────────────────────────────────────────────────── */
-html.page-index .problem-section { padding-block: var(--section-gap); background: var(--brand-muted); }
-html.page-index .split-band {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: stretch;
-    }
-html.page-index .split-image-col {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      position: relative;
-    }
-html.page-index .split-image-col img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-html.page-index .split-content-col { display: flex; flex-direction: column; justify-content: center; }
-html.page-index .split-content-col .kicker { margin-bottom: 0.75rem; }
-html.page-index .split-content-col h2 { margin-bottom: 1.5rem; }
-html.page-index .problem-body p { color: var(--brand-fg-secondary); margin-bottom: 1.1em; max-width: 66ch; }
-html.page-index .problem-body p:last-child { margin-bottom: 0; }
-html.page-index .problem-body p strong {
-      color: var(--brand-fg);
-      font-weight: 600;
-    }
-@media (max-width: 860px) {
-html.page-index .split-band { grid-template-columns: 1fr; }
-html.page-index .split-image-col { min-height: 300px; }
-html.page-index .split-image-col img { height: 300px; }
-}
-/* ─── WHO WE SERVE ───────────────────────────────────────────────────── */
-html.page-index .audience-section { padding-block: var(--section-gap); }
-html.page-index .audience-intro { max-width: 68ch; color: var(--brand-fg-secondary); margin-bottom: 3rem; }
-html.page-index .audience-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
-html.page-index .audience-card {
-      background: var(--brand-muted);
-      border: 1px solid var(--brand-border);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), border-color 0.22s;
-    }
-html.page-index .audience-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 3px; height: 100%;
-      background: var(--brand-accent);
-      transform: scaleY(0);
-      transform-origin: top;
-      transition: transform 0.28s var(--ease-out);
-    }
-html.page-index .audience-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); border-color: rgba(205,62,45,0.25); }
-html.page-index .audience-card:hover::before { transform: scaleY(1); }
-html.page-index .audience-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.0625rem;
-      font-weight: 600;
-      margin-bottom: 0.6rem;
-      color: var(--brand-fg);
-    }
-html.page-index .audience-card p { font-size: 0.9375rem; color: var(--brand-fg-secondary); line-height: 1.65; }
-html.page-index .audience-card.in { animation: cardIn__page-index 0.45s var(--ease-out) both; }
-@keyframes cardIn__page-index {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-/* ─── SERVICES GRID ──────────────────────────────────────────────────── */
-html.page-index .services-section { padding-block: var(--section-gap); background: var(--brand-muted); }
-html.page-index .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.25rem;
-    }
-html.page-index .service-card {
-      background: var(--brand-bg);
-      border: 1px solid var(--brand-border);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), border-color 0.22s;
-      position: relative;
-      overflow: hidden;
-    }
-html.page-index .service-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--brand-accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s var(--ease-out);
-    }
-html.page-index .service-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); border-color: rgba(205,62,45,0.2); }
-html.page-index .service-card:hover::after { transform: scaleX(1); }
-html.page-index .service-icon {
-      width: 40px; height: 40px;
-      background: rgba(205,62,45,0.1);
-      border-radius: var(--radius);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-html.page-index .service-icon svg { width: 20px; height: 20px; color: var(--brand-accent); }
-html.page-index .service-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.0625rem;
-      font-weight: 600;
-      color: var(--brand-fg);
-    }
-html.page-index .service-card p { font-size: 0.9rem; color: var(--brand-fg-secondary); line-height: 1.65; flex: 1; }
-html.page-index .service-link-hint {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--brand-accent);
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-top: auto;
-    }
-html.page-index .service-link-hint svg { width: 14px; height: 14px; transition: transform 0.2s; }
-html.page-index .service-card:hover .service-link-hint svg { transform: translateX(4px); }
-/* ─── DIFFERENTIATORS ────────────────────────────────────────────────── */
-html.page-index .diff-section { padding-block: var(--section-gap); }
-html.page-index .diff-intro-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-      margin-bottom: 4rem;
-    }
-html.page-index .diff-intro-body { color: var(--brand-fg-secondary); max-width: 62ch; }
-html.page-index .diff-right-img {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      height: 360px;
-    }
-html.page-index .diff-right-img img { width: 100%; height: 100%; object-fit: cover; }
-html.page-index .diff-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-html.page-index .diff-item {
-      padding: 1.75rem;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--brand-border);
-      background: var(--brand-muted);
-      transition: box-shadow 0.22s var(--ease-out), transform 0.22s var(--ease-out);
-    }
-html.page-index .diff-item:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.07); transform: translateY(-3px); }
-html.page-index .diff-item-num {
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--brand-accent);
-      margin-bottom: 0.75rem;
-    }
-html.page-index .diff-item h3 {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-      color: var(--brand-fg);
-    }
-html.page-index .diff-item p { font-size: 0.9rem; color: var(--brand-fg-secondary); line-height: 1.65; }
-@media (max-width: 860px) {
-html.page-index .diff-intro-row { grid-template-columns: 1fr; }
-html.page-index .diff-right-img { height: 240px; }
-}
-/* ─── HOW IT WORKS ───────────────────────────────────────────────────── */
-html.page-index .process-section {
-      padding-block: var(--section-gap);
-      background:
-        linear-gradient(160deg, rgba(17,17,17,0.90) 0%, rgba(17,17,17,0.78) 45%, rgba(17,17,17,0.93) 100%),
-        url('../assets/home-how-it-works-bg.jpg') center 30% / cover no-repeat;
-      background-color: var(--brand-fg);
-      color: #f0ede8;
-    }
-html.page-index .process-section .section-header .kicker { color: var(--brand-accent); }
-html.page-index .process-section .section-header h2 { color: #ffffff; }
-html.page-index .process-section .section-header p { color: rgba(240,237,232,0.7); }
-html.page-index .process-intro { max-width: 68ch; color: rgba(240,237,232,0.72); margin-bottom: 3.5rem; font-size: 1.0625rem; line-height: 1.75; }
-html.page-index .process-intro p + p { margin-top: 1em; }
-html.page-index .process-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      position: relative;
-    }
-html.page-index .process-steps::before {
-      content: '';
-      position: absolute;
-      left: 28px;
-      top: 40px;
-      bottom: 40px;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--brand-accent), rgba(205,62,45,0.15));
-    }
-html.page-index .process-step {
-      display: grid;
-      grid-template-columns: 60px 1fr;
-      gap: 2rem;
-      align-items: start;
-      padding-block: 2.25rem;
-      border-bottom: 1px solid rgba(240,237,232,0.07);
-      position: relative;
-      transition: background 0.22s;
-    }
-html.page-index .process-step:last-child { border-bottom: none; }
-html.page-index .process-step-num {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(205,62,45,0.15);
-      border: 2px solid var(--brand-accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: var(--brand-accent);
-      flex-shrink: 0;
-      position: relative;
-      z-index: 1;
-      transition: background 0.22s, color 0.22s;
-    }
-html.page-index .process-step:hover .process-step-num {
-      background: var(--brand-accent);
-      color: #fff;
-    }
-html.page-index .process-step-content { padding-block: 0.5rem; }
-html.page-index .process-step-content h3 {
-      font-family: var(--font-display);
-      font-size: 1.1875rem;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 0.5rem;
-    }
-html.page-index .process-step-content p { font-size: 0.9375rem; color: rgba(240,237,232,0.7); line-height: 1.7; max-width: 62ch; }
-@media (max-width: 640px) {
-html.page-index .process-steps::before { left: 20px; }
-html.page-index .process-step { grid-template-columns: 44px 1fr; gap: 1.25rem; }
-html.page-index .process-step-num { width: 44px; height: 44px; font-size: 0.9rem; }
-}
-/* ─── CTA BAND ───────────────────────────────────────────────────────── */
-html.page-index .cta-band-section {
-      position: relative;
-      padding-block: clamp(5rem, 9vw, 9rem);
-      overflow: hidden;
-    }
-html.page-index .cta-band-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('../assets/cta-conversation.jpg');
-      background-size: cover;
-      background-position: center;
-    }
-html.page-index .cta-band-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, rgba(10,10,14,0.88) 0%, rgba(10,10,14,0.72) 60%, rgba(10,10,14,0.5) 100%);
-    }
-html.page-index .cta-band-content {
-      position: relative;
-      z-index: 2;
-      max-width: 680px;
-    }
-html.page-index .cta-band-content .kicker { color: var(--brand-accent); margin-bottom: 1rem; }
-html.page-index .cta-band-content h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.9rem, 3.5vw, 3rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      margin-bottom: 1.5rem;
-      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
-    }
-html.page-index .cta-band-body {
-      color: rgba(240,237,232,0.82);
-      font-size: clamp(1rem, 1.4vw, 1.0625rem);
-      line-height: 1.75;
-      max-width: 58ch;
-      margin-bottom: 2.25rem;
-      text-shadow: 0 1px 8px rgba(0,0,0,0.2);
-    }
-html.page-index .cta-band-body p + p { margin-top: 1em; }
-html.page-index .cta-band-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
-/* ─── CONTACT FORM SECTION ───────────────────────────────────────────── */
-html.page-index .contact-section { padding-block: var(--section-gap); background: var(--brand-muted); }
-html.page-index .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 4rem;
-      align-items: start;
-    }
-html.page-index .contact-info-col { padding-top: 0.5rem; }
-html.page-index .contact-info-col h2 { margin-bottom: 1rem; }
-html.page-index .contact-info-col .body-md { color: var(--brand-fg-secondary); max-width: 44ch; margin-bottom: 2.5rem; }
-html.page-index .contact-detail-row {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-html.page-index .contact-detail {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.875rem;
-    }
-html.page-index .contact-detail-icon {
-      width: 36px; height: 36px;
-      background: rgba(205,62,45,0.1);
-      border-radius: var(--radius);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-html.page-index .contact-detail-icon svg { width: 16px; height: 16px; color: var(--brand-accent); }
-html.page-index .contact-detail-text { font-size: 0.9375rem; color: var(--brand-fg-secondary); }
-html.page-index .contact-detail-text a { color: var(--brand-accent); }
-html.page-index .contact-detail-text a:hover { text-decoration: underline; }
-html.page-index .contact-form-col {
-      background: var(--brand-bg);
-      border: 1px solid var(--brand-border);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem;
-    }
-html.page-index .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-html.page-index .form-field { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
-html.page-index .form-field label {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--brand-fg);
-    }
-html.page-index .form-field input,
-html.page-index .form-field textarea,
-html.page-index .form-field select {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      color: var(--brand-fg);
-      background: var(--brand-bg);
-      border: 1.5px solid var(--brand-border);
-      border-radius: var(--radius);
-      transition: border-color 0.2s, box-shadow 0.2s;
-      outline: none;
-    }
-html.page-index .form-field input:focus,
-html.page-index .form-field textarea:focus {
-      border-color: var(--brand-accent);
-      box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
-    }
-html.page-index .form-field textarea { min-height: 120px; resize: vertical; }
-html.page-index .form-submit { margin-top: 0.5rem; }
-html.page-index .form-submit .btn { width: 100%; justify-content: center; }
-html.page-index .form-status {
-      margin-top: 1rem;
-      padding: 0.875rem 1rem;
-      border-radius: var(--radius);
-      font-size: 0.9rem;
-      font-weight: 500;
-      display: none;
-    }
-html.page-index .form-status.success {
-      display: block;
-      background: rgba(34,139,34,0.08);
-      color: #226622;
-      border: 1px solid rgba(34,139,34,0.25);
-    }
-html.page-index .form-status.error {
-      display: block;
-      background: rgba(205,62,45,0.08);
-      color: var(--brand-accent-2);
-      border: 1px solid rgba(205,62,45,0.25);
-    }
-@media (max-width: 860px) {
-html.page-index .contact-grid { grid-template-columns: 1fr; }
-html.page-index .form-row { grid-template-columns: 1fr; }
-}
-/* ─── SCROLL ENTRANCE SYSTEM ─────────────────────────────────────────── */
-html.page-index .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
-    }
-html.page-index .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-html.page-index .reveal-delay-1 { transition-delay: 0.08s; }
-html.page-index .reveal-delay-2 { transition-delay: 0.16s; }
-html.page-index .reveal-delay-3 { transition-delay: 0.24s; }
-html.page-index .reveal-delay-4 { transition-delay: 0.32s; }
-html.page-index .reveal-delay-5 { transition-delay: 0.40s; }
-html.page-index .reveal-delay-6 { transition-delay: 0.48s; }
-html.page-index .reveal-delay-7 { transition-delay: 0.56s; }
-@media (prefers-reduced-motion: reduce) {
-html.page-index .reveal,
-html.page-index [class*="reveal-delay-"] {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-        animation: none !important;
-      }
-html.page-index .page-hero-bg { animation: none; }
-html.page-index body::before { animation: none; }
-html.page-index .marquee-track { animation: none; }
-}
-/* ─── DIVIDERS ───────────────────────────────────────────────────────── */
-html.page-index .drawn-line {
-      display: block;
-      width: 48px;
-      height: 3px;
-      background: var(--brand-accent);
-      border-radius: 2px;
-      margin-bottom: 1.5rem;
-    }
-html.page-index .section--dark .drawn-line { background: var(--brand-accent); }
-/* ─── RESPONSIVE UTILITIES ───────────────────────────────────────────── */
-html.page-index @media (max-width: 640px) {
-      .page-hero { min-height: 100svh; }
-      .page-hero h1 { font-size: clamp(1.9rem, 7vw, 2.5rem); }
-      .audience-grid { grid-template-columns: 1fr; }
-      .services-grid { grid-template-columns: 1fr; }
-      .diff-grid { grid-template-columns: 1fr; }
-      .contact-form-col { padding: 1.5rem; }
-    }
-html.page-index .faq-section { padding-block: var(--section-gap); }
-html.page-index .faq-list { display: flex; flex-direction: column; gap: 0; max-width: 780px; }
-html.page-index .faq-item { border-bottom: 1px solid var(--brand-border); padding-block: 1.5rem; }
-html.page-index .faq-item:first-child { border-top: 1px solid var(--brand-border); }
-html.page-index .faq-q {
-      font-family: var(--font-display);
-      font-size: 1.0625rem;
-      font-weight: 600;
-      color: var(--brand-fg);
-      margin-bottom: 0.6rem;
-    }
-html.page-index .faq-a { font-size: 0.9375rem; color: var(--brand-fg-secondary); line-height: 1.7; }
-html.page-index body.paused *,
-html.page-index body.paused *::before,
-html.page-index body.paused *::after {
-    animation-play-state: paused !important;
-  }
-
-
 /* ==================== industries-electrical-electronics.html (scope: .page-industries-electrical-electronics) ==================== */
 /* ─── BRAND TOKENS ─────────────────────────────────────────────── */
 html.page-industries-electrical-electronics {
@@ -4292,12 +4337,13 @@ html.page-industries-electrical-electronics .page-hero {
       background: #1a1714;
     }
 html.page-industries-electrical-electronics .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('../assets/hero-territory-mapping.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-industries-electrical-electronics .page-hero.loaded .page-hero-bg { transform: scale(1); }
 html.page-industries-electrical-electronics .page-hero-scrim {
@@ -4346,6 +4392,59 @@ html.page-industries-electrical-electronics .page-hero-body p {
       text-shadow: 0 1px 6px rgba(10,8,6,.45);
     }
 html.page-industries-electrical-electronics .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-industries-electrical-electronics .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-industries-electrical-electronics .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-industries-electrical-electronics .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-industries-electrical-electronics .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-industries-electrical-electronics .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-industries-electrical-electronics .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-industries-electrical-electronics .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-industries-electrical-electronics .page-hero-row { grid-template-columns: 1fr; }
+  html.page-industries-electrical-electronics .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-industries-electrical-electronics .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-industries-electrical-electronics .hero-stat-row {
       position: relative; z-index: 2;
@@ -4353,6 +4452,14 @@ html.page-industries-electrical-electronics .hero-stat-row {
       margin-top: auto;
       padding-top: 1.75rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-industries-electrical-electronics .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-industries-electrical-electronics .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
 html.page-industries-electrical-electronics .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
 html.page-industries-electrical-electronics .hero-stat-value {
@@ -4903,12 +5010,13 @@ html.page-industries-industrial-automation-controls .page-hero {
       background: #1a1714;
     }
 html.page-industries-industrial-automation-controls .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('../assets/differentiators-structured-process.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-industries-industrial-automation-controls .page-hero.loaded .page-hero-bg { transform: scale(1); }
 html.page-industries-industrial-automation-controls .page-hero-scrim {
@@ -4957,6 +5065,59 @@ html.page-industries-industrial-automation-controls .page-hero-body p {
       text-shadow: 0 1px 6px rgba(10,8,6,.45);
     }
 html.page-industries-industrial-automation-controls .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-industries-industrial-automation-controls .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-industries-industrial-automation-controls .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-industries-industrial-automation-controls .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-industries-industrial-automation-controls .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-industries-industrial-automation-controls .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-industries-industrial-automation-controls .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-industries-industrial-automation-controls .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-industries-industrial-automation-controls .page-hero-row { grid-template-columns: 1fr; }
+  html.page-industries-industrial-automation-controls .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-industries-industrial-automation-controls .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-industries-industrial-automation-controls .hero-stat-row {
       position: relative; z-index: 2;
@@ -4964,6 +5125,14 @@ html.page-industries-industrial-automation-controls .hero-stat-row {
       margin-top: auto;
       padding-top: 1.75rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-industries-industrial-automation-controls .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-industries-industrial-automation-controls .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
 html.page-industries-industrial-automation-controls .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
 html.page-industries-industrial-automation-controls .hero-stat-value {
@@ -5515,12 +5684,13 @@ html.page-industries-machinery-capital-equipment .page-hero {
       background: #1a1714;
     }
 html.page-industries-machinery-capital-equipment .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('../assets/hero-channel-systems.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-industries-machinery-capital-equipment .page-hero.loaded .page-hero-bg { transform: scale(1); }
 html.page-industries-machinery-capital-equipment .page-hero-scrim {
@@ -5569,6 +5739,59 @@ html.page-industries-machinery-capital-equipment .page-hero-body p {
       text-shadow: 0 1px 6px rgba(10,8,6,.45);
     }
 html.page-industries-machinery-capital-equipment .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-industries-machinery-capital-equipment .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-industries-machinery-capital-equipment .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-industries-machinery-capital-equipment .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-industries-machinery-capital-equipment .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-industries-machinery-capital-equipment .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-industries-machinery-capital-equipment .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-industries-machinery-capital-equipment .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-industries-machinery-capital-equipment .page-hero-row { grid-template-columns: 1fr; }
+  html.page-industries-machinery-capital-equipment .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-industries-machinery-capital-equipment .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-industries-machinery-capital-equipment .hero-stat-row {
       position: relative; z-index: 2;
@@ -5576,6 +5799,14 @@ html.page-industries-machinery-capital-equipment .hero-stat-row {
       margin-top: auto;
       padding-top: 1.75rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-industries-machinery-capital-equipment .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-industries-machinery-capital-equipment .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
 html.page-industries-machinery-capital-equipment .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
 html.page-industries-machinery-capital-equipment .hero-stat-value {
@@ -6126,12 +6357,13 @@ html.page-industries-packaging-processing-equipment .page-hero {
       background: #1a1714;
     }
 html.page-industries-packaging-processing-equipment .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('../assets/hero-activation.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-industries-packaging-processing-equipment .page-hero.loaded .page-hero-bg { transform: scale(1); }
 html.page-industries-packaging-processing-equipment .page-hero-scrim {
@@ -6180,6 +6412,59 @@ html.page-industries-packaging-processing-equipment .page-hero-body p {
       text-shadow: 0 1px 6px rgba(10,8,6,.45);
     }
 html.page-industries-packaging-processing-equipment .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-industries-packaging-processing-equipment .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-industries-packaging-processing-equipment .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-industries-packaging-processing-equipment .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-industries-packaging-processing-equipment .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-industries-packaging-processing-equipment .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-industries-packaging-processing-equipment .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-industries-packaging-processing-equipment .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-industries-packaging-processing-equipment .page-hero-row { grid-template-columns: 1fr; }
+  html.page-industries-packaging-processing-equipment .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-industries-packaging-processing-equipment .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-industries-packaging-processing-equipment .hero-stat-row {
       position: relative; z-index: 2;
@@ -6187,6 +6472,14 @@ html.page-industries-packaging-processing-equipment .hero-stat-row {
       margin-top: auto;
       padding-top: 1.75rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-industries-packaging-processing-equipment .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-industries-packaging-processing-equipment .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
 html.page-industries-packaging-processing-equipment .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
 html.page-industries-packaging-processing-equipment .hero-stat-value {
@@ -6738,12 +7031,13 @@ html.page-industries-precision-manufacturing-engineering .page-hero {
       background: #1a1714;
     }
 html.page-industries-precision-manufacturing-engineering .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('../assets/hero-activation.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-industries-precision-manufacturing-engineering .page-hero.loaded .page-hero-bg { transform: scale(1); }
 html.page-industries-precision-manufacturing-engineering .page-hero-scrim {
@@ -6792,6 +7086,59 @@ html.page-industries-precision-manufacturing-engineering .page-hero-body p {
       text-shadow: 0 1px 6px rgba(10,8,6,.45);
     }
 html.page-industries-precision-manufacturing-engineering .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-industries-precision-manufacturing-engineering .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-industries-precision-manufacturing-engineering .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-industries-precision-manufacturing-engineering .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-industries-precision-manufacturing-engineering .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-industries-precision-manufacturing-engineering .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-industries-precision-manufacturing-engineering .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-industries-precision-manufacturing-engineering .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-industries-precision-manufacturing-engineering .page-hero-row { grid-template-columns: 1fr; }
+  html.page-industries-precision-manufacturing-engineering .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-industries-precision-manufacturing-engineering .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-industries-precision-manufacturing-engineering .hero-stat-row {
       position: relative; z-index: 2;
@@ -6799,6 +7146,14 @@ html.page-industries-precision-manufacturing-engineering .hero-stat-row {
       margin-top: auto;
       padding-top: 1.75rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-industries-precision-manufacturing-engineering .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-industries-precision-manufacturing-engineering .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
 html.page-industries-precision-manufacturing-engineering .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
 html.page-industries-precision-manufacturing-engineering .hero-stat-value {
@@ -7343,12 +7698,13 @@ html.page-industries-pumps-valves-fluid-handling .page-hero {
       background: #1a1714;
     }
 html.page-industries-pumps-valves-fluid-handling .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('../assets/hero-territory-mapping.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-industries-pumps-valves-fluid-handling .page-hero.loaded .page-hero-bg { transform: scale(1); }
 html.page-industries-pumps-valves-fluid-handling .page-hero-scrim {
@@ -7397,6 +7753,59 @@ html.page-industries-pumps-valves-fluid-handling .page-hero-body p {
       text-shadow: 0 1px 6px rgba(10,8,6,.45);
     }
 html.page-industries-pumps-valves-fluid-handling .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-industries-pumps-valves-fluid-handling .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-industries-pumps-valves-fluid-handling .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-industries-pumps-valves-fluid-handling .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-industries-pumps-valves-fluid-handling .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-industries-pumps-valves-fluid-handling .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-industries-pumps-valves-fluid-handling .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-industries-pumps-valves-fluid-handling .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-industries-pumps-valves-fluid-handling .page-hero-row { grid-template-columns: 1fr; }
+  html.page-industries-pumps-valves-fluid-handling .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-industries-pumps-valves-fluid-handling .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-industries-pumps-valves-fluid-handling .hero-stat-row {
       position: relative; z-index: 2;
@@ -7404,6 +7813,14 @@ html.page-industries-pumps-valves-fluid-handling .hero-stat-row {
       margin-top: auto;
       padding-top: 1.75rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-industries-pumps-valves-fluid-handling .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-industries-pumps-valves-fluid-handling .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
 html.page-industries-pumps-valves-fluid-handling .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
 html.page-industries-pumps-valves-fluid-handling .hero-stat-value {
@@ -7985,12 +8402,11 @@ html.page-industries .page-hero {
 html.page-industries .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('../assets/wws-sectors.jpg');
-      background-size: cover;
-      background-position: center 40%;
       z-index: 0;
-      transform: scale(1.04);
-      animation: hero-drift__page-industries 22s ease-in-out infinite alternate;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 @keyframes hero-drift__page-industries {
       from { transform: scale(1.04) translateY(0); }
@@ -8047,6 +8463,59 @@ html.page-industries .page-hero-actions {
       gap: 0.875rem;
       margin-top: 2.25rem;
     }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-industries .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-industries .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-industries .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-industries .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-industries .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-industries .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-industries .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-industries .page-hero-row { grid-template-columns: 1fr; }
+  html.page-industries .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-industries .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-industries .hero-stat-row {
       position: relative;
@@ -8056,6 +8525,14 @@ html.page-industries .hero-stat-row {
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-industries .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-industries .hero-stat-row .container {
       display: flex;
       flex-wrap: wrap;
@@ -8584,7 +9061,7 @@ html.page-industries body.paused *::after {
     }
 
 
-/* ==================== insights.html (scope: .page-insights) ==================== */
+/* ==================== resources.html (scope: .page-insights) ==================== */
 /* ─── Brand tokens ─────────────────────────────────────────────── */
 html.page-insights {
       --brand-bg: #ffffff;
@@ -8745,11 +9222,11 @@ html.page-insights .page-hero {
 html.page-insights .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('../assets/insights-hero-bg.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.03);
-      animation: hero-drift__page-insights 28s ease-in-out infinite alternate;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 @keyframes hero-drift__page-insights {
       from { transform: scale(1.03) translate(0, 0); }
@@ -8804,6 +9281,59 @@ html.page-insights .page-hero-actions {
       gap: 0.875rem;
       margin-bottom: 0;
     }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-insights .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-insights .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-insights .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-insights .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-insights .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-insights .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-insights .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-insights .page-hero-row { grid-template-columns: 1fr; }
+  html.page-insights .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-insights .page-hero-inner { order: 1; }
+}
+
 /* Hero stat row */
 html.page-insights .hero-stat-row {
       position: relative;
@@ -8814,6 +9344,14 @@ html.page-insights .hero-stat-row {
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid rgba(255,255,255,0.1);
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-insights .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-insights .hero-stat-row .container {
       display: flex;
       flex-wrap: wrap;
@@ -9462,12 +10000,13 @@ html.page-markets-asia-pacific .page-hero {
       background: #1a1714;
     }
 html.page-markets-asia-pacific .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('../assets/hero-activation.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-markets-asia-pacific .page-hero.loaded .page-hero-bg { transform: scale(1); }
 html.page-markets-asia-pacific .page-hero-scrim {
@@ -9516,6 +10055,59 @@ html.page-markets-asia-pacific .page-hero-body p {
       text-shadow: 0 1px 6px rgba(10,8,6,.45);
     }
 html.page-markets-asia-pacific .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-markets-asia-pacific .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-markets-asia-pacific .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-markets-asia-pacific .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-markets-asia-pacific .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-markets-asia-pacific .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-markets-asia-pacific .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-markets-asia-pacific .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-markets-asia-pacific .page-hero-row { grid-template-columns: 1fr; }
+  html.page-markets-asia-pacific .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-markets-asia-pacific .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-markets-asia-pacific .hero-stat-row {
       position: relative; z-index: 2;
@@ -9523,6 +10115,14 @@ html.page-markets-asia-pacific .hero-stat-row {
       margin-top: auto;
       padding-top: 1.75rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-markets-asia-pacific .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-markets-asia-pacific .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
 html.page-markets-asia-pacific .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
 html.page-markets-asia-pacific .hero-stat-value {
@@ -9908,6 +10508,114 @@ html.page-markets-asia-pacific .faq-a { font-size: 0.9375rem; color: var(--text-
 
 /* ==================== markets-europe.html (scope: .page-markets-europe) ==================== */
 /* ─── BRAND TOKENS ─────────────────────────────────────────────── */
+
+/* ── Markets subpage hero redesign (reference-image match): kicker badge,
+   bolder red accent blocks in the grid background, and a Key Highlights
+   checkmark-chip card. Text content untouched throughout. ── */
+html.page-markets-asia-pacific .page-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cd3e2d;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #cd3e2d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+html.page-markets-asia-pacific .page-hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px),
+    linear-gradient(rgba(205,62,45,0.16), rgba(205,62,45,0.16)),
+    linear-gradient(rgba(205,62,45,0.11), rgba(205,62,45,0.11)),
+    linear-gradient(rgba(205,62,45,0.22), rgba(205,62,45,0.22));
+  background-size: 42px 42px, 42px 42px, 126px 126px, 72px 72px, 46px 46px, 34px 34px;
+  background-position: 0 0, 0 0, 0 0, 70% 10%, 5% 80%, 91% 58%;
+  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat;
+}
+/* Key Highlights: checkmark-chip card, floating and inset like the reference */
+html.page-markets-asia-pacific .hero-stat-row {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, 100% - 3rem);
+  margin: 2.5rem auto 0;
+  background: rgba(20,8,8,0.55);
+  border: 1px solid rgba(205,62,45,0.28);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+html.page-markets-asia-pacific .hero-stat-row .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+html.page-markets-asia-pacific .hero-stat {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.65rem;
+  row-gap: 0.05rem;
+  flex: 1 1 200px;
+  padding: 1.1rem 1.25rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  border-left: none;
+  text-align: left;
+}
+html.page-markets-asia-pacific .hero-stat:last-child { border-right: none; }
+html.page-markets-asia-pacific .hero-stat:first-child { border-left: none; }
+html.page-markets-asia-pacific .hero-stat::before {
+  content: '';
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid #cd3e2d;
+  background-color: rgba(205,62,45,0.10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+}
+html.page-markets-asia-pacific .hero-stat-value {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}
+html.page-markets-asia-pacific .hero-stat-label {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}
+@media (max-width: 640px) {
+  html.page-markets-asia-pacific .hero-stat {
+    flex: 1 1 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  html.page-markets-asia-pacific .hero-stat:last-child { border-bottom: none; }
+}
+
 html.page-markets-europe {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
@@ -10074,12 +10782,13 @@ html.page-markets-europe .page-hero {
       background: #1a1714;
     }
 html.page-markets-europe .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('../assets/differentiators-structured-process.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-markets-europe .page-hero.loaded .page-hero-bg { transform: scale(1); }
 html.page-markets-europe .page-hero-scrim {
@@ -10128,6 +10837,59 @@ html.page-markets-europe .page-hero-body p {
       text-shadow: 0 1px 6px rgba(10,8,6,.45);
     }
 html.page-markets-europe .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-markets-europe .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-markets-europe .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-markets-europe .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-markets-europe .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-markets-europe .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-markets-europe .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-markets-europe .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-markets-europe .page-hero-row { grid-template-columns: 1fr; }
+  html.page-markets-europe .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-markets-europe .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-markets-europe .hero-stat-row {
       position: relative; z-index: 2;
@@ -10135,6 +10897,14 @@ html.page-markets-europe .hero-stat-row {
       margin-top: auto;
       padding-top: 1.75rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-markets-europe .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-markets-europe .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
 html.page-markets-europe .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
 html.page-markets-europe .hero-stat-value {
@@ -10520,6 +11290,114 @@ html.page-markets-europe .faq-a { font-size: 0.9375rem; color: var(--text-second
 
 /* ==================== markets-middle-east-gcc.html (scope: .page-markets-middle-east-gcc) ==================== */
 /* ─── BRAND TOKENS ─────────────────────────────────────────────── */
+
+/* ── Markets subpage hero redesign (reference-image match): kicker badge,
+   bolder red accent blocks in the grid background, and a Key Highlights
+   checkmark-chip card. Text content untouched throughout. ── */
+html.page-markets-europe .page-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cd3e2d;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #cd3e2d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+html.page-markets-europe .page-hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px),
+    linear-gradient(rgba(205,62,45,0.16), rgba(205,62,45,0.16)),
+    linear-gradient(rgba(205,62,45,0.11), rgba(205,62,45,0.11)),
+    linear-gradient(rgba(205,62,45,0.22), rgba(205,62,45,0.22));
+  background-size: 42px 42px, 42px 42px, 126px 126px, 72px 72px, 46px 46px, 34px 34px;
+  background-position: 0 0, 0 0, 0 0, 70% 10%, 5% 80%, 91% 58%;
+  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat;
+}
+/* Key Highlights: checkmark-chip card, floating and inset like the reference */
+html.page-markets-europe .hero-stat-row {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, 100% - 3rem);
+  margin: 2.5rem auto 0;
+  background: rgba(20,8,8,0.55);
+  border: 1px solid rgba(205,62,45,0.28);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+html.page-markets-europe .hero-stat-row .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+html.page-markets-europe .hero-stat {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.65rem;
+  row-gap: 0.05rem;
+  flex: 1 1 200px;
+  padding: 1.1rem 1.25rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  border-left: none;
+  text-align: left;
+}
+html.page-markets-europe .hero-stat:last-child { border-right: none; }
+html.page-markets-europe .hero-stat:first-child { border-left: none; }
+html.page-markets-europe .hero-stat::before {
+  content: '';
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid #cd3e2d;
+  background-color: rgba(205,62,45,0.10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+}
+html.page-markets-europe .hero-stat-value {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}
+html.page-markets-europe .hero-stat-label {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}
+@media (max-width: 640px) {
+  html.page-markets-europe .hero-stat {
+    flex: 1 1 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  html.page-markets-europe .hero-stat:last-child { border-bottom: none; }
+}
+
 html.page-markets-middle-east-gcc {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
@@ -10686,12 +11564,13 @@ html.page-markets-middle-east-gcc .page-hero {
       background: #1a1714;
     }
 html.page-markets-middle-east-gcc .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('../assets/hero-channel-systems.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-markets-middle-east-gcc .page-hero.loaded .page-hero-bg { transform: scale(1); }
 html.page-markets-middle-east-gcc .page-hero-scrim {
@@ -10740,6 +11619,59 @@ html.page-markets-middle-east-gcc .page-hero-body p {
       text-shadow: 0 1px 6px rgba(10,8,6,.45);
     }
 html.page-markets-middle-east-gcc .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-markets-middle-east-gcc .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-markets-middle-east-gcc .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-markets-middle-east-gcc .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-markets-middle-east-gcc .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-markets-middle-east-gcc .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-markets-middle-east-gcc .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-markets-middle-east-gcc .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-markets-middle-east-gcc .page-hero-row { grid-template-columns: 1fr; }
+  html.page-markets-middle-east-gcc .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-markets-middle-east-gcc .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-markets-middle-east-gcc .hero-stat-row {
       position: relative; z-index: 2;
@@ -10747,6 +11679,14 @@ html.page-markets-middle-east-gcc .hero-stat-row {
       margin-top: auto;
       padding-top: 1.75rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-markets-middle-east-gcc .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-markets-middle-east-gcc .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
 html.page-markets-middle-east-gcc .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
 html.page-markets-middle-east-gcc .hero-stat-value {
@@ -11132,6 +12072,114 @@ html.page-markets-middle-east-gcc .faq-a { font-size: 0.9375rem; color: var(--te
 
 /* ==================== markets-north-america.html (scope: .page-markets-north-america) ==================== */
 /* ─── BRAND TOKENS ─────────────────────────────────────────────── */
+
+/* ── Markets subpage hero redesign (reference-image match): kicker badge,
+   bolder red accent blocks in the grid background, and a Key Highlights
+   checkmark-chip card. Text content untouched throughout. ── */
+html.page-markets-middle-east-gcc .page-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cd3e2d;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #cd3e2d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+html.page-markets-middle-east-gcc .page-hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px),
+    linear-gradient(rgba(205,62,45,0.16), rgba(205,62,45,0.16)),
+    linear-gradient(rgba(205,62,45,0.11), rgba(205,62,45,0.11)),
+    linear-gradient(rgba(205,62,45,0.22), rgba(205,62,45,0.22));
+  background-size: 42px 42px, 42px 42px, 126px 126px, 72px 72px, 46px 46px, 34px 34px;
+  background-position: 0 0, 0 0, 0 0, 70% 10%, 5% 80%, 91% 58%;
+  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat;
+}
+/* Key Highlights: checkmark-chip card, floating and inset like the reference */
+html.page-markets-middle-east-gcc .hero-stat-row {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, 100% - 3rem);
+  margin: 2.5rem auto 0;
+  background: rgba(20,8,8,0.55);
+  border: 1px solid rgba(205,62,45,0.28);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+html.page-markets-middle-east-gcc .hero-stat-row .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+html.page-markets-middle-east-gcc .hero-stat {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.65rem;
+  row-gap: 0.05rem;
+  flex: 1 1 200px;
+  padding: 1.1rem 1.25rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  border-left: none;
+  text-align: left;
+}
+html.page-markets-middle-east-gcc .hero-stat:last-child { border-right: none; }
+html.page-markets-middle-east-gcc .hero-stat:first-child { border-left: none; }
+html.page-markets-middle-east-gcc .hero-stat::before {
+  content: '';
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid #cd3e2d;
+  background-color: rgba(205,62,45,0.10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+}
+html.page-markets-middle-east-gcc .hero-stat-value {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}
+html.page-markets-middle-east-gcc .hero-stat-label {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}
+@media (max-width: 640px) {
+  html.page-markets-middle-east-gcc .hero-stat {
+    flex: 1 1 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  html.page-markets-middle-east-gcc .hero-stat:last-child { border-bottom: none; }
+}
+
 html.page-markets-north-america {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
@@ -11298,12 +12346,13 @@ html.page-markets-north-america .page-hero {
       background: #1a1714;
     }
 html.page-markets-north-america .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('../assets/services-hero-bg.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-markets-north-america .page-hero.loaded .page-hero-bg { transform: scale(1); }
 html.page-markets-north-america .page-hero-scrim {
@@ -11352,6 +12401,59 @@ html.page-markets-north-america .page-hero-body p {
       text-shadow: 0 1px 6px rgba(10,8,6,.45);
     }
 html.page-markets-north-america .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-markets-north-america .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-markets-north-america .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-markets-north-america .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-markets-north-america .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-markets-north-america .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-markets-north-america .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-markets-north-america .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-markets-north-america .page-hero-row { grid-template-columns: 1fr; }
+  html.page-markets-north-america .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-markets-north-america .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-markets-north-america .hero-stat-row {
       position: relative; z-index: 2;
@@ -11359,6 +12461,14 @@ html.page-markets-north-america .hero-stat-row {
       margin-top: auto;
       padding-top: 1.75rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-markets-north-america .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-markets-north-america .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
 html.page-markets-north-america .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
 html.page-markets-north-america .hero-stat-value {
@@ -11744,6 +12854,114 @@ html.page-markets-north-america .faq-a { font-size: 0.9375rem; color: var(--text
 
 /* ==================== markets.html (scope: .page-markets) ==================== */
 /* ─── TOKENS ─────────────────────────────────────────────────── */
+
+/* ── Markets subpage hero redesign (reference-image match): kicker badge,
+   bolder red accent blocks in the grid background, and a Key Highlights
+   checkmark-chip card. Text content untouched throughout. ── */
+html.page-markets-north-america .page-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cd3e2d;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #cd3e2d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+html.page-markets-north-america .page-hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px),
+    linear-gradient(rgba(205,62,45,0.16), rgba(205,62,45,0.16)),
+    linear-gradient(rgba(205,62,45,0.11), rgba(205,62,45,0.11)),
+    linear-gradient(rgba(205,62,45,0.22), rgba(205,62,45,0.22));
+  background-size: 42px 42px, 42px 42px, 126px 126px, 72px 72px, 46px 46px, 34px 34px;
+  background-position: 0 0, 0 0, 0 0, 70% 10%, 5% 80%, 91% 58%;
+  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat;
+}
+/* Key Highlights: checkmark-chip card, floating and inset like the reference */
+html.page-markets-north-america .hero-stat-row {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, 100% - 3rem);
+  margin: 2.5rem auto 0;
+  background: rgba(20,8,8,0.55);
+  border: 1px solid rgba(205,62,45,0.28);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+html.page-markets-north-america .hero-stat-row .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+html.page-markets-north-america .hero-stat {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.65rem;
+  row-gap: 0.05rem;
+  flex: 1 1 200px;
+  padding: 1.1rem 1.25rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  border-left: none;
+  text-align: left;
+}
+html.page-markets-north-america .hero-stat:last-child { border-right: none; }
+html.page-markets-north-america .hero-stat:first-child { border-left: none; }
+html.page-markets-north-america .hero-stat::before {
+  content: '';
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid #cd3e2d;
+  background-color: rgba(205,62,45,0.10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+}
+html.page-markets-north-america .hero-stat-value {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}
+html.page-markets-north-america .hero-stat-label {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}
+@media (max-width: 640px) {
+  html.page-markets-north-america .hero-stat {
+    flex: 1 1 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  html.page-markets-north-america .hero-stat:last-child { border-bottom: none; }
+}
+
 html.page-markets {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
@@ -11930,12 +13148,11 @@ html.page-markets .page-hero {
 html.page-markets .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('../assets/markets-hero-global-trade.jpg');
-      background-size: cover;
-      background-position: center 40%;
       z-index: 0;
-      transform: scale(1.04);
-      animation: hero-drift__page-markets 22s ease-in-out infinite alternate;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 @keyframes hero-drift__page-markets {
       from { transform: scale(1.04) translateY(0); }
@@ -11992,6 +13209,59 @@ html.page-markets .page-hero-actions {
       gap: 0.875rem;
       margin-top: 2.25rem;
     }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-markets .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-markets .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-markets .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-markets .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-markets .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-markets .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-markets .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-markets .page-hero-row { grid-template-columns: 1fr; }
+  html.page-markets .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-markets .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-markets .hero-stat-row {
       position: relative;
@@ -12001,6 +13271,14 @@ html.page-markets .hero-stat-row {
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-markets .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-markets .hero-stat-row .container {
       display: flex;
       flex-wrap: wrap;
@@ -12531,6 +13809,147 @@ html.page-markets body.paused *::after {
 
 /* ==================== resources-distributor-vs-dealer-vs-agent.html (scope: .page-resources-distributor-vs-dealer-vs-agent) ==================== */
 /* ─── BRAND TOKENS ─────────────────────────────────────────────── */
+
+/* ── markets.html hero redesign (reference-image match): kicker badge,
+   bolder red accent blocks in the grid background, and a Key Highlights
+   checkmark-chip card. Text content untouched throughout. ── */
+html.page-markets .page-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cd3e2d;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #cd3e2d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+html.page-markets .page-hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px),
+    linear-gradient(rgba(205,62,45,0.16), rgba(205,62,45,0.16)),
+    linear-gradient(rgba(205,62,45,0.11), rgba(205,62,45,0.11)),
+    linear-gradient(rgba(205,62,45,0.22), rgba(205,62,45,0.22));
+  background-size: 42px 42px, 42px 42px, 126px 126px, 72px 72px, 46px 46px, 34px 34px;
+  background-position: 0 0, 0 0, 0 0, 70% 10%, 5% 80%, 91% 58%;
+  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat;
+}
+/* Key Highlights: checkmark-chip card, floating and inset like the reference */
+html.page-markets .hero-stat-row {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, 100% - 3rem);
+  margin: 2.5rem auto 0;
+  background: rgba(20,8,8,0.55);
+  border: 1px solid rgba(205,62,45,0.28);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+html.page-markets .hero-stat-row .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+html.page-markets .hero-stat {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.65rem;
+  row-gap: 0.05rem;
+  flex: 1 1 200px;
+  padding: 1.1rem 1.25rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  border-left: none;
+  text-align: left;
+}
+html.page-markets .hero-stat:last-child { border-right: none; }
+html.page-markets .hero-stat:first-child { border-left: none; }
+html.page-markets .hero-stat::before {
+  content: '';
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid #cd3e2d;
+  background-color: rgba(205,62,45,0.10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+}
+html.page-markets .hero-stat-value {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}
+html.page-markets .hero-stat-label {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}
+@media (max-width: 640px) {
+  html.page-markets .hero-stat {
+    flex: 1 1 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  html.page-markets .hero-stat:last-child { border-bottom: none; }
+}
+
+
+/* ── Hero right-side visual: blend into the dark background (reference
+   image) instead of a bordered floating card. Stays confined to the right
+   column — not a full-bleed page background. ── */
+html.page-markets .page-hero-row {
+  align-items: stretch;
+}
+html.page-markets .page-hero-visual {
+  display: flex;
+}
+html.page-markets .page-hero-visual-frame {
+  flex: 1 1 auto;
+  width: 100%;
+  aspect-ratio: auto;
+  border: none;
+  box-shadow: none;
+  border-radius: 18px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%);
+  mask-image: linear-gradient(to right, transparent 0%, black 22%);
+}
+html.page-markets .page-hero-visual-frame::after {
+  background:
+    linear-gradient(to top, rgba(6,6,8,0.4), transparent 45%),
+    linear-gradient(to left, transparent 70%, rgba(6,6,8,0.5) 100%);
+}
+@media (max-width: 900px) {
+  html.page-markets .page-hero-visual-frame {
+    aspect-ratio: 4 / 3;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 html.page-resources-distributor-vs-dealer-vs-agent {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
@@ -13989,11 +15408,11 @@ html.page-services-channel-onboarding-activation .page-hero {
 html.page-services-channel-onboarding-activation .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('../assets/hero-activation.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      animation: heroBgSettle__page-services-channel-onboarding-activation 1.2s var(--ease-out) forwards;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 @keyframes heroBgSettle__page-services-channel-onboarding-activation {
       from { transform: scale(1.04); }
@@ -14055,6 +15474,59 @@ html.page-services-channel-onboarding-activation .page-hero-actions {
       gap: 0.75rem;
       align-items: center;
     }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-services-channel-onboarding-activation .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-services-channel-onboarding-activation .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-services-channel-onboarding-activation .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-services-channel-onboarding-activation .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-services-channel-onboarding-activation .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-services-channel-onboarding-activation .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-services-channel-onboarding-activation .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-services-channel-onboarding-activation .page-hero-row { grid-template-columns: 1fr; }
+  html.page-services-channel-onboarding-activation .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-services-channel-onboarding-activation .page-hero-inner { order: 1; }
+}
+
 /* Hero entrance animations */
 html.page-services-channel-onboarding-activation .page-hero-kicker,
 html.page-services-channel-onboarding-activation .page-hero-inner .display-xl,
@@ -14078,6 +15550,14 @@ html.page-services-channel-onboarding-activation .hero-stat-row {
       padding-block: 1.5rem;
       margin-top: 2rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-services-channel-onboarding-activation .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-services-channel-onboarding-activation .hero-stat-row .container {
       display: flex;
       flex-wrap: wrap;
@@ -14631,6 +16111,98 @@ html.page-services-channel-onboarding-activation body.paused *::after {
 
 /* ==================== services-channel-partner-search.html (scope: .page-services-channel-partner-search) ==================== */
 /* ─── Tokens ─────────────────────────────────────────── */
+
+/* ── Spacing/heading/Key-Highlights normalized to match services.html
+   (the reference hero) — subpage-only override, appended after the
+   page's own rules so it wins the cascade without deleting anything. ── */
+html.page-services-channel-onboarding-activation .page-hero {
+  min-height: 88vh;
+  justify-content: center;
+  padding-top: 72px;
+  padding-bottom: 0;
+}
+html.page-services-channel-onboarding-activation .page-hero .container {
+  width: min(1200px, 100% - 3rem);
+  max-width: none;
+  margin: 0 auto;
+  padding-inline: 0;
+}
+html.page-services-channel-onboarding-activation .page-hero-content {
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+html.page-services-channel-onboarding-activation .page-hero-inner {
+  max-width: 760px;
+}
+html.page-services-channel-onboarding-activation .page-hero .display-xl {
+  margin-bottom: 1.5rem;
+}
+/* Heading slightly smaller than services.html's for better subpage balance */
+html.page-services-channel-onboarding-activation .page-hero-inner .display-xl {
+  font-size: clamp(2.1rem, 3.9vw, 3.3rem);
+}
+html.page-services-channel-onboarding-activation .page-hero-body {
+  max-width: 62ch;
+}
+html.page-services-channel-onboarding-activation .page-hero-body p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+html.page-services-channel-onboarding-activation .page-hero-body p:last-child { margin-bottom: 0; }
+html.page-services-channel-onboarding-activation .page-hero-actions {
+  gap: 0.875rem;
+  margin-top: 2.25rem;
+}
+/* Key Highlights: card style, spacing, alignment identical to services.html */
+html.page-services-channel-onboarding-activation .hero-stat-row .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+html.page-services-channel-onboarding-activation .hero-stat {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1.25rem 1rem;
+  border-left: none;
+  border-right: 1px solid rgba(255,255,255,0.10);
+  text-align: center;
+}
+html.page-services-channel-onboarding-activation .hero-stat:last-child { border-right: none; }
+html.page-services-channel-onboarding-activation .hero-stat:first-child { border-left: none; }
+html.page-services-channel-onboarding-activation .hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+html.page-services-channel-onboarding-activation .hero-stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.58);
+  text-align: center;
+}
+
+
+/* Subheading (kicker): rounded outline, thin #cd3e2d border, dark/transparent
+   background, uppercase red text with letter-spacing — text unchanged. */
+html.page-services-channel-onboarding-activation .page-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cd3e2d;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #cd3e2d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
 html.page-services-channel-partner-search {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
@@ -14776,11 +16348,11 @@ html.page-services-channel-partner-search .page-hero {
 html.page-services-channel-partner-search .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('../assets/cps-hero-bg.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      animation: hero-settle__page-services-channel-partner-search 1.6s var(--ease-out) forwards;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 @keyframes hero-settle__page-services-channel-partner-search {
       from { transform: scale(1.08); }
@@ -14844,6 +16416,59 @@ html.page-services-channel-partner-search .page-hero-actions {
       opacity: 0;
       animation: fade-up__page-services-channel-partner-search 0.7s 0.78s var(--ease-out) forwards;
     }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-services-channel-partner-search .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-services-channel-partner-search .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-services-channel-partner-search .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-services-channel-partner-search .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-services-channel-partner-search .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-services-channel-partner-search .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-services-channel-partner-search .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-services-channel-partner-search .page-hero-row { grid-template-columns: 1fr; }
+  html.page-services-channel-partner-search .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-services-channel-partner-search .page-hero-inner { order: 1; }
+}
+
 /* Hero stat row */
 html.page-services-channel-partner-search .hero-stat-row {
       position: relative;
@@ -14853,6 +16478,14 @@ html.page-services-channel-partner-search .hero-stat-row {
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid rgba(255,255,255,0.08);
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-services-channel-partner-search .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-services-channel-partner-search .hero-stat-row .container {
       display: flex;
       flex-wrap: wrap;
@@ -15317,6 +16950,98 @@ html.page-services-channel-partner-search .faq-a { font-size: 0.9375rem; color: 
 
 /* ==================== services-dealer-appointment.html (scope: .page-services-dealer-appointment) ==================== */
 /* ─── TOKENS ─────────────────────────────────────────────── */
+
+/* ── Spacing/heading/Key-Highlights normalized to match services.html
+   (the reference hero) — subpage-only override, appended after the
+   page's own rules so it wins the cascade without deleting anything. ── */
+html.page-services-channel-partner-search .page-hero {
+  min-height: 88vh;
+  justify-content: center;
+  padding-top: 72px;
+  padding-bottom: 0;
+}
+html.page-services-channel-partner-search .page-hero .container {
+  width: min(1200px, 100% - 3rem);
+  max-width: none;
+  margin: 0 auto;
+  padding-inline: 0;
+}
+html.page-services-channel-partner-search .page-hero-content {
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+html.page-services-channel-partner-search .page-hero-inner {
+  max-width: 760px;
+}
+html.page-services-channel-partner-search .page-hero .display-xl {
+  margin-bottom: 1.5rem;
+}
+/* Heading slightly smaller than services.html's for better subpage balance */
+html.page-services-channel-partner-search .page-hero-inner .display-xl {
+  font-size: clamp(2.1rem, 3.9vw, 3.3rem);
+}
+html.page-services-channel-partner-search .page-hero-body {
+  max-width: 62ch;
+}
+html.page-services-channel-partner-search .page-hero-body p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+html.page-services-channel-partner-search .page-hero-body p:last-child { margin-bottom: 0; }
+html.page-services-channel-partner-search .page-hero-actions {
+  gap: 0.875rem;
+  margin-top: 2.25rem;
+}
+/* Key Highlights: card style, spacing, alignment identical to services.html */
+html.page-services-channel-partner-search .hero-stat-row .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+html.page-services-channel-partner-search .hero-stat {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1.25rem 1rem;
+  border-left: none;
+  border-right: 1px solid rgba(255,255,255,0.10);
+  text-align: center;
+}
+html.page-services-channel-partner-search .hero-stat:last-child { border-right: none; }
+html.page-services-channel-partner-search .hero-stat:first-child { border-left: none; }
+html.page-services-channel-partner-search .hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+html.page-services-channel-partner-search .hero-stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.58);
+  text-align: center;
+}
+
+
+/* Subheading (kicker): rounded outline, thin #cd3e2d border, dark/transparent
+   background, uppercase red text with letter-spacing — text unchanged. */
+html.page-services-channel-partner-search .page-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cd3e2d;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #cd3e2d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
 html.page-services-dealer-appointment {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
@@ -15516,12 +17241,11 @@ html.page-services-dealer-appointment .page-hero {
 html.page-services-dealer-appointment .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('../assets/da-hero-bg.jpg');
-      background-size: cover;
-      background-position: center 30%;
-      transform: scale(1.04);
-      animation: heroZoom__page-services-dealer-appointment 18s ease-out forwards;
       z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 @keyframes heroZoom__page-services-dealer-appointment {
       from { transform: scale(1.04); }
@@ -15575,6 +17299,59 @@ html.page-services-dealer-appointment .page-hero-actions {
       flex-wrap: wrap;
       gap: 0.875rem;
     }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-services-dealer-appointment .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-services-dealer-appointment .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-services-dealer-appointment .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-services-dealer-appointment .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-services-dealer-appointment .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-services-dealer-appointment .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-services-dealer-appointment .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-services-dealer-appointment .page-hero-row { grid-template-columns: 1fr; }
+  html.page-services-dealer-appointment .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-services-dealer-appointment .page-hero-inner { order: 1; }
+}
+
 /* Stat row */
 html.page-services-dealer-appointment .hero-stat-row {
       position: relative;
@@ -15582,6 +17359,14 @@ html.page-services-dealer-appointment .hero-stat-row {
       margin-top: var(--space-lg);
       border-top: 1px solid rgba(255,255,255,0.15);
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-services-dealer-appointment .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-services-dealer-appointment .hero-stat-row .container {
       display: flex;
       flex-wrap: wrap;
@@ -16074,6 +17859,98 @@ html.page-services-dealer-appointment body.paused *::after {
 
 /* ==================== services-distributor-identification.html (scope: .page-services-distributor-identification) ==================== */
 /* ─── BRAND TOKENS ─────────────────────────────────────────────── */
+
+/* ── Spacing/heading/Key-Highlights normalized to match services.html
+   (the reference hero) — subpage-only override, appended after the
+   page's own rules so it wins the cascade without deleting anything. ── */
+html.page-services-dealer-appointment .page-hero {
+  min-height: 88vh;
+  justify-content: center;
+  padding-top: 72px;
+  padding-bottom: 0;
+}
+html.page-services-dealer-appointment .page-hero .container {
+  width: min(1200px, 100% - 3rem);
+  max-width: none;
+  margin: 0 auto;
+  padding-inline: 0;
+}
+html.page-services-dealer-appointment .page-hero-content {
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+html.page-services-dealer-appointment .page-hero-inner {
+  max-width: 760px;
+}
+html.page-services-dealer-appointment .page-hero .display-xl {
+  margin-bottom: 1.5rem;
+}
+/* Heading slightly smaller than services.html's for better subpage balance */
+html.page-services-dealer-appointment .page-hero-inner .display-xl {
+  font-size: clamp(2.1rem, 3.9vw, 3.3rem);
+}
+html.page-services-dealer-appointment .page-hero-body {
+  max-width: 62ch;
+}
+html.page-services-dealer-appointment .page-hero-body p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+html.page-services-dealer-appointment .page-hero-body p:last-child { margin-bottom: 0; }
+html.page-services-dealer-appointment .page-hero-actions {
+  gap: 0.875rem;
+  margin-top: 2.25rem;
+}
+/* Key Highlights: card style, spacing, alignment identical to services.html */
+html.page-services-dealer-appointment .hero-stat-row .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+html.page-services-dealer-appointment .hero-stat {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1.25rem 1rem;
+  border-left: none;
+  border-right: 1px solid rgba(255,255,255,0.10);
+  text-align: center;
+}
+html.page-services-dealer-appointment .hero-stat:last-child { border-right: none; }
+html.page-services-dealer-appointment .hero-stat:first-child { border-left: none; }
+html.page-services-dealer-appointment .hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+html.page-services-dealer-appointment .hero-stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.58);
+  text-align: center;
+}
+
+
+/* Subheading (kicker): rounded outline, thin #cd3e2d border, dark/transparent
+   background, uppercase red text with letter-spacing — text unchanged. */
+html.page-services-dealer-appointment .page-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cd3e2d;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #cd3e2d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
 html.page-services-distributor-identification {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
@@ -16240,12 +18117,13 @@ html.page-services-distributor-identification .page-hero {
       background: #1a1714;
     }
 html.page-services-distributor-identification .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background-image: url('../assets/di-hero-bg.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.04);
-      transition: transform 12s ease-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-services-distributor-identification .page-hero.loaded .page-hero-bg { transform: scale(1); }
 html.page-services-distributor-identification .page-hero-scrim {
@@ -16294,6 +18172,59 @@ html.page-services-distributor-identification .page-hero-body p {
       text-shadow: 0 1px 6px rgba(10,8,6,.45);
     }
 html.page-services-distributor-identification .page-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-services-distributor-identification .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-services-distributor-identification .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-services-distributor-identification .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-services-distributor-identification .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-services-distributor-identification .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-services-distributor-identification .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-services-distributor-identification .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-services-distributor-identification .page-hero-row { grid-template-columns: 1fr; }
+  html.page-services-distributor-identification .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-services-distributor-identification .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-services-distributor-identification .hero-stat-row {
       position: relative; z-index: 2;
@@ -16301,6 +18232,14 @@ html.page-services-distributor-identification .hero-stat-row {
       margin-top: auto;
       padding-top: 1.75rem;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-services-distributor-identification .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-services-distributor-identification .hero-stat-row .container { display: flex; flex-wrap: wrap; gap: 2rem; }
 html.page-services-distributor-identification .hero-stat { display: flex; flex-direction: column; gap: .25rem; }
 html.page-services-distributor-identification .hero-stat-value {
@@ -16686,6 +18625,98 @@ html.page-services-distributor-identification .faq-a { font-size: 0.9375rem; col
 /* ============================================================
        BRAND TOKENS & RESET
     ============================================================ */
+
+/* ── Spacing/heading/Key-Highlights normalized to match services.html
+   (the reference hero) — subpage-only override, appended after the
+   page's own rules so it wins the cascade without deleting anything. ── */
+html.page-services-distributor-identification .page-hero {
+  min-height: 88vh;
+  justify-content: center;
+  padding-top: 72px;
+  padding-bottom: 0;
+}
+html.page-services-distributor-identification .page-hero .container {
+  width: min(1200px, 100% - 3rem);
+  max-width: none;
+  margin: 0 auto;
+  padding-inline: 0;
+}
+html.page-services-distributor-identification .page-hero-content {
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+html.page-services-distributor-identification .page-hero-inner {
+  max-width: 760px;
+}
+html.page-services-distributor-identification .page-hero .display-xl {
+  margin-bottom: 1.5rem;
+}
+/* Heading slightly smaller than services.html's for better subpage balance */
+html.page-services-distributor-identification .page-hero-inner .display-xl {
+  font-size: clamp(2.1rem, 3.9vw, 3.3rem);
+}
+html.page-services-distributor-identification .page-hero-body {
+  max-width: 62ch;
+}
+html.page-services-distributor-identification .page-hero-body p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+html.page-services-distributor-identification .page-hero-body p:last-child { margin-bottom: 0; }
+html.page-services-distributor-identification .page-hero-actions {
+  gap: 0.875rem;
+  margin-top: 2.25rem;
+}
+/* Key Highlights: card style, spacing, alignment identical to services.html */
+html.page-services-distributor-identification .hero-stat-row .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+html.page-services-distributor-identification .hero-stat {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1.25rem 1rem;
+  border-left: none;
+  border-right: 1px solid rgba(255,255,255,0.10);
+  text-align: center;
+}
+html.page-services-distributor-identification .hero-stat:last-child { border-right: none; }
+html.page-services-distributor-identification .hero-stat:first-child { border-left: none; }
+html.page-services-distributor-identification .hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+html.page-services-distributor-identification .hero-stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.58);
+  text-align: center;
+}
+
+
+/* Subheading (kicker): rounded outline, thin #cd3e2d border, dark/transparent
+   background, uppercase red text with letter-spacing — text unchanged. */
+html.page-services-distributor-identification .page-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cd3e2d;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #cd3e2d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
 html.page-services-distributor-performance-management {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
@@ -16915,11 +18946,11 @@ html.page-services-distributor-performance-management .page-hero {
 html.page-services-distributor-performance-management .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('../assets/dpm-hero-network.jpg');
-      background-size: cover;
-      background-position: center 30%;
-      transform: scale(1.03);
-      animation: heroBgDrift__page-services-distributor-performance-management 18s ease-in-out infinite alternate;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 @keyframes heroBgDrift__page-services-distributor-performance-management {
       from { transform: scale(1.03) translateY(0); }
@@ -16992,6 +19023,59 @@ html.page-services-distributor-performance-management .page-hero-actions {
       transform: translateY(12px);
       animation: heroItemIn__page-services-distributor-performance-management 0.7s var(--ease-out) 0.75s forwards;
     }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-services-distributor-performance-management .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-services-distributor-performance-management .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-services-distributor-performance-management .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-services-distributor-performance-management .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-services-distributor-performance-management .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-services-distributor-performance-management .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-services-distributor-performance-management .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-services-distributor-performance-management .page-hero-row { grid-template-columns: 1fr; }
+  html.page-services-distributor-performance-management .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-services-distributor-performance-management .page-hero-inner { order: 1; }
+}
+
 @keyframes heroItemIn__page-services-distributor-performance-management {
       to { opacity: 1; transform: translateY(0); }
     }
@@ -17006,6 +19090,14 @@ html.page-services-distributor-performance-management .hero-stat-row {
       opacity: 0;
       animation: heroItemIn__page-services-distributor-performance-management 0.7s var(--ease-out) 0.95s forwards;
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-services-distributor-performance-management .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-services-distributor-performance-management .hero-stat-row .container {
       display: flex;
       flex-wrap: wrap;
@@ -17554,6 +19646,98 @@ html.page-services-distributor-performance-management body.paused *::after {
 
 /* ==================== services-partner-due-diligence.html (scope: .page-services-partner-due-diligence) ==================== */
 /* ── Brand tokens ── */
+
+/* ── Spacing/heading/Key-Highlights normalized to match services.html
+   (the reference hero) — subpage-only override, appended after the
+   page's own rules so it wins the cascade without deleting anything. ── */
+html.page-services-distributor-performance-management .page-hero {
+  min-height: 88vh;
+  justify-content: center;
+  padding-top: 72px;
+  padding-bottom: 0;
+}
+html.page-services-distributor-performance-management .page-hero .container {
+  width: min(1200px, 100% - 3rem);
+  max-width: none;
+  margin: 0 auto;
+  padding-inline: 0;
+}
+html.page-services-distributor-performance-management .page-hero-content {
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+html.page-services-distributor-performance-management .page-hero-inner {
+  max-width: 760px;
+}
+html.page-services-distributor-performance-management .page-hero .display-xl {
+  margin-bottom: 1.5rem;
+}
+/* Heading slightly smaller than services.html's for better subpage balance */
+html.page-services-distributor-performance-management .page-hero-inner .display-xl {
+  font-size: clamp(2.1rem, 3.9vw, 3.3rem);
+}
+html.page-services-distributor-performance-management .page-hero-body {
+  max-width: 62ch;
+}
+html.page-services-distributor-performance-management .page-hero-body p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+html.page-services-distributor-performance-management .page-hero-body p:last-child { margin-bottom: 0; }
+html.page-services-distributor-performance-management .page-hero-actions {
+  gap: 0.875rem;
+  margin-top: 2.25rem;
+}
+/* Key Highlights: card style, spacing, alignment identical to services.html */
+html.page-services-distributor-performance-management .hero-stat-row .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+html.page-services-distributor-performance-management .hero-stat {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1.25rem 1rem;
+  border-left: none;
+  border-right: 1px solid rgba(255,255,255,0.10);
+  text-align: center;
+}
+html.page-services-distributor-performance-management .hero-stat:last-child { border-right: none; }
+html.page-services-distributor-performance-management .hero-stat:first-child { border-left: none; }
+html.page-services-distributor-performance-management .hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+html.page-services-distributor-performance-management .hero-stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.58);
+  text-align: center;
+}
+
+
+/* Subheading (kicker): rounded outline, thin #cd3e2d border, dark/transparent
+   background, uppercase red text with letter-spacing — text unchanged. */
+html.page-services-distributor-performance-management .page-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cd3e2d;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #cd3e2d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
 html.page-services-partner-due-diligence {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
@@ -17717,12 +19901,11 @@ html.page-services-partner-due-diligence .page-hero {
 html.page-services-partner-due-diligence .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('../assets/pdd-hero-bg.jpg');
-      background-size: cover;
-      background-position: center;
       z-index: 0;
-      transform: scale(1.04);
-      animation: hero-drift__page-services-partner-due-diligence 22s ease-in-out infinite alternate;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 @keyframes hero-drift__page-services-partner-due-diligence {
       from { transform: scale(1.04) translate(0, 0); }
@@ -17776,6 +19959,59 @@ html.page-services-partner-due-diligence .page-hero-actions {
       flex-wrap: wrap;
       gap: 0.75rem;
     }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-services-partner-due-diligence .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-services-partner-due-diligence .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-services-partner-due-diligence .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-services-partner-due-diligence .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-services-partner-due-diligence .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-services-partner-due-diligence .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-services-partner-due-diligence .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-services-partner-due-diligence .page-hero-row { grid-template-columns: 1fr; }
+  html.page-services-partner-due-diligence .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-services-partner-due-diligence .page-hero-inner { order: 1; }
+}
+
 /* Hero stat row */
 html.page-services-partner-due-diligence .hero-stat-row {
       position: relative;
@@ -17783,6 +20019,14 @@ html.page-services-partner-due-diligence .hero-stat-row {
       margin-top: 3.5rem;
       border-top: 1px solid rgba(255,255,255,0.12);
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-services-partner-due-diligence .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-services-partner-due-diligence .hero-stat-row .container {
       display: flex;
       gap: 0;
@@ -18300,6 +20544,98 @@ html.page-services-partner-due-diligence body.paused *::after {
 
 /* ==================== services-territory-mapping.html (scope: .page-services-territory-mapping) ==================== */
 /* ── TOKENS ─────────────────────────────────────────────────── */
+
+/* ── Spacing/heading/Key-Highlights normalized to match services.html
+   (the reference hero) — subpage-only override, appended after the
+   page's own rules so it wins the cascade without deleting anything. ── */
+html.page-services-partner-due-diligence .page-hero {
+  min-height: 88vh;
+  justify-content: center;
+  padding-top: 72px;
+  padding-bottom: 0;
+}
+html.page-services-partner-due-diligence .page-hero .container {
+  width: min(1200px, 100% - 3rem);
+  max-width: none;
+  margin: 0 auto;
+  padding-inline: 0;
+}
+html.page-services-partner-due-diligence .page-hero-content {
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+html.page-services-partner-due-diligence .page-hero-inner {
+  max-width: 760px;
+}
+html.page-services-partner-due-diligence .page-hero .display-xl {
+  margin-bottom: 1.5rem;
+}
+/* Heading slightly smaller than services.html's for better subpage balance */
+html.page-services-partner-due-diligence .page-hero-inner .display-xl {
+  font-size: clamp(2.1rem, 3.9vw, 3.3rem);
+}
+html.page-services-partner-due-diligence .page-hero-body {
+  max-width: 62ch;
+}
+html.page-services-partner-due-diligence .page-hero-body p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+html.page-services-partner-due-diligence .page-hero-body p:last-child { margin-bottom: 0; }
+html.page-services-partner-due-diligence .page-hero-actions {
+  gap: 0.875rem;
+  margin-top: 2.25rem;
+}
+/* Key Highlights: card style, spacing, alignment identical to services.html */
+html.page-services-partner-due-diligence .hero-stat-row .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+html.page-services-partner-due-diligence .hero-stat {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1.25rem 1rem;
+  border-left: none;
+  border-right: 1px solid rgba(255,255,255,0.10);
+  text-align: center;
+}
+html.page-services-partner-due-diligence .hero-stat:last-child { border-right: none; }
+html.page-services-partner-due-diligence .hero-stat:first-child { border-left: none; }
+html.page-services-partner-due-diligence .hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+html.page-services-partner-due-diligence .hero-stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.58);
+  text-align: center;
+}
+
+
+/* Subheading (kicker): rounded outline, thin #cd3e2d border, dark/transparent
+   background, uppercase red text with letter-spacing — text unchanged. */
+html.page-services-partner-due-diligence .page-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cd3e2d;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #cd3e2d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
 html.page-services-territory-mapping {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
@@ -18500,12 +20836,11 @@ html.page-services-territory-mapping .page-hero {
 html.page-services-territory-mapping .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('../assets/hero-territory-mapping.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.03);
-      transition: transform 8s var(--ease-out);
       z-index: 0;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-services-territory-mapping .page-hero.hero-loaded .page-hero-bg { transform: scale(1); }
 html.page-services-territory-mapping .page-hero-scrim {
@@ -18563,6 +20898,59 @@ html.page-services-territory-mapping .page-hero-actions {
       gap: 0.75rem;
       margin-top: 2rem;
     }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-services-territory-mapping .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-services-territory-mapping .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-services-territory-mapping .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-services-territory-mapping .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-services-territory-mapping .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-services-territory-mapping .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-services-territory-mapping .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-services-territory-mapping .page-hero-row { grid-template-columns: 1fr; }
+  html.page-services-territory-mapping .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-services-territory-mapping .page-hero-inner { order: 1; }
+}
+
 /* stat row */
 html.page-services-territory-mapping .hero-stat-row {
       position: relative;
@@ -18572,6 +20960,14 @@ html.page-services-territory-mapping .hero-stat-row {
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid rgba(255,255,255,0.12);
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-services-territory-mapping .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-services-territory-mapping .hero-stat-row .container {
       display: flex;
       flex-wrap: wrap;
@@ -19018,6 +21414,98 @@ html.page-services-territory-mapping .faq-a { font-size: 0.9375rem; color: var(-
 
 /* ==================== services.html (scope: .page-services) ==================== */
 /* ─── TOKENS ─────────────────────────────────────────────────── */
+
+/* ── Spacing/heading/Key-Highlights normalized to match services.html
+   (the reference hero) — subpage-only override, appended after the
+   page's own rules so it wins the cascade without deleting anything. ── */
+html.page-services-territory-mapping .page-hero {
+  min-height: 88vh;
+  justify-content: center;
+  padding-top: 72px;
+  padding-bottom: 0;
+}
+html.page-services-territory-mapping .page-hero .container {
+  width: min(1200px, 100% - 3rem);
+  max-width: none;
+  margin: 0 auto;
+  padding-inline: 0;
+}
+html.page-services-territory-mapping .page-hero-content {
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+html.page-services-territory-mapping .page-hero-inner {
+  max-width: 760px;
+}
+html.page-services-territory-mapping .page-hero .display-xl {
+  margin-bottom: 1.5rem;
+}
+/* Heading slightly smaller than services.html's for better subpage balance */
+html.page-services-territory-mapping .page-hero-inner .display-xl {
+  font-size: clamp(2.1rem, 3.9vw, 3.3rem);
+}
+html.page-services-territory-mapping .page-hero-body {
+  max-width: 62ch;
+}
+html.page-services-territory-mapping .page-hero-body p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+html.page-services-territory-mapping .page-hero-body p:last-child { margin-bottom: 0; }
+html.page-services-territory-mapping .page-hero-actions {
+  gap: 0.875rem;
+  margin-top: 2.25rem;
+}
+/* Key Highlights: card style, spacing, alignment identical to services.html */
+html.page-services-territory-mapping .hero-stat-row .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+html.page-services-territory-mapping .hero-stat {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1.25rem 1rem;
+  border-left: none;
+  border-right: 1px solid rgba(255,255,255,0.10);
+  text-align: center;
+}
+html.page-services-territory-mapping .hero-stat:last-child { border-right: none; }
+html.page-services-territory-mapping .hero-stat:first-child { border-left: none; }
+html.page-services-territory-mapping .hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+html.page-services-territory-mapping .hero-stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.58);
+  text-align: center;
+}
+
+
+/* Subheading (kicker): rounded outline, thin #cd3e2d border, dark/transparent
+   background, uppercase red text with letter-spacing — text unchanged. */
+html.page-services-territory-mapping .page-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cd3e2d;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #cd3e2d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
 html.page-services {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
@@ -19204,16 +21692,11 @@ html.page-services .page-hero {
 html.page-services .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('../assets/services-hero-distribution-dock.jpg');
-      background-size: cover;
-      background-position: center 40%;
       z-index: 0;
-      transform: scale(1.04);
-      animation: hero-drift__page-services 22s ease-in-out infinite alternate;
-    }
-@keyframes hero-drift__page-services {
-      from { transform: scale(1.04) translateY(0); }
-      to   { transform: scale(1.08) translateY(-1.5%); }
+      background:
+        radial-gradient(circle at 84% 12%, rgba(205,62,45,0.16), transparent 55%),
+        radial-gradient(circle at 8% 92%, rgba(205,62,45,0.08), transparent 50%),
+        #0a0a0c;
     }
 html.page-services .page-hero-scrim {
       position: absolute;
@@ -19266,6 +21749,59 @@ html.page-services .page-hero-actions {
       gap: 0.875rem;
       margin-top: 2.25rem;
     }
+/* ── Hero redesign: two-column layout + subtle grid visual ── */
+/* Consistent hero heading size across all pages (higher specificity
+   than the page's own .display-xl rule, which varies page to page) */
+html.page-services .page-hero-inner .display-xl { font-size: clamp(2.25rem, 4.2vw, 3.6rem); }
+html.page-services .page-hero-row {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+html.page-services .page-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(205,62,45,0.6) 1.4px, transparent 1.6px);
+  background-size: 42px 42px, 42px 42px, 126px 126px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 25%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+html.page-services .page-hero-visual {
+  position: relative;
+  z-index: 2;
+}
+html.page-services .page-hero-visual-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+html.page-services .page-hero-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.page-services .page-hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,8,0.35), transparent 55%);
+}
+@media (max-width: 900px) {
+  html.page-services .page-hero-row { grid-template-columns: 1fr; }
+  html.page-services .page-hero-visual { max-width: 420px; margin: 2rem auto 0; order: 2; }
+  html.page-services .page-hero-inner { order: 1; }
+}
+
 /* hero stat row */
 html.page-services .hero-stat-row {
       position: relative;
@@ -19275,6 +21811,14 @@ html.page-services .hero-stat-row {
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
+/* Key Highlights: consistent panel look across all hero sections */
+html.page-services .hero-stat-row {
+  background: rgba(10,10,14,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
 html.page-services .hero-stat-row .container {
       display: flex;
       flex-wrap: wrap;
