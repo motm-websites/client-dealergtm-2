@@ -720,6 +720,7 @@
       errorMsg.classList.add('error');
       errorMsg.style.display = 'block';
     } finally {
+      window.b2xCrmForward && window.b2xCrmForward({name: body.name, email: body.email, phone: body.phone, company: body.company, message: body.message}, {form: 'contact-form'});
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
     }
@@ -873,5 +874,6 @@
   })();
 </script>
 <script src="assets/contact-offcanvas.js" defer></script>
+<script src="assets/crm-forward.js" defer></script>
 </body>
 </html>

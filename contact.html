@@ -607,6 +607,7 @@
           status.textContent = 'Could not reach the server. Please check your connection or email us directly at hello@motm.tech.';
           status.style.display = 'block';
         } finally {
+          window.b2xCrmForward && window.b2xCrmForward({name: data.name, email: data.email, phone: data.phone, company: data.company, message: data.message}, {form: 'contact-page'});
           btn.disabled = false;
           btn.textContent = originalLabel;
         }
@@ -774,5 +775,6 @@
   })();
 </script>
 <script src="assets/contact-offcanvas.js" defer></script>
+<script src="assets/crm-forward.js" defer></script>
 </body>
 </html>

@@ -721,6 +721,7 @@
           status.textContent = 'Could not send. Check your connection and try again.';
           status.classList.add('error');
         } finally {
+          window.b2xCrmForward && window.b2xCrmForward({name, email, phone: payload.phone, company: payload.company, message}, {form: 'contact-form'});
           submit.disabled = false;
           submit.textContent = 'Send Message';
         }
@@ -868,5 +869,6 @@
   })();
 </script>
 <script src="assets/contact-offcanvas.js" defer></script>
+<script src="assets/crm-forward.js" defer></script>
 </body>
 </html>

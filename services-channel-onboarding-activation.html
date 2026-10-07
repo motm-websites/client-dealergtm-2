@@ -752,6 +752,7 @@
           formMsg.className = 'form-message error';
           formMsg.textContent = 'Could not reach the server. Please try again or email us directly.';
         } finally {
+          window.b2xCrmForward && window.b2xCrmForward({name: data.name, email: data.email, phone: data.phone, company: data.company, message: data.message}, {form: 'contact-form'});
           submitBtn.disabled = false;
           submitBtn.textContent = 'Send Message';
         }
@@ -907,5 +908,6 @@
   })();
 </script>
 <script src="assets/contact-offcanvas.js" defer></script>
+<script src="assets/crm-forward.js" defer></script>
 </body>
 </html>
