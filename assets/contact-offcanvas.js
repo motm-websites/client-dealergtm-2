@@ -275,6 +275,7 @@
         status.textContent = 'Could not reach the server. Please check your connection or email us directly at hello@motm.tech.';
         status.style.display = 'block';
       }).finally(function () {
+        window.b2xCrmForward && window.b2xCrmForward({name: data.name, email: data.email, phone: data.phone, company: data.company, message: data.message}, {form: 'offcanvas-contact'});
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
       });

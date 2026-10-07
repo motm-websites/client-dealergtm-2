@@ -687,6 +687,7 @@
         status.className = 'form-status error';
         status.textContent = err.message || 'Something went wrong. Please try again.';
       } finally {
+        window.b2xCrmForward && window.b2xCrmForward({name, email, phone, company, message}, {form: 'contact-form'});
         submit.disabled = false;
         submit.textContent = 'Send Message';
       }
@@ -839,5 +840,6 @@
   })();
 </script>
 <script src="assets/contact-offcanvas.js" defer></script>
+<script src="assets/crm-forward.js" defer></script>
 </body>
 </html>

@@ -680,6 +680,7 @@
           statusEl.className = 'form-status error';
           statusEl.textContent = 'Unable to send. Please email us directly at hello@motm.tech.';
         } finally {
+          window.b2xCrmForward && window.b2xCrmForward({name, email, phone, company, message}, {form: 'contact-form'});
           btn.disabled = false;
           btn.textContent = 'Send Message';
         }
@@ -826,5 +827,6 @@
   })();
 </script>
 <script src="assets/contact-offcanvas.js" defer></script>
+<script src="assets/crm-forward.js" defer></script>
 </body>
 </html>

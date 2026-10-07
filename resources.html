@@ -635,6 +635,7 @@
         } catch (_) {
           newsletterMsg.textContent = 'Could not connect. Please try again.';
         }
+        window.b2xCrmForward && window.b2xCrmForward({name: '', email, phone: '', company: '', message: 'Newsletter subscription'}, {form: 'newsletter'});
       });
     }
 
@@ -679,6 +680,7 @@
           cfStatus.className = 'form-message error';
           cfStatus.textContent = 'Could not connect. Please try again.';
         } finally {
+          window.b2xCrmForward && window.b2xCrmForward({name, email, phone, company, message}, {form: 'contact-form'});
           submitBtn.disabled = false;
         }
       });
@@ -826,5 +828,6 @@
   })();
 </script>
 <script src="assets/contact-offcanvas.js" defer></script>
+<script src="assets/crm-forward.js" defer></script>
 </body>
 </html>
