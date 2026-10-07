@@ -635,7 +635,6 @@
         } catch (_) {
           newsletterMsg.textContent = 'Could not connect. Please try again.';
         }
-        window.b2xCrmForward && window.b2xCrmForward({name: '', email, phone: '', company: '', message: 'Newsletter subscription'}, {form: 'newsletter'});
       });
     }
 
