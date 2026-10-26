@@ -8867,8 +8867,9 @@ html.page-industries .kicker {
     }
 /* ─── LAYOUT ─────────────────────────────────────────────────── */
 html.page-industries .container {
-      width: min(1200px, 100% - 3rem);
+      width: min(100%, 1200px);
       margin-inline: auto;
+      padding-inline: clamp(1.25rem, 5vw, 2.5rem);
     }
 html.page-industries .container-narrow {
       width: min(760px, 100% - 3rem);
@@ -9418,15 +9419,9 @@ html.page-industries .cta-band-action {
     }
 /* ─── CONTACT FORM ───────────────────────────────────────────── */
 html.page-industries .contact-section {
-      background: var(--canvas);
+      background: var(--panel-alt);
+      border-top: 1px solid var(--border);
       position: relative;
-    }
-html.page-industries .contact-section::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(205,62,45,0.03) 0%, transparent 40%);
-      pointer-events: none;
     }
 html.page-industries .contact-grid {
       display: grid;
@@ -28971,12 +28966,8 @@ html.page-industries .ia-profile-fit::before { content: '→ '; color: #e26c49; 
 }
 
 /* industries.html — "All Industries" section redesign */
-html.page-industries .services-grid-section {
-  background:
-    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(226,108,73,0.10), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 0% 100%, rgba(205,62,45,0.06), transparent 70%),
-    var(--canvas);
-}
+html.page-industries .services-grid-section { background: #ffffff; }
+html.page-industries .services-grid-section::before { content: none; }
 html.page-industries .services-section-header { max-width: 760px; margin-inline: auto; }
 html.page-industries .services-kicker {
   display: inline-block;
