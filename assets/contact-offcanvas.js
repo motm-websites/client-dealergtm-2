@@ -1,7 +1,9 @@
 /* ============================================================
    assets/contact-offcanvas.js
-   Shared, site-wide sticky "Contact Us" button + right-side
-   offcanvas contact panel. Injected on every page by adding:
+   Shared, site-wide right-side offcanvas contact panel (its old
+   sticky "Contact Us" trigger button was removed in favour of the
+   "Let's Grow Your Network" CTA, assets/grow-cta.js) and the
+   phone-required submit check. Injected on every page by adding:
      <script src="assets/contact-offcanvas.js" defer></script>
    The panel reproduces the enquiry form fields/design from
    contact.html exactly (same labels, placeholders, options,
@@ -11,7 +13,7 @@
 (function () {
   'use strict';
 
-  if (document.getElementById('sticky-contact-btn')) return;
+  if (document.getElementById('contact-offcanvas-panel')) return;
 
   var PROJECT_ID = 'dealergtm-2';
 
@@ -57,10 +59,6 @@
   });
 
   var markup =
-    '<button type="button" id="sticky-contact-btn" aria-haspopup="dialog" aria-controls="contact-offcanvas-panel" aria-expanded="false">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>' +
-      '<span>Contact Us</span>' +
-    '</button>' +
     '<div id="contact-offcanvas-overlay" hidden></div>' +
     '<aside id="contact-offcanvas-panel" role="dialog" aria-modal="true" aria-labelledby="contact-offcanvas-title" aria-hidden="true">' +
       '<div id="contact-offcanvas-header">' +
@@ -152,6 +150,8 @@
 
   document.body.insertAdjacentHTML('beforeend', markup);
 
+  // The sticky "Contact Us" trigger was removed (see assets/grow-cta.js);
+  // btn is null unless a page adds its own #sticky-contact-btn.
   var btn = document.getElementById('sticky-contact-btn');
   var overlay = document.getElementById('contact-offcanvas-overlay');
   var panel = document.getElementById('contact-offcanvas-panel');
@@ -178,7 +178,7 @@
       panel.classList.add('is-open');
     });
     panel.setAttribute('aria-hidden', 'false');
-    btn.setAttribute('aria-expanded', 'true');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
     document.body.classList.add('contact-offcanvas-open');
     closeBtn.focus();
   }
@@ -189,19 +189,19 @@
     overlay.classList.remove('is-open');
     panel.classList.remove('is-open');
     panel.setAttribute('aria-hidden', 'true');
-    btn.setAttribute('aria-expanded', 'false');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('contact-offcanvas-open');
     setTimeout(function () {
       if (!isOpen) overlay.hidden = true;
     }, 320);
     if (lastFocused && typeof lastFocused.focus === 'function') {
       lastFocused.focus();
-    } else {
+    } else if (btn) {
       btn.focus();
     }
   }
 
-  btn.addEventListener('click', openPanel);
+  if (btn) btn.addEventListener('click', openPanel);
   closeBtn.addEventListener('click', closePanel);
   overlay.addEventListener('click', closePanel);
 
