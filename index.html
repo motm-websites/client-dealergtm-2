@@ -258,8 +258,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       display: flex; flex-direction: column;
     }
     /* Copy centers in the space left above the stats bar. */
+    /* --dh-inset matches the stats bar's inner padding so the copy and the
+       stat values share one left edge. */
+    .dh-hero { --dh-inset: 1.5rem; }
     .dh-hero-copy {
-      max-width: 700px; margin-block: auto;
+      max-width: 700px; margin-block: auto; padding-left: var(--dh-inset);
+      padding-top: clamp(1rem, 3vh, 2rem);
       animation: dhHeroIn 0.8s var(--ease-out) both;
     }
     @keyframes dhHeroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -267,14 +271,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .dh-hero .page-hero-kicker {
       display: inline-flex; align-items: center; gap: 0.6rem;
       font-family: var(--font-display); font-size: 0.8rem; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-accent);
-      /* Reset the boxed pill style assets/style.css gives .page-hero-kicker. */
-      background: transparent; border: 0; border-radius: 0; padding: 0; backdrop-filter: none;
+      letter-spacing: 0.16em; text-transform: uppercase; color: #fff;
+      /* Frosted pill with accent edge, replacing assets/style.css's default kicker box. */
+      background: linear-gradient(90deg, color-mix(in srgb, var(--brand-accent) 22%, transparent), rgba(255,255,255,0.06));
+      border: 1px solid color-mix(in srgb, var(--brand-accent) 45%, transparent);
+      border-radius: 999px; padding: 0.45rem 1rem 0.45rem 0.8rem;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.25);
       margin: 0 0 1.1rem;
     }
-    .dh-hero .page-hero-kicker::before { content: ''; width: 22px; height: 2px; border-radius: 2px; background: var(--brand-accent); }
+    .dh-hero .page-hero-kicker::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-accent);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-accent) 60%, transparent);
+      animation: dh-kicker-pulse 2.4s ease-out infinite;
+    }
+    @keyframes dh-kicker-pulse { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+    @media (prefers-reduced-motion: reduce) { .dh-hero .page-hero-kicker::before { animation: none; } }
     .dh-hero h1 {
-      color: #fff; font-size: clamp(2rem, 3.1vw, 3.1rem); line-height: 1.08;
+      color: #fff; font-size: clamp(2.2rem, 3.4vw, 3.4rem); line-height: 1.08;
       letter-spacing: -0.028em; margin-bottom: 1.35rem; text-wrap: balance;
       text-shadow: 0 2px 24px rgba(0,0,0,0.35);
     }
@@ -286,17 +300,41 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .dh-hero .page-hero-body p { font-size: clamp(0.95rem, 1.1vw, 1.02rem); line-height: 1.65; margin-bottom: 0.9rem; }
     /* The first paragraph is the lead: a touch larger, set off by an
        accent rule so the eye lands there before the supporting copy. */
+    /* The rule hangs into the gutter (negative margin) so the lead's text
+       stays flush with the heading and buttons. */
     .dh-hero .page-hero-body p:first-child {
       font-size: clamp(1rem, 1.25vw, 1.12rem); color: #fff;
-      padding-left: 1rem; border-left: 2px solid var(--brand-accent);
+      padding-left: calc(var(--dh-inset) - 2px); margin-left: calc(-1 * var(--dh-inset));
+      border-left: 2px solid var(--brand-accent);
     }
     .dh-hero .page-hero-body p:last-child { margin-bottom: 0; }
-    .page-hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.75rem; }
+    .page-hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center; margin-top: 2rem; }
+
+    /* Hero CTAs: solid accent button with an arrow chip, plus a frosted
+       secondary that turns solid white on hover. Same height for both. */
+    .dh-hero .page-hero-actions .btn { min-height: 54px; padding: 0.4rem 1.6rem; font-size: 0.98rem; letter-spacing: 0.01em; }
+    .dh-hero .btn.btn-primary {
+      padding-right: 0.45rem; gap: 0.9rem;
+      background: linear-gradient(135deg, #e3523d 0%, var(--brand-accent) 55%, var(--brand-accent-2) 100%);
+      box-shadow: 0 14px 30px -10px rgba(205,62,45,0.65), inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .dh-hero .btn.btn-primary svg {
+      box-sizing: content-box; width: 16px; height: 16px; padding: 12px; border-radius: 50%;
+      background: rgba(255,255,255,0.18); transition: transform 0.25s var(--ease-out), background 0.25s ease;
+    }
+    .dh-hero .btn.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 38px -12px rgba(205,62,45,0.75), inset 0 1px 0 rgba(255,255,255,0.25); }
+    .dh-hero .btn.btn-primary:hover svg { transform: translateX(3px); background: #fff; color: var(--brand-accent); }
+    .dh-hero .btn.btn-ghost-white {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .dh-hero .btn.btn-ghost-white:hover { transform: translateY(-2px); background: #fff; color: var(--brand-fg); border-color: #fff; box-shadow: 0 14px 30px -12px rgba(0,0,0,0.5); }
+    .dh-hero .page-hero-actions .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
     /* Stats: a slim frosted-glass bar over the photo, divided by hairlines. */
     .dh-hero-stats {
       display: grid; grid-template-columns: repeat(4, 1fr);
-      margin: clamp(1.5rem, 4vh, 2.5rem) 0 0; padding: 1rem 1.5rem;
+      margin: clamp(1.5rem, 4vh, 2.5rem) 0 0; padding: 1rem var(--dh-inset);
       background: rgba(12,12,14,0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg);
       box-shadow: 0 24px 60px -34px rgba(0,0,0,0.45);
@@ -1051,8 +1089,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media (max-width: 1024px) {
     }
     @media (max-width: 640px) {
-      .dh-hero { padding-block: calc(var(--header-h) + 2.5rem) 2rem; }
-      .dh-hero-stats { padding: 0.9rem 1rem; }
+      .dh-hero { padding-block: calc(var(--header-h) + 2.5rem) 2rem; --dh-inset: 1rem; }
+      .dh-hero-stats { padding: 0.9rem var(--dh-inset); }
       .hero-stat { padding-inline: 0.85rem; }
       .page-hero-actions { flex-direction: column; align-items: stretch; }
       .page-hero-actions .btn { justify-content: center; }
@@ -1423,7 +1461,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </h1>
         <div class="page-hero-body">
           <p>Adding another name to a distributor spreadsheet is not the same as building a channel. Every partner needs customer access in the territory that matters, product fit against what the market actually buys, technical or service capability to support installation and after-sales work, and enough commercial commitment to invest in stock, training and local marketing.</p>
-          <p>DealerGTM works with B2B manufacturers and industrial companies to find, qualify, appoint, onboard and activate dealers, distributors and channel partners across priority territories. We also help existing networks sell more consistently when the problem is not partner count but coverage, capability, accountability or activation.</p>
+          <!-- <p>DealerGTM works with B2B manufacturers and industrial companies to find, qualify, appoint, onboard and activate dealers, distributors and channel partners across priority territories. We also help existing networks sell more consistently when the problem is not partner count but coverage, capability, accountability or activation.</p> -->
         </div>
         <div class="page-hero-actions">
           <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
