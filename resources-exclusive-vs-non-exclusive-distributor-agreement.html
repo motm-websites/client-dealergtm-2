@@ -37,6 +37,254 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
+  <style>
+    /* ─── ARTICLE ───────────────────────────────────────────────── */
+    #art-body { background: var(--canvas); padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 8vw, 6.5rem); }
+    #art-body .art-grid { display: grid; grid-template-columns: 220px minmax(0, 760px); gap: clamp(2.5rem, 6vw, 5rem); justify-content: center; align-items: start; }
+    #art-body .art-wrap { max-width: 760px; min-width: 0; }
+    #art-body h2 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; color: var(--brand-fg); margin: 3.5rem 0 1rem; }
+    #art-body h2[id] { scroll-margin-top: calc(var(--header-h, 72px) + 1.5rem); }
+    #art-body h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--brand-fg); margin: 1.75rem 0 .6rem; }
+    #art-body p, #art-body li { font-size: 1.0625rem; line-height: 1.8; color: var(--text-secondary); }
+    #art-body p + p { margin-top: 1rem; }
+    #art-body li strong, #art-body p strong { color: var(--brand-fg); }
+    #art-body a { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* contents sidebar */
+    #art-body .art-toc { position: sticky; top: calc(var(--header-h, 72px) + 1.5rem); }
+    #art-body .art-toc-title { font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: .75rem; }
+    #art-body .art-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border-strong); }
+    #art-body .art-toc li { margin: 0; padding: 0; font-size: .875rem; line-height: 1.4; }
+    #art-body .art-toc li::before { display: none; }
+    #art-body .art-toc ol a { display: flex; gap: .6rem; padding: .45rem 0 .45rem 1rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--text-secondary); text-decoration: none; transition: color .2s, border-color .2s; }
+    #art-body .art-toc ol a span { flex: none; min-width: 1.2rem; font-family: var(--font-display); font-size: .75rem; font-weight: 700; color: var(--text-tertiary); padding-top: .1rem; }
+    #art-body .art-toc ol a:hover { color: var(--brand-fg); }
+    #art-body .art-toc ol a[aria-current] { color: var(--brand-fg); font-weight: 600; border-left-color: var(--brand-accent); }
+    #art-body .art-toc ol a[aria-current] span { color: var(--brand-accent); }
+    #art-body .art-toc-cta { display: block; margin-top: 1.75rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(--brand-fg); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    #art-body .art-toc-cta strong { display: block; font-family: var(--font-display); font-size: .95rem; color: #fff; }
+    #art-body .art-toc-cta span { display: block; margin-top: .25rem; font-size: .8rem; line-height: 1.45; color: rgba(255,255,255,.65); }
+    #art-body .art-toc-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(17,17,17,.5); }
+
+    /* intro */
+    #art-body .art-meta { display: flex; align-items: center; gap: .75rem; font-size: .875rem; color: var(--text-secondary); padding-bottom: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    #art-body .art-meta-mark { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--brand-fg); color: #fff; font-family: var(--font-display); font-weight: 700; }
+    #art-body .art-meta a { color: inherit; text-decoration: none; }
+    #art-body .art-meta a:hover { color: var(--brand-accent); }
+    #art-body .art-lead { font-size: 1.25rem; line-height: 1.65; color: var(--brand-fg); }
+    #art-body .art-pull { margin: 2rem 0; padding: .25rem 0 .25rem 1.5rem; border-left: 3px solid var(--brand-accent); font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.5rem); font-weight: 600; line-height: 1.35; color: var(--brand-fg); }
+
+    /* lists */
+    #art-body ul { list-style: none; margin: 1rem 0 1.25rem; padding: 0; }
+    #art-body ul > li { position: relative; margin-bottom: .55rem; padding-left: 1.6rem; }
+    #art-body ul > li::before { content: ''; position: absolute; left: .25rem; top: .72em; width: 7px; height: 7px; border-radius: 2px; background: var(--brand-accent); transform: rotate(45deg); }
+    #art-body .art-check > li { padding-left: 2.1rem; }
+    #art-body .art-check > li::before { left: 0; top: .32em; width: 1.3rem; height: 1.3rem; border-radius: 50%; transform: none; background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 12px no-repeat; }
+    #art-body .art-check--2col { columns: 2; column-gap: 2rem; }
+    #art-body .art-check--2col > li { break-inside: avoid; font-size: .975rem; line-height: 1.6; margin-bottom: .85rem; }
+
+    /* boxes and notes */
+    #art-body .art-box { margin: 2rem 0 0; padding: clamp(1.4rem, 3vw, 2rem); background: #fff; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 12px 32px -20px rgba(17,17,17,.2); }
+    #art-body .art-box h3 { margin: 0 0 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    #art-body .art-box ul { margin-bottom: 0; }
+    #art-body .art-note { margin-top: 1.25rem; padding: 1rem 1.25rem; background: rgba(205,62,45,.05); border: 1px solid rgba(205,62,45,.14); border-radius: 12px; font-size: .975rem; line-height: 1.7; }
+
+    /* step timeline */
+    #art-body .art-steps { counter-reset: step; margin-top: 3.5rem; }
+    #art-body .art-step { position: relative; padding: 0 0 1rem 4rem; }
+    #art-body .art-step + .art-step { margin-top: 2.5rem; }
+    #art-body .art-step::before { counter-increment: step; content: counter(step, decimal-leading-zero); position: absolute; z-index: 1; left: 0; top: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; border: 1px solid var(--border-strong); font-family: var(--font-display); font-size: .9rem; font-weight: 700; color: var(--brand-accent); box-shadow: 0 0 0 6px var(--canvas); }
+    #art-body .art-step::after { content: ''; position: absolute; left: calc(1.375rem - 1px); top: 2.75rem; bottom: -2.5rem; width: 2px; background: var(--border); }
+    #art-body .art-step:last-child::after { bottom: 0; background: linear-gradient(var(--border), transparent); }
+    #art-body .art-step h2 { margin-top: 0; padding-top: .35rem; }
+    #art-body .art-step-n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* source cards */
+    #art-body .art-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 1.5rem 0; }
+    #art-body .art-cards > li { margin: 0; padding: 1.2rem 1.25rem; background: #fff; border: 1px solid var(--border); border-radius: 14px; font-size: .95rem; line-height: 1.6; transition: border-color .2s; }
+    #art-body .art-cards > li::before { display: none; }
+    #art-body .art-cards > li:hover { border-color: rgba(205,62,45,.4); }
+    #art-body .art-cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    #art-body .art-cards strong { display: block; margin-bottom: .35rem; font-family: var(--font-display); font-size: 1rem; }
+
+    /* common mistakes */
+    #art-body .art-mistakes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    #art-body .art-mistake { padding: 1.4rem; background: #fff; border: 1px solid var(--border); border-radius: 16px; }
+    #art-body .art-mistake h3 { display: flex; align-items: flex-start; gap: .65rem; margin: 0 0 .6rem; font-size: 1.05rem; line-height: 1.35; }
+    #art-body .art-mistake h3::before { content: ''; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: rgba(205,62,45,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / 10px no-repeat; }
+    #art-body .art-mistake p { font-size: .95rem; line-height: 1.65; }
+
+    /* related services */
+    #art-body .art-related { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    #art-body .art-related-title { font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 1rem; }
+    #art-body .art-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+    #art-body .art-related-grid a { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: 1.1rem 1.2rem; background: #fff; border: 1px solid var(--border); border-radius: 14px; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+    #art-body .art-related-grid a::after { content: '\2192'; position: absolute; top: 1rem; right: 1.1rem; color: var(--brand-accent); transition: transform .2s; }
+    #art-body .art-related-grid strong { padding-right: 1.25rem; font-family: var(--font-display); font-size: .98rem; line-height: 1.3; color: var(--brand-fg); }
+    #art-body .art-related-grid span { font-size: .85rem; line-height: 1.45; color: var(--text-secondary); }
+    #art-body .art-related-grid a:hover { border-color: rgba(205,62,45,.4); transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(17,17,17,.25); }
+    #art-body .art-related-grid a:hover::after { transform: translateX(3px); }
+
+    @media (max-width: 1000px) {
+      #art-body .art-grid { grid-template-columns: minmax(0, 1fr); }
+      #art-body .art-toc { display: none; }
+    }
+    @media (max-width: 640px) {
+      #art-body .art-step { padding-left: 0; }
+      #art-body .art-lead { font-size: 1.125rem; }
+      #art-body .art-step::before, #art-body .art-step::after { display: none; }
+      #art-body .art-step-n { position: static; width: auto; height: auto; overflow: visible; clip: auto; display: block; margin-bottom: .35rem; font-family: var(--font-body); font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--brand-accent); }
+      #art-body .art-check--2col { columns: 1; }
+      #art-body .art-cards, #art-body .art-mistakes, #art-body .art-related-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* ─── FAQ ───────────────────────────────────────────────────── */
+    #main #rvd-faq { background: #fff; border-top: 1px solid var(--border); padding-block: clamp(4rem, 8vw, 6.5rem); }
+    #rvd-faq .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+    #rvd-faq .faq-head { position: sticky; top: calc(var(--header-h, 72px) + 2rem); }
+    #rvd-faq .faq-head h2 { font-family: var(--font-display); font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--brand-fg); margin-bottom: 1rem; }
+    #rvd-faq .faq-head p { font-size: 1rem; line-height: 1.6; color: var(--text-secondary); }
+    #rvd-faq .faq-head a { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 3px; }
+    #rvd-faq .faq-list { max-width: none; gap: .75rem; }
+    #rvd-faq .faq-item, #rvd-faq .faq-item:first-child { padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--canvas); transition: background .2s, border-color .2s, box-shadow .2s; }
+    #rvd-faq .faq-item[open] { background: #fff; border-color: rgba(205,62,45,.3); box-shadow: 0 10px 28px -16px rgba(17,17,17,.2); }
+    #rvd-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.4rem; list-style: none; cursor: pointer; border-radius: 16px; }
+    #rvd-faq summary::-webkit-details-marker { display: none; }
+    #rvd-faq summary::after { content: ''; flex: none; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--border-strong); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 12px no-repeat; transition: transform .25s; }
+    #rvd-faq .faq-item[open] summary::after { transform: rotate(45deg); border-color: var(--brand-accent); background-color: var(--brand-accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
+    #rvd-faq summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+    #rvd-faq .faq-q { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+    #rvd-faq .faq-a { margin: 0; padding: 0 1.4rem 1.4rem; }
+
+    /* ─── CTA ───────────────────────────────────────────────────── */
+    #main #rvd-cta { background: #fff; padding-block: 0 clamp(4rem, 8vw, 6rem); }
+    #main #rvd-cta::before { display: none; }
+    #rvd-cta .cta-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem 3rem; padding: clamp(2rem, 5vw, 3.5rem); border-radius: 24px; color: #fff; background: radial-gradient(ellipse 60% 90% at 100% 0%, rgba(205,62,45,.38), transparent 60%), #141110; }
+    #rvd-cta .section-kicker { color: #f07a63; }
+    #rvd-cta h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; color: #fff; margin: 0 0 .9rem; }
+    #rvd-cta h2 .accent-word { color: var(--brand-accent); }
+    #rvd-cta p { max-width: 52ch; font-size: 1.02rem; line-height: 1.7; color: rgba(255,255,255,.7); }
+    #rvd-cta .page-hero-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+    #rvd-cta .btn-primary:hover .hero-btn-ico { transform: translateX(3px); }
+    @media (max-width: 860px) {
+      #rvd-faq .faq-grid { grid-template-columns: minmax(0, 1fr); }
+      #rvd-faq .faq-head { position: static; }
+      #rvd-cta .cta-card { grid-template-columns: minmax(0, 1fr); }
+      #rvd-cta .page-hero-actions { justify-content: flex-start; }
+    }
+
+    /* ─── CONTACT ───────────────────────────────────────────────── */
+    #main #contact-form-section { background: var(--canvas); }
+    #contact-form-section .contact-form-card { border-radius: 20px; box-shadow: 0 20px 50px -30px rgba(17,17,17,.3); }
+    #contact-form-section .form-group input, #contact-form-section .form-group textarea { border-radius: 10px; background: #fff; }
+    #contact-form-section .btn-primary { border-radius: 999px; padding: .85rem 1.9rem; }
+
+    /* ─── HERO (this page only; overrides the shared page-hero) ─── */
+    #rvd-hero { min-height: auto; padding-top: calc(var(--header-h, 72px) + clamp(3rem, 7vw, 5.5rem)); padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+    #rvd-hero .page-hero-scrim {
+      background:
+        radial-gradient(ellipse 70% 60% at 85% 20%, rgba(205,62,45,.28), transparent 70%),
+        linear-gradient(100deg, rgba(15,12,10,.94) 0%, rgba(15,12,10,.86) 55%, rgba(15,12,10,.72) 100%);
+    }
+    #rvd-hero .page-hero-content { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+    #rvd-hero .page-hero-inner { max-width: 640px; }
+    #rvd-hero .hero-crumb { display: flex; align-items: center; gap: .6rem; font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 1.25rem; }
+    #rvd-hero .hero-crumb a { color: rgba(255,255,255,.6); text-decoration: none; }
+    #rvd-hero .hero-crumb a:hover { color: #fff; }
+    #rvd-hero .page-hero-kicker { margin: 0; padding: 0; border: 0; background: none; font-size: inherit; font-weight: inherit; letter-spacing: inherit; color: #f07a63; }
+    #rvd-hero h1 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); text-shadow: none; }
+    #rvd-hero h1 .accent-word { display: block; color: var(--brand-accent); }
+    #rvd-hero .page-hero-body p { font-size: 1.075rem; text-shadow: none; }
+    #rvd-hero .hero-meta { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 2rem; padding: 0; }
+    #rvd-hero .hero-meta li { font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.75); padding: .35rem .8rem; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: rgba(255,255,255,.04); }
+
+    :is(#rvd-hero, #rvd-cta) .page-hero-actions { gap: .85rem; align-items: center; }
+    :is(#rvd-hero, #rvd-cta) .page-hero-actions .btn { border-radius: 999px; font-size: .95rem; padding: .55rem .6rem .55rem 1.5rem; min-height: 52px; gap: .85rem; }
+    :is(#rvd-hero, #rvd-cta) .btn-primary { background: linear-gradient(135deg, #d9452f, #b5321f); box-shadow: 0 8px 24px -6px rgba(205,62,45,.6), inset 0 1px 0 rgba(255,255,255,.18); }
+    :is(#rvd-hero, #rvd-cta) .btn-primary:hover { background: linear-gradient(135deg, #e04f38, #a62c1b); box-shadow: 0 12px 30px -6px rgba(205,62,45,.7), inset 0 1px 0 rgba(255,255,255,.2); transform: translateY(-2px); }
+    :is(#rvd-hero, #rvd-cta) .hero-btn-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #b5321f; transition: transform .25s var(--ease-out, ease); }
+    :is(#rvd-hero, #rvd-cta) .hero-btn-ico svg { width: 16px; height: 16px; }
+    :is(#rvd-hero, #rvd-cta) .btn-primary:hover .hero-btn-ico { transform: translateY(3px); }
+    :is(#rvd-hero, #rvd-cta) .btn-ghost-white { padding: .55rem 1.5rem; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    :is(#rvd-hero, #rvd-cta) .btn-ghost-white:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.14); transform: translateY(-2px); }
+    :is(#rvd-hero, #rvd-cta) .hero-btn-svg { width: 18px; height: 18px; flex: none; color: #f07a63; }
+    :is(#rvd-hero, #rvd-cta) .btn:focus-visible { outline: 2px solid #f07a63; outline-offset: 3px; }
+    @media (max-width: 480px) { :is(#rvd-hero, #rvd-cta) .page-hero-actions .btn { flex: 1 1 100%; justify-content: space-between; } :is(#rvd-hero, #rvd-cta) .page-hero-actions .btn-ghost-white { justify-content: center; } }
+    @media (prefers-reduced-motion: reduce) { :is(#rvd-hero, #rvd-cta) .page-hero-actions .btn, :is(#rvd-hero, #rvd-cta) .hero-btn-ico { transition: none; transform: none !important; } }
+
+    #rvd-hero .hero-steps { padding: 1.5rem; border: 1px solid rgba(255,255,255,.12); border-radius: 18px; background: rgba(255,255,255,.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    #rvd-hero .hero-steps-title { font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.5); margin: 0 0 .75rem .75rem; }
+    #rvd-hero .hero-steps ol { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+    #rvd-hero .hero-steps li + li { border-top: 1px solid rgba(255,255,255,.08); }
+    #rvd-hero .hero-steps a { display: flex; align-items: center; gap: 1rem; padding: .85rem .75rem; border-radius: 10px; color: rgba(255,255,255,.88); font-size: .95rem; font-weight: 500; text-decoration: none; transition: background .2s, color .2s; }
+    #rvd-hero .hero-steps a:hover, #rvd-hero .hero-steps a:focus-visible { background: rgba(255,255,255,.07); color: #fff; }
+    #rvd-hero .hero-step-n { flex: none; font-family: var(--font-display); font-size: .85rem; font-weight: 700; color: #f07a63; min-width: 1.6rem; }
+
+    @media (max-width: 900px) {
+      #rvd-hero .page-hero-content { grid-template-columns: 1fr; }
+      #rvd-hero .hero-steps { max-width: 560px; }
+    }
+    @media (max-width: 480px) {
+      #rvd-hero .hero-steps { padding: 1rem .5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #rvd-hero .page-hero-bg { transition: none; transform: none; }
+    }
+
+    @media print {
+      #nav, #footer, #grow-cta, .page-hero, .art-toc, #rvd-faq, #rvd-cta, #contact-form-section { display: none !important; }
+      #art-body { padding: 0; background: #fff; }
+    }
+      /* ─── PAGE-SPECIFIC: variables, model cards, worksheet ──────── */
+    #art-body .art-vars { list-style: none; counter-reset: v; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin: 1.5rem 0; padding: 0; }
+    #art-body .art-vars > li { counter-increment: v; margin: 0; padding: 1.25rem; background: #fff; border: 1px solid var(--border); border-radius: 14px; font-size: .95rem; line-height: 1.6; }
+    #art-body .art-vars > li::before { content: counter(v, decimal-leading-zero); display: block; margin-bottom: .75rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1; color: var(--brand-accent); }
+    #art-body .art-vars strong { display: block; margin-bottom: .3rem; font-family: var(--font-display); font-size: 1rem; }
+    #art-body .art-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #art-body .art-cards--3 > li:last-child:nth-child(odd) { grid-column: auto; }
+    #art-body .art-card-tag { display: inline-block; margin-bottom: .75rem; padding: .2rem .6rem; border-radius: 999px; background: rgba(205,62,45,.08); font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--brand-accent); }
+    #art-body .art-mistakes--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #art-body .art-table-wrap { margin: 1.5rem 0 2rem; overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 16px; }
+    #art-body .art-table-wrap:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+    #art-body table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: .92rem; }
+    #art-body th, #art-body td { padding: .9rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); line-height: 1.5; color: var(--text-secondary); }
+    #art-body tbody tr:last-child > * { border-bottom: 0; }
+    #art-body tbody tr:nth-child(even) { background: var(--canvas); }
+    #art-body thead th { background: var(--brand-fg); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    #art-body tbody th { color: var(--brand-fg); font-weight: 600; white-space: nowrap; }
+    @media (max-width: 860px) {
+      #art-body .art-vars, #art-body .art-cards--3, #art-body .art-mistakes--3 { grid-template-columns: minmax(0, 1fr); }
+    }
+    /* ─── PAGE-SPECIFIC: project flow, milestones, summary ──────── */
+    #art-body ul.art-vars > li::before { position: static; width: auto; height: auto; border-radius: 0; background: none; transform: none; }
+    #art-body .art-flow { list-style: none; counter-reset: f; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; margin: 1.75rem 0; padding: 0; }
+    #art-body .art-flow > li { counter-increment: f; margin: 0; padding: .9rem .6rem; text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 12px; font-size: .875rem; font-weight: 600; line-height: 1.35; color: var(--brand-fg); }
+    #art-body .art-flow > li::before { content: counter(f); display: grid; place-items: center; width: 1.6rem; height: 1.6rem; margin: 0 auto .5rem; border-radius: 50%; background: var(--canvas); border: 1px solid var(--border-strong); font-size: .75rem; color: var(--text-secondary); }
+    #art-body .art-flow > li.is-key { background: var(--brand-fg); border-color: var(--brand-fg); color: #fff; }
+    #art-body .art-flow > li.is-key::before { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+    #art-body .art-flow small { display: block; margin-top: .3rem; font-size: .7rem; font-weight: 600; color: #f07a63; }
+    #art-body .art-milestones { list-style: none; counter-reset: m; margin: 1.5rem 0; padding: 0; }
+    #art-body .art-milestones > li { counter-increment: m; position: relative; margin: 0; padding: 0 0 1.5rem 2.9rem; }
+    #art-body .art-milestones > li::before { content: counter(m); position: absolute; left: 0; top: .1rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #fff; border: 2px solid var(--brand-accent); font-family: var(--font-display); font-size: .8rem; font-weight: 700; color: var(--brand-accent); }
+    #art-body .art-milestones > li:not(:last-child)::after { content: ''; position: absolute; left: calc(.95rem - 1px); top: 2.1rem; bottom: .1rem; width: 2px; background: rgba(205,62,45,.25); }
+    #art-body .art-milestones > li:last-child::before { background: var(--brand-accent); color: #fff; }
+    #art-body .art-summary { margin-top: 3.5rem; padding: clamp(1.5rem, 4vw, 2.25rem); background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--brand-accent); border-radius: 18px; }
+    #art-body .art-summary h2 { margin-top: 0; }
+    @media (max-width: 640px) {
+      #art-body .art-flow { grid-template-columns: minmax(0, 1fr); }
+      #art-body .art-flow > li { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .75rem; text-align: left; }
+      #art-body .art-flow > li::before { margin: 0; }
+      #art-body .art-flow small { flex-basis: 100%; padding-left: 2.35rem; margin-top: .15rem; }
+    }
+    /* ─── PAGE-SPECIFIC: comparison table, factor grid ─────────── */
+    #art-body .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    #art-body .art-compare table { min-width: 520px; }
+    #art-body .art-compare tbody th { width: 30%; white-space: normal; }
+    #art-body .art-compare thead th:nth-child(2) { background: var(--brand-accent); }
+    #art-body .art-vars--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #art-body .art-vars--2 > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    @media (max-width: 640px) { #art-body .art-vars--2 { grid-template-columns: minmax(0, 1fr); } }
+  </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -334,147 +582,123 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <main id="main" tabindex="-1">
 
     <!-- ─── HERO ─────────────────────────────────────────────────── -->
-    <section class="page-hero" id="rex-hero" aria-label="Exclusive vs Non-Exclusive Distributor Agreements">
+    <section class="page-hero" id="rvd-hero" aria-label="Exclusive vs Non-Exclusive Distributor Agreements">
       <div class="page-hero-bg" aria-hidden="true"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content container">
         <div class="page-hero-inner">
-          <span class="page-hero-kicker">Agreement Structure</span>
-          <h1 class="display-xl">
-            Exclusive vs Non-Exclusive<br>Distributor <span class="accent-word">Agreements.</span>
-          </h1>
+          <p class="hero-crumb"><a href="resources.html">Resources</a> <span aria-hidden="true">/</span> <span class="page-hero-kicker">Agreement Structure</span></p>
+          <h1 class="display-xl">Exclusive vs Non-Exclusive Distributor <span class="accent-word">Agreements</span></h1>
           <div class="page-hero-body">
             <p>An exclusive agreement gives one partner sole territory rights in exchange for stronger commitment, while a non-exclusive structure allows multiple partners but may reduce individual investment.</p>
-            <p>Getting this decision right at appointment prevents disputes later — the wrong exclusivity structure is expensive and time-consuming to unwind once a partner has been signed.</p>
           </div>
+          <ul class="hero-meta" role="list">
+            <li>5 factors</li>
+            <li>3 min read</li>
+            <li>Side-by-side comparison</li>
+          </ul>
           <div class="page-hero-actions">
-            <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to Us</a>
-            <a href="resources.html" class="btn btn-ghost-white">All Resources</a>
+            <a href="#at-a-glance" class="btn btn-primary">Start reading<span class="hero-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></a>
+            <a href="contact.html" class="btn btn-ghost-white" data-contact-modal><svg class="hero-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Talk to an expert</a>
           </div>
         </div>
-      </div>
-      <div class="hero-stat-row" aria-hidden="true">
-        <div class="container">
-          <div class="hero-stat">
-            <span class="hero-stat-value">Exclusive</span>
-            <span class="hero-stat-label">Sole Territory Rights</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-value">Non-Exclusive</span>
-            <span class="hero-stat-label">Multiple Partners</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-value">Time-Limited</span>
-            <span class="hero-stat-label">Exclusivity Possible</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-value">Risk-Based</span>
-            <span class="hero-stat-label">Decision Framework</span>
-          </div>
-        </div>
+        <nav class="hero-steps" aria-label="In this guide">
+          <p class="hero-steps-title">In this guide</p>
+          <ol role="list">
+            <li><a href="#at-a-glance"><span class="hero-step-n">01</span>The two models side by side</a></li>
+            <li><a href="#factors"><span class="hero-step-n">02</span>Five factors to weigh</a></li>
+            <li><a href="#middle-ground"><span class="hero-step-n">03</span>Time-limited and pilot exclusivity</a></li>
+            <li><a href="#rvd-faq"><span class="hero-step-n">04</span>Frequently asked questions</a></li>
+          </ol>
+        </nav>
       </div>
     </section>
 
-    <!-- ─── MARQUEE ───────────────────────────────────────────────── -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-inner">
-          <span class="marquee-item">Exclusive Agreements</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Non-Exclusive Agreements</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Territory Rights</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Dealer Appointment</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Territory Mapping</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Partner Due Diligence</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Concentration Risk</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Pilot Exclusivity</span><span class="marquee-dot"></span>
-        </div>
-        <div class="marquee-inner" aria-hidden="true">
-          <span class="marquee-item">Exclusive Agreements</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Non-Exclusive Agreements</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Territory Rights</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Dealer Appointment</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Territory Mapping</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Partner Due Diligence</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Concentration Risk</span><span class="marquee-dot"></span>
-          <span class="marquee-item">Pilot Exclusivity</span><span class="marquee-dot"></span>
-        </div>
-      </div>
-    </div>
+    <!-- ─── ARTICLE ──────────────────────────────────────────────── -->
+    <section id="art-body" aria-label="Article">
+      <div class="container art-grid">
+        <aside class="art-toc" aria-label="On this page">
+          <p class="art-toc-title">On this page</p>
+          <ol role="list">
+            <li><a href="#at-a-glance"><span>01</span>At a glance</a></li>
+            <li><a href="#factors"><span>02</span>Five factors</a></li>
+            <li><a href="#middle-ground"><span>03</span>Middle ground</a></li>
+            <li><a href="#rvd-faq">FAQ</a></li>
+          </ol>
+          <a href="contact.html" class="art-toc-cta" data-contact-modal>
+            <strong>Weighing exclusivity?</strong>
+            <span>Talk to us before you commit</span>
+          </a>
+        </aside>
 
-    <!-- ─── PROBLEM STATEMENT ─────────────────────────────────────── -->
-    <section id="rex-problem" class="section-pad" aria-labelledby="problem-heading">
-      <div class="container">
-        <div class="problem-layout">
-          <div class="problem-heading-group reveal">
-            <span class="section-kicker">Definition</span>
-            <h2 class="display-lg" id="problem-heading">Exclusive vs Non-Exclusive Distributor Agreements</h2>
-          </div>
-          <div class="problem-body reveal reveal-delay-1">
-            <p>An exclusive agreement gives one partner sole territory rights in exchange for stronger commitment, while a non-exclusive structure allows multiple partners but may reduce individual investment.</p>
-            <p><strong>What Manufacturers Should Consider:</strong> The decision should reflect product economics, partner investment requirements, market structure, customer buying behaviour and the manufacturer's tolerance for concentration risk.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+        <article class="art-wrap">
+          <p class="art-meta"><span class="art-meta-mark" aria-hidden="true">D</span><span>By <strong>DealerGTM</strong> · <a href="resources.html">Resources</a> / Agreement Structure · 3 min read</span></p>
+<p class="art-lead">Getting this decision right at appointment prevents disputes later. The wrong exclusivity structure is expensive and time-consuming to unwind once a partner has been signed.</p>
+<p>The decision should reflect product economics, partner investment requirements, market structure, customer buying behaviour and the manufacturer's tolerance for concentration risk.</p>
 
-    <div class="section-divider"></div>
+<h2 id="at-a-glance">Exclusive vs non-exclusive at a glance</h2>
+<p>An exclusive agreement gives one partner sole territory rights in exchange for stronger commitment, while a non-exclusive structure allows multiple partners but may reduce individual investment.</p>
+<div class="art-table-wrap art-compare" role="region" aria-label="Exclusive and non-exclusive agreements compared" tabindex="0">
+<table>
+  <thead>
+    <tr><th scope="col"><span class="sr-only">Factor</span></th><th scope="col">Exclusive</th><th scope="col">Non-exclusive</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Partners per territory</th><td>One, with sole territory rights</td><td>Several</td></tr>
+    <tr><th scope="row">What you can ask of the partner</th><td>Stronger commitment: stock holding, marketing spend or dedicated resourcing</td><td>Less from any single partner, so individual investment may be lower</td></tr>
+    <tr><th scope="row">Concentration risk</th><td>Higher: more revenue depends on one partner's performance</td><td>Lower: spread across several relationships</td></tr>
+    <tr><th scope="row">Markets it may suit</th><td>Markets that reward a single accountable local partner</td><td>Fragmented or project-driven markets</td></tr>
+    <tr><th scope="row">What customers expect</th><td>One clear point of contact per territory</td><td>Comfortable with several partners representing the same product</td></tr>
+  </tbody>
+</table>
+</div>
 
-    <!-- ─── DELIVERABLES ──────────────────────────────────────────── -->
-    <section id="rex-deliverables" class="section-pad" aria-labelledby="deliverables-heading">
-      <div class="container">
-        <div class="deliverables-header reveal">
-          <span class="section-kicker">Factors to Weigh</span>
-          <h2 class="display-lg" id="deliverables-heading">What Manufacturers Should Consider</h2>
-          <p>The decision should reflect product economics, partner investment requirements, market structure, customer buying behaviour and the manufacturer's tolerance for concentration risk.</p>
-        </div>
-        <div class="deliverables-grid">
-          <div class="deliverable-card reveal reveal-delay-1">
-            <div class="deliverable-number">01</div>
-            <div class="deliverable-title">Product Economics</div>
-            <div class="deliverable-text">Whether your margin structure can support the level of commitment an exclusive partner would expect in exchange for sole territory rights.</div>
-          </div>
-          <div class="deliverable-card reveal reveal-delay-2">
-            <div class="deliverable-number">02</div>
-            <div class="deliverable-title">Partner Investment Requirements</div>
-            <div class="deliverable-text">Exclusivity is usually granted in exchange for a stronger commitment — stock holding, marketing spend, or dedicated resourcing. A non-exclusive structure asks less of any single partner.</div>
-          </div>
-          <div class="deliverable-card reveal reveal-delay-3">
-            <div class="deliverable-number">03</div>
-            <div class="deliverable-title">Market Structure</div>
-            <div class="deliverable-text">Fragmented or project-driven markets may favor multiple non-exclusive partners, while markets that reward a single accountable local partner may favor exclusivity.</div>
-          </div>
-          <div class="deliverable-card reveal reveal-delay-4">
-            <div class="deliverable-number">04</div>
-            <div class="deliverable-title">Customer Buying Behaviour</div>
-            <div class="deliverable-text">Whether customers expect one clear point of contact per territory, or are comfortable with multiple partners representing the same product.</div>
-          </div>
-          <div class="deliverable-card reveal reveal-delay-5">
-            <div class="deliverable-number">05</div>
-            <div class="deliverable-title">Concentration Risk</div>
-            <div class="deliverable-text">An exclusive agreement puts more revenue dependency on a single partner's performance, while a non-exclusive structure spreads that risk across several relationships.</div>
-          </div>
-        </div>
+<h2 id="factors">What manufacturers should consider</h2>
+<p>Five factors decide which structure fits. Weigh each one for the specific product and territory you are appointing for.</p>
+<ol class="art-vars art-vars--2" role="list">
+  <li><strong>Product economics</strong> Whether your margin structure can support the level of commitment an exclusive partner would expect in exchange for sole territory rights.</li>
+  <li><strong>Partner investment requirements</strong> Exclusivity is usually granted in exchange for a stronger commitment: stock holding, marketing spend, or dedicated resourcing. A non-exclusive structure asks less of any single partner.</li>
+  <li><strong>Market structure</strong> Fragmented or project-driven markets may favour multiple non-exclusive partners, while markets that reward a single accountable local partner may favour exclusivity.</li>
+  <li><strong>Customer buying behaviour</strong> Whether customers expect one clear point of contact per territory, or are comfortable with multiple partners representing the same product.</li>
+  <li><strong>Concentration risk</strong> An exclusive agreement puts more revenue dependency on a single partner's performance, while a non-exclusive structure spreads that risk across several relationships.</li>
+</ol>
+
+<h2 id="middle-ground">You don't have to choose all or nothing</h2>
+<p>Exclusivity can be time-limited. Performance-conditional or pilot exclusivity can reduce risk while giving the partner a reason to invest.</p>
+<p class="art-pull">Pilot exclusivity gives the partner a reason to invest, and gives you a way out if results do not follow.</p>
+<p>Models can also be mixed. A manufacturer may use different models for different product lines, customer segments or sales cycles.</p>
+<p class="art-note">Deciding how many partners a territory needs comes first. Our guide to <a href="resources-how-many-distributors-per-region.html">how many distributors to appoint per region</a> covers the exclusive, selective and non-exclusive coverage models alongside a territory sizing worksheet.</p>
+
+          <nav class="art-related" aria-label="Related services">
+            <p class="art-related-title">Related services</p>
+            <div class="art-related-grid">
+              <a href="services-dealer-appointment.html"><strong>Dealer Appointment</strong><span>Structure the appointment right</span></a>
+              <a href="services-territory-mapping.html"><strong>Territory Mapping</strong><span>Decide where partners need to be</span></a>
+              <a href="services-partner-due-diligence.html"><strong>Partner Due Diligence</strong><span>Independent checks before you sign</span></a>
+            </div>
+          </nav>
+        </article>
       </div>
     </section>
 
     <!-- ─── FAQ ────────────────────────────────────────────────────── -->
-    <section class="faq-section" id="rex-faq" aria-label="Frequently Asked Questions">
-      <div class="container">
-        <div class="deliverables-header reveal">
+    <section class="faq-section" id="rvd-faq" aria-labelledby="faq-heading">
+      <div class="container faq-grid">
+        <div class="faq-head reveal">
           <span class="section-kicker">FAQ</span>
-          <h2 class="display-lg">Frequently Asked Questions</h2>
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <p>Can't find your answer? <a href="contact.html" data-contact-modal>Ask us directly</a>.</p>
         </div>
         <div class="faq-list">
-          <div class="faq-item reveal">
-            <p class="faq-q">Can multiple channel models be used in one market?</p>
+          <details class="faq-item reveal" open>
+            <summary><h3 class="faq-q">Can multiple channel models be used in one market?</h3></summary>
             <p class="faq-a">Yes. A manufacturer may use different models for different product lines, customer segments or sales cycles.</p>
-          </div>
-          <div class="faq-item reveal reveal-delay-1">
-            <p class="faq-q">Can exclusivity be time-limited?</p>
+          </details>
+          <details class="faq-item reveal reveal-delay-1">
+            <summary><h3 class="faq-q">Can exclusivity be time-limited?</h3></summary>
             <p class="faq-a">Yes. Performance-conditional or pilot exclusivity can reduce risk while giving the partner a reason to invest.</p>
-          </div>
+          </details>
         </div>
-        <p style="margin-top:2rem;font-size:0.9375rem;color:var(--text-secondary);">Related: <a href="services-dealer-appointment.html" style="color:var(--brand-accent);">Dealer Appointment</a> · <a href="services-territory-mapping.html" style="color:var(--brand-accent);">Territory Mapping</a> · <a href="services-partner-due-diligence.html" style="color:var(--brand-accent);">Partner Due Diligence</a></p>
       </div>
     </section>
     <script type="application/ld+json">
@@ -498,14 +722,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </script>
 
     <!-- ─── CTA BAND ───────────────────────────────────────────────── -->
-    <section id="rex-cta" class="section-pad" aria-labelledby="cta-heading">
+    <section id="rvd-cta" class="section-pad" aria-labelledby="cta-heading">
       <div class="container">
-        <div class="cta-band-inner reveal">
-          <span class="section-kicker" style="color: rgba(255,255,255,.5);">Get Started</span>
-          <h2 id="cta-heading">Talk to Us</h2>
-          <p>If you are weighing exclusivity for an upcoming appointment, DealerGTM can help structure the decision — including performance-conditional or pilot exclusivity — before you commit.</p>
-          <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to Us</a>
-        </div>
+        <div class="cta-card reveal">
+          <div class="cta-card-text">
+            <span class="section-kicker">Get Started</span>
+            <h2 id="cta-heading">Weighing Exclusivity <span class="accent-word">for a New Partner?</span></h2>
+            <p>If you are weighing exclusivity for an upcoming appointment, DealerGTM can help structure the decision, including performance-conditional or pilot exclusivity, before you commit.</p>
+          </div>
+          <div class="page-hero-actions">
+            <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to an expert<span class="hero-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" class="btn btn-ghost-white" target="_blank" rel="noopener noreferrer"><svg class="hero-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a call</a>
+          </div>
       </div>
     </section>
 
@@ -568,7 +796,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     /* ─── HERO LOAD ─────────────────────────────────────────────── */
     document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(() => {
-        const hero = document.getElementById('rex-hero');
+        const hero = document.getElementById('rvd-hero');
         if (hero) hero.classList.add('loaded');
       });
     });
@@ -589,6 +817,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
       document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    })();
+
+    /* ─── CONTENTS: HIGHLIGHT CURRENT SECTION ───────────────────── */
+    (function () {
+      const links = document.querySelectorAll('.art-toc a[href^="#"]');
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      const byId = new Map([...links].map(a => [a.getAttribute('href').slice(1), a]));
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const active = byId.get(entry.target.id);
+          links.forEach(a => a === active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      byId.forEach((a, id) => { const el = document.getElementById(id); if (el) obs.observe(el); });
     })();
 
     /* ─── PAUSE ANIMATIONS OFF-SCREEN / HIDDEN TAB ──────────────── */

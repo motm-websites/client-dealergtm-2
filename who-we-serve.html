@@ -37,6 +37,207 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
+  <style>
+    /* ─── HERO (this page only; overrides the shared page-hero) ─── */
+    #wws-hero { min-height: auto; padding-top: calc(var(--header-h, 72px) + clamp(1.5rem, 3.5vw, 2.75rem)); padding-bottom: clamp(2rem, 4vw, 3rem); }
+    #wws-hero .page-hero-content { padding-block: 0; }
+    #wws-hero .page-hero-scrim {
+      background:
+        radial-gradient(ellipse 70% 60% at 85% 20%, rgba(205,62,45,.28), transparent 70%),
+        linear-gradient(100deg, rgba(15,12,10,.94) 0%, rgba(15,12,10,.86) 55%, rgba(15,12,10,.72) 100%);
+    }
+    #wws-hero .page-hero-content { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+    #wws-hero .page-hero-inner { max-width: 640px; }
+    #wws-hero .hero-crumb { display: flex; align-items: center; gap: .6rem; font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 1.25rem; }
+    #wws-hero .hero-crumb a { color: rgba(255,255,255,.6); text-decoration: none; }
+    #wws-hero .hero-crumb a:hover { color: #fff; }
+    #wws-hero .page-hero-kicker { margin: 0; padding: 0; border: 0; background: none; font-size: inherit; font-weight: inherit; letter-spacing: inherit; color: #f07a63; }
+    #wws-hero h1 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); text-shadow: none; }
+    #wws-hero h1 .accent-word { display: block; color: var(--brand-accent); }
+    #wws-hero .page-hero-body p { font-size: 1.075rem; text-shadow: none; }
+    #wws-hero .hero-meta { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 2rem; padding: 0; }
+    #wws-hero .hero-meta li { font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.75); padding: .35rem .8rem; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: rgba(255,255,255,.04); }
+
+    #wws-hero .page-hero-actions { gap: .85rem; align-items: center; }
+    #wws-hero .page-hero-actions .btn { border-radius: 999px; font-size: .95rem; padding: .55rem .6rem .55rem 1.5rem; min-height: 52px; gap: .85rem; }
+    #wws-hero .btn-primary { background: linear-gradient(135deg, #d9452f, #b5321f); box-shadow: 0 8px 24px -6px rgba(205,62,45,.6), inset 0 1px 0 rgba(255,255,255,.18); }
+    #wws-hero .btn-primary:hover { background: linear-gradient(135deg, #e04f38, #a62c1b); box-shadow: 0 12px 30px -6px rgba(205,62,45,.7), inset 0 1px 0 rgba(255,255,255,.2); transform: translateY(-2px); }
+    #wws-hero .hero-btn-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #b5321f; transition: transform .25s var(--ease-out, ease); }
+    #wws-hero .hero-btn-ico svg { width: 16px; height: 16px; }
+    #wws-hero .btn-primary:hover .hero-btn-ico { transform: translateY(3px); }
+    #wws-hero .btn-ghost-white { padding: .55rem 1.5rem; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    #wws-hero .btn-ghost-white:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.14); transform: translateY(-2px); }
+    #wws-hero .hero-btn-svg { width: 18px; height: 18px; flex: none; color: #f07a63; }
+    #wws-hero .btn:focus-visible { outline: 2px solid #f07a63; outline-offset: 3px; }
+    @media (max-width: 480px) { #wws-hero .page-hero-actions .btn { flex: 1 1 100%; justify-content: space-between; } #wws-hero .page-hero-actions .btn-ghost-white { justify-content: center; } }
+    @media (prefers-reduced-motion: reduce) { #wws-hero .page-hero-actions .btn, #wws-hero .hero-btn-ico { transition: none; transform: none !important; } }
+
+    #wws-hero .hero-steps { padding: 1.5rem; border: 1px solid rgba(255,255,255,.12); border-radius: 18px; background: rgba(255,255,255,.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    #wws-hero .hero-steps-title { font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.5); margin: 0 0 .75rem .75rem; }
+    #wws-hero .hero-steps ol { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+    #wws-hero .hero-steps li + li { border-top: 1px solid rgba(255,255,255,.08); }
+    #wws-hero .hero-steps a { display: flex; align-items: center; gap: 1rem; padding: .85rem .75rem; border-radius: 10px; color: rgba(255,255,255,.88); font-size: .95rem; font-weight: 500; text-decoration: none; transition: background .2s, color .2s; }
+    #wws-hero .hero-steps a:hover, #wws-hero .hero-steps a:focus-visible { background: rgba(255,255,255,.07); color: #fff; }
+    #wws-hero .hero-step-n { flex: none; font-family: var(--font-display); font-size: .85rem; font-weight: 700; color: #f07a63; min-width: 1.6rem; }
+
+    @media (max-width: 900px) {
+      #wws-hero .page-hero-content { grid-template-columns: 1fr; }
+      #wws-hero .hero-steps { max-width: 560px; }
+    }
+    @media (max-width: 480px) {
+      #wws-hero .hero-steps { padding: 1rem .5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #wws-hero .page-hero-bg { transition: none; transform: none; }
+    }
+
+    /* page-specific: kicker on its own (no breadcrumb), positioning line, situation link */
+    #wws-hero .page-hero-kicker { display: inline-block; margin-bottom: 1.25rem; font-size: .72rem; font-weight: 700; letter-spacing: .13em; }
+    #wws-hero .hero-position { margin: 1.5rem 0 1.75rem; padding-left: 1rem; border-left: 3px solid var(--brand-accent); font-size: .98rem; line-height: 1.65; color: rgba(255,255,255,.85); }
+    #wws-hero .hero-steps a.hero-steps-more { display: flex; align-items: center; justify-content: space-between; margin: .5rem .75rem 0; padding-top: .9rem; border-top: 1px solid rgba(255,255,255,.08); font-size: .875rem; font-weight: 600; color: #f07a63; text-decoration: none; }
+    #wws-hero .hero-steps-more span { transition: transform .2s; }
+    #wws-hero .hero-steps-more:hover span { transform: translateX(3px); }
+    #wws-hero .hero-steps-more:focus-visible { outline: 2px solid #f07a63; outline-offset: 2px; border-radius: 6px; }
+    @media (prefers-reduced-motion: no-preference) {
+      #wws-hero .hero-position { opacity: 0; animation: fade-up .7s .5s var(--ease-out) forwards; }
+      #wws-hero .hero-meta { opacity: 0; animation: fade-up .7s .62s var(--ease-out) forwards; }
+      #wws-hero .hero-steps { opacity: 0; animation: fade-up .8s .45s var(--ease-out) forwards; }
+    }
+    /* fix: style.css nests @keyframes fade-up inside a selector, which browsers ignore, so the hero text never faded in */
+    @keyframes fade-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { #wws-hero .page-hero-inner > * { opacity: 1 !important; animation: none !important; } }
+    .situation-card[id] { scroll-margin-top: calc(var(--header-h, 72px) + 1.5rem); }
+    /* ─── SITUATIONS: split header, numbered cards, closing tile ─── */
+    #wws-situations .sit-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4rem); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+    #wws-situations .sit-head h2 { margin: .5rem 0 0; }
+    #wws-situations .sit-head > p { margin: 0; padding-left: 1.25rem; border-left: 3px solid var(--brand-accent); font-size: clamp(1rem, 1.5vw, 1.075rem); line-height: 1.7; color: var(--text-secondary); }
+    #wws-situations .situations-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    #wws-situations .situation-card { display: flex; flex-direction: column; padding: 1.6rem 1.6rem 1.75rem; background: var(--canvas); border-radius: 18px; }
+    #wws-situations .situation-card::before { top: 0; left: 0; width: 0; height: 3px; transition: width .45s var(--ease-out); }
+    #wws-situations .situation-card:hover { background: #fff; border-color: rgba(205,62,45,.3); box-shadow: 0 18px 40px -24px rgba(17,17,17,.3); transform: translateY(-3px); }
+    #wws-situations .situation-card:hover::before { width: 100%; height: 3px; }
+    #wws-situations .situation-number { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: 1.1rem; border-radius: 50%; background: rgba(205,62,45,.1); font-size: .8rem; letter-spacing: 0; opacity: 1; transition: background .25s, color .25s; }
+    #wws-situations .situation-card:hover .situation-number { background: var(--brand-accent); color: #fff; }
+    #wws-situations .situation-card h3 { margin-bottom: .65rem; font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
+    #wws-situations .situation-card p { font-size: .93rem; line-height: 1.7; }
+    #wws-situations .situation-card:target { border-color: var(--brand-accent); background: #fff; }
+
+    #wws-situations .sit-cta { grid-column: span 2; display: flex; flex-direction: column; justify-content: center; padding: clamp(1.75rem, 3vw, 2.5rem); border-radius: 18px; color: #fff; background: radial-gradient(ellipse 70% 100% at 100% 0%, rgba(205,62,45,.4), transparent 60%), #141110; }
+    #wws-situations .sit-cta h3 { margin: 0 0 .6rem; font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 700; letter-spacing: -.015em; color: #fff; }
+    #wws-situations .sit-cta p { max-width: 46ch; margin: 0 0 1.5rem; font-size: 1rem; line-height: 1.65; color: rgba(255,255,255,.72); }
+    #wws-situations .sit-cta-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    #wws-situations .sit-btn { display: inline-flex; align-items: center; gap: .55rem; padding: .8rem 1.4rem; border: 1px solid var(--brand-accent); border-radius: 999px; background: var(--brand-accent); color: #fff; font-size: .92rem; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s, transform .2s; }
+    #wws-situations .sit-btn span { transition: transform .2s; }
+    #wws-situations .sit-btn:hover { background: #b5321f; border-color: #b5321f; transform: translateY(-2px); }
+    #wws-situations .sit-btn:hover span { transform: translateX(3px); }
+    #wws-situations .sit-btn--ghost { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.25); }
+    #wws-situations .sit-btn--ghost:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.5); }
+    #wws-situations .sit-btn:focus-visible { outline: 2px solid #f07a63; outline-offset: 3px; }
+
+    @media (max-width: 1024px) {
+      #wws-situations .situations-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      #wws-situations .sit-head { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      #wws-situations .situations-grid { grid-template-columns: minmax(0, 1fr); }
+      #wws-situations .sit-cta { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #wws-situations .situation-card, #wws-situations .situation-card::before, #wws-situations .sit-btn, #wws-situations .sit-btn span { transition: none; }
+      #wws-situations .situation-card:hover, #wws-situations .sit-btn:hover { transform: none; }
+    }
+    /* ─── SECTORS: split header, image with principle, industry links ─── */
+    #wws-sectors .sec-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 3rem); }
+    #wws-sectors .sec-head h2 { margin: .5rem 0 0; }
+    #wws-sectors .sec-head > p { margin: 0; padding-left: 1.25rem; border-left: 3px solid var(--brand-accent); font-size: 1.05rem; line-height: 1.7; color: var(--text-secondary); }
+    #wws-sectors .sec-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+    #wws-sectors .sec-figure { position: relative; margin: 0; overflow: hidden; border-radius: 20px; min-height: 420px; }
+    #wws-sectors .sec-figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+    #wws-sectors .sec-figure:hover img { transform: scale(1.04); }
+    #wws-sectors .sec-figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,12,10,.95) 0%, rgba(15,12,10,.8) 45%, rgba(15,12,10,.2) 85%, transparent 100%); }
+    #wws-sectors .sec-principle { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: clamp(1.5rem, 3vw, 2rem); }
+    #wws-sectors .sec-principle-label { display: inline-block; margin-bottom: .6rem; font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #f07a63; }
+    #wws-sectors .sec-principle p { margin: 0; font-family: var(--font-display); font-size: clamp(1rem, 1.6vw, 1.15rem); font-weight: 500; line-height: 1.5; color: #fff; }
+    #wws-sectors .sec-copy p { font-size: 1rem; line-height: 1.75; color: var(--text-secondary); }
+    #wws-sectors .sec-copy p + p { margin-top: 1rem; }
+    #wws-sectors .sec-copy .sec-ind-title { margin-top: 2rem; font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--text-tertiary); }
+    #wws-sectors .sec-ind { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .85rem 0 0; padding: 0; list-style: none; }
+    #wws-sectors .sec-ind a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; height: 100%; padding: .8rem 1rem; background: #fff; border: 1px solid var(--border); border-radius: 12px; font-size: .9rem; font-weight: 600; line-height: 1.35; color: var(--brand-fg); text-decoration: none; transition: border-color .2s, color .2s, transform .2s; }
+    #wws-sectors .sec-ind svg { flex: none; width: 14px; height: 14px; color: var(--brand-accent); transition: transform .2s; }
+    #wws-sectors .sec-ind a:hover { border-color: rgba(205,62,45,.4); color: var(--brand-accent); transform: translateY(-2px); }
+    #wws-sectors .sec-ind a:hover svg { transform: translateX(3px); }
+    #wws-sectors .sec-ind a:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+
+    /* ─── REGIONS: dark band, depth regions first ─────────────── */
+    #wws-regions { position: relative; overflow: hidden; color: #fff; background: #141110; border-bottom: 1px solid rgba(255,255,255,.08); }
+    #wws-regions::before { content: ''; position: absolute; inset: 0; background: url('assets/wws-regions.jpg') center / cover no-repeat; opacity: .16; }
+    #wws-regions::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 55% 70% at 85% 30%, rgba(205,62,45,.28), transparent 70%), linear-gradient(90deg, #141110 25%, rgba(20,17,16,.6) 100%); }
+    #wws-regions .container { position: relative; z-index: 1; }
+    #wws-regions .reg-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+    #wws-regions .reg-copy .kicker { color: #f07a63; }
+    #wws-regions .reg-copy h2 { margin: .5rem 0 1.25rem; color: #fff; }
+    #wws-regions .reg-copy p { font-size: 1rem; line-height: 1.75; color: rgba(255,255,255,.72); }
+    #wws-regions .reg-copy p + p { margin-top: 1rem; }
+    #wws-regions .reg-copy .reg-note { padding-left: 1rem; border-left: 3px solid var(--brand-accent); color: #fff; }
+    #wws-regions .reg-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin: 0; }
+    #wws-regions .reg-card { display: flex; flex-direction: column; gap: .35rem; padding: 1.25rem 1.3rem; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: rgba(255,255,255,.04); color: #fff; text-decoration: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: border-color .2s, background .2s, transform .2s; }
+    #wws-regions .reg-card--depth { padding: 1.6rem 1.5rem; border-color: rgba(205,62,45,.45); background: linear-gradient(160deg, rgba(205,62,45,.22), rgba(255,255,255,.03)); }
+    #wws-regions .reg-card:hover { border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.08); transform: translateY(-3px); }
+    #wws-regions .reg-card--depth:hover { border-color: #f07a63; background: linear-gradient(160deg, rgba(205,62,45,.32), rgba(255,255,255,.05)); }
+    #wws-regions .reg-card:focus-visible { outline: 2px solid #f07a63; outline-offset: 3px; }
+    #wws-regions .reg-tag { align-self: flex-start; margin-bottom: .4rem; padding: .2rem .6rem; border-radius: 999px; background: var(--brand-accent); font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+    #wws-regions .reg-tag--muted { background: rgba(255,255,255,.1); color: rgba(255,255,255,.75); }
+    #wws-regions .reg-card strong { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; }
+    #wws-regions .reg-card--depth strong { font-size: 1.35rem; }
+    #wws-regions .reg-sub { font-size: .875rem; line-height: 1.5; color: rgba(255,255,255,.65); }
+    #wws-regions .reg-go { display: inline-flex; align-items: center; gap: .4rem; margin-top: .75rem; font-size: .85rem; font-weight: 600; color: #f07a63; }
+    #wws-regions .reg-go svg { width: 14px; height: 14px; transition: transform .2s; }
+    #wws-regions .reg-card:hover .reg-go svg { transform: translateX(3px); }
+
+    @media (max-width: 900px) {
+      #wws-sectors .sec-head, #wws-sectors .sec-body, #wws-regions .reg-layout { grid-template-columns: minmax(0, 1fr); }
+      #wws-sectors .sec-figure { min-height: 360px; }
+    }
+    @media (max-width: 520px) {
+      #wws-sectors .sec-ind, #wws-regions .reg-cards { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #wws-sectors .sec-figure img, #wws-sectors .sec-ind a, #wws-regions .reg-card { transition: none; transform: none !important; }
+    }
+    /* ─── CTA: dark card on a light band ───────────────────────── */
+    #wws-cta { background: #fff; }
+    #wws-cta::before { display: none; }
+    #wws-cta .cta-card { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem); border-radius: 28px; color: #fff; background: radial-gradient(ellipse 60% 90% at 100% 0%, rgba(205,62,45,.38), transparent 60%), radial-gradient(ellipse 50% 60% at 0% 100%, rgba(205,62,45,.12), transparent 70%), #141110; }
+    #wws-cta .kicker { margin-bottom: 1rem; color: #f07a63; }
+    #wws-cta h2 { margin-bottom: 1.1rem; color: #fff; }
+    #wws-cta .cta-card-lede { max-width: 54ch; font-size: clamp(.975rem, 1.5vw, 1.075rem); line-height: 1.7; color: rgba(255,255,255,.72); }
+    #wws-cta .cta-card-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
+    #wws-cta .cta-btn { display: inline-flex; align-items: center; gap: .85rem; min-height: 52px; padding: .55rem .6rem .55rem 1.5rem; border-radius: 999px; background: linear-gradient(135deg, #d9452f, #b5321f); color: #fff; font-size: .95rem; font-weight: 600; text-decoration: none; box-shadow: 0 8px 24px -6px rgba(205,62,45,.6), inset 0 1px 0 rgba(255,255,255,.18); transition: transform .2s, box-shadow .2s, background .2s; }
+    #wws-cta .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -6px rgba(205,62,45,.7), inset 0 1px 0 rgba(255,255,255,.2); }
+    #wws-cta .cta-btn-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #b5321f; transition: transform .25s; }
+    #wws-cta .cta-btn-ico svg { width: 16px; height: 16px; }
+    #wws-cta .cta-btn:hover .cta-btn-ico { transform: translateX(3px); }
+    #wws-cta .cta-btn--ghost { padding: .55rem 1.5rem; gap: .6rem; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); box-shadow: none; }
+    #wws-cta .cta-btn--ghost svg { width: 18px; height: 18px; color: #f07a63; }
+    #wws-cta .cta-btn--ghost:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.14); box-shadow: none; }
+    #wws-cta .cta-btn:focus-visible, #wws-cta .cta-card-link:focus-visible { outline: 2px solid #f07a63; outline-offset: 3px; }
+    #wws-cta .cta-card-link { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.25rem; font-size: .9rem; font-weight: 600; color: rgba(255,255,255,.7); text-decoration: none; }
+    #wws-cta .cta-card-link span { transition: transform .2s; }
+    #wws-cta .cta-card-link:hover { color: #fff; }
+    #wws-cta .cta-card-link:hover span { transform: translateX(3px); }
+    #wws-cta .cta-card-side { padding: 1.75rem; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; background: rgba(255,255,255,.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    #wws-cta .cta-side-title { margin-bottom: 1rem; font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+    #wws-cta .cta-card-side ol { margin: 0; padding: 0; list-style: none; }
+    #wws-cta .cta-card-side li { display: flex; align-items: center; gap: 1rem; padding: .95rem 0; font-size: 1rem; font-weight: 600; color: #fff; }
+    #wws-cta .cta-card-side li + li { border-top: 1px solid rgba(255,255,255,.08); }
+    #wws-cta .cta-card-side li span { flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: rgba(240,122,99,.16); font-family: var(--font-display); font-size: .8rem; font-weight: 700; color: #f07a63; }
+    #wws-cta .cta-side-foot { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.08); font-size: .875rem; line-height: 1.55; color: rgba(255,255,255,.6); }
+    @media (max-width: 900px) { #wws-cta .cta-card { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 480px) { #wws-cta .cta-btn { flex: 1 1 100%; justify-content: space-between; } #wws-cta .cta-btn--ghost { justify-content: center; } }
+    @media (prefers-reduced-motion: reduce) { #wws-cta .cta-btn, #wws-cta .cta-btn-ico, #wws-cta .cta-card-link span { transition: none; transform: none !important; } }
+  </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -343,39 +544,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="page-hero-content container">
         <div class="page-hero-inner">
           <span class="page-hero-kicker">Who We Serve</span>
-          <h1 class="display-xl">
-            Built for Manufacturers Who<br>Compete Through
-            <span class="accent-word"> Their Channel</span>
-          </h1>
+          <h1 class="display-xl">Built for Manufacturers Who Compete Through <span class="accent-word">Their Channel</span></h1>
           <div class="page-hero-body">
             <p>DealerGTM works with B2B manufacturers and industrial companies where the path to a sale runs through a dealer, distributor, agent, or channel partner. If geographic coverage, local relationships, technical support capacity, or territory-level access materially influence whether a deal closes, this is the context our work is designed for.</p>
-            <p>We are a channel growth partner, not a generalist consultancy. If your commercial model depends on who represents you in a territory, and how well they do it, you are the manufacturer we work with.</p>
           </div>
+          <p class="hero-position">We are a channel growth partner, not a generalist consultancy. If your commercial model depends on who represents you in a territory, and how well they do it, you are the manufacturer we work with.</p>
+          <ul class="hero-meta" role="list">
+            <li>Global remit</li>
+            <li>Middle East &amp; APAC depth</li>
+            <li>Any B2B sector</li>
+          </ul>
           <div class="page-hero-actions">
-            <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to Us</a>
-            <a href="#wws-situations" class="btn btn-ghost-white">See Your Situation</a>
+            <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to an expert<span class="hero-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+            <a href="#wws-situations" class="btn btn-ghost-white"><svg class="hero-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>See your situation</a>
           </div>
         </div>
-      </div>
-      <div class="hero-stat-row" aria-hidden="true">
-        <div class="container">
-          <div class="hero-stat">
-            <span class="hero-stat-value">Global</span>
-            <span class="hero-stat-label">Remit</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-value">10</span>
-            <span class="hero-stat-label">Recognised Situations</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-value">ME &amp; APAC</span>
-            <span class="hero-stat-label">Regional Depth</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-value">Any</span>
-            <span class="hero-stat-label">B2B Sector</span>
-          </div>
-        </div>
+        <nav class="hero-steps" aria-label="Situations we work on">
+          <p class="hero-steps-title">Sound familiar?</p>
+          <ol role="list">
+            <li><a href="#situation-1"><span class="hero-step-n">01</span>Entering a new geographic market</a></li>
+            <li><a href="#situation-2"><span class="hero-step-n">02</span>Replacing an underperforming or exiting distributor</a></li>
+            <li><a href="#situation-3"><span class="hero-step-n">03</span>Expanding into adjacent territories</a></li>
+            <li><a href="#situation-4"><span class="hero-step-n">04</span>Appointing an exclusive or semi-exclusive dealer</a></li>
+            <li><a href="#situation-5"><span class="hero-step-n">05</span>Choosing between channel models</a></li>
+          </ol>
+          <a href="#wws-situations" class="hero-steps-more">See all 10 situations<span aria-hidden="true">&rarr;</span></a>
+        </nav>
       </div>
     </section>
 
@@ -410,63 +604,73 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── SITUATIONS ─────────────────────────────────────────── -->
     <section class="section situations-section" id="wws-situations" aria-labelledby="situations-heading">
       <div class="container">
-        <div class="section-header situations-intro reveal">
-          <p class="kicker">Your Situation</p>
-          <h2 class="display-lg" id="situations-heading">The manufacturers who come to DealerGTM are dealing with specific, recognisable problems.</h2>
+        <div class="sit-head reveal">
+          <div>
+            <p class="kicker">Your Situation</p>
+            <h2 class="display-lg" id="situations-heading">The manufacturers who come to DealerGTM are dealing with specific, recognisable problems.</h2>
+          </div>
           <p>Not abstract channel strategy questions — concrete situations where the wrong decision, or no decision, carries a measurable cost. Read through these. If more than one applies to you, that is not unusual.</p>
         </div>
 
         <div class="situations-grid" id="situations-grid">
-          <article class="situation-card">
+          <article class="situation-card" id="situation-1">
             <div class="situation-number">01</div>
             <h3>Entering a New Geographic Market</h3>
             <p>You are moving into a territory for the first time and need to identify who the credible channel partners are, what a realistic partner profile looks like, and how to approach appointment without months of internal research that still leaves you uncertain.</p>
           </article>
-          <article class="situation-card">
+          <article class="situation-card" id="situation-2">
             <div class="situation-number">02</div>
             <h3>Replacing an Underperforming or Exiting Distributor</h3>
             <p>An existing partner is not performing, is leaving the market, or is being exited. You need a qualified replacement, and you do not want to repeat the same appointment process that produced the current situation.</p>
           </article>
-          <article class="situation-card">
+          <article class="situation-card" id="situation-3">
             <div class="situation-number">03</div>
             <h3>Expanding Into Adjacent Territories</h3>
             <p>Your existing distribution footprint is working in some markets. You are now extending into neighbouring territories and need a structured process to identify and appoint partners that match the standard your current network has set.</p>
           </article>
-          <article class="situation-card">
+          <article class="situation-card" id="situation-4">
             <div class="situation-number">04</div>
             <h3>Appointing an Exclusive or Semi-Exclusive Dealer</h3>
             <p>Exclusivity raises the stakes on both sides. You need to be certain the partner you appoint has the coverage, service capacity, financial stability, and commercial commitment to justify the territory rights you are granting — and you need the agreement structured to hold them to it.</p>
           </article>
-          <article class="situation-card">
+          <article class="situation-card" id="situation-5">
             <div class="situation-number">05</div>
             <h3>Choosing Between Channel Models</h3>
             <p>You are not yet certain whether a distributor, agent, or representative structure makes more sense for a given market. The models carry different cost structures, risk profiles, and control levels. You need an objective view before committing.</p>
           </article>
-          <article class="situation-card">
+          <article class="situation-card" id="situation-6">
             <div class="situation-number">06</div>
             <h3>Building a Mixed Channel Across Multiple Partner Types</h3>
             <p>Your go-to-market uses more than one partner type across different territories. Managing identification, appointment, and performance across a mixed channel requires a consistent process applied across all of it — not a different approach for each segment.</p>
           </article>
-          <article class="situation-card">
+          <article class="situation-card" id="situation-7">
             <div class="situation-number">07</div>
             <h3>Entering an Unfamiliar Industry Vertical</h3>
             <p>You are expanding into a vertical where you do not have established channel relationships, the standard route to market is different from what you know, and the partner landscape requires specific knowledge to navigate credibly.</p>
           </article>
-          <article class="situation-card">
+          <article class="situation-card" id="situation-8">
             <div class="situation-number">08</div>
             <h3>Managing Coverage Gaps, Overlaps, or Underperforming Territories</h3>
             <p>Your existing network has whitespace, territorial ambiguity, or pockets of underperformance that have not been addressed. You need objective data to distinguish which partners need replacing, which need better enablement, and which territories need to be restructured.</p>
           </article>
-          <article class="situation-card">
+          <article class="situation-card" id="situation-9">
             <div class="situation-number">09</div>
             <h3>Preparing for Renewal or Expansion Decisions</h3>
             <p>Renewal conversations are approaching and you are working from limited performance data. You need a structured review of the existing network — one that gives you the objective position to negotiate, renew, or exit with clarity rather than defaulting to the status quo.</p>
           </article>
-          <article class="situation-card">
+          <article class="situation-card" id="situation-10">
             <div class="situation-number">10</div>
             <h3>Building a Repeatable Onboarding Process</h3>
             <p>Past onboarding at your company has meant handing over a product catalog and waiting. You are appointing multiple partners across multiple territories and need a structured activation process that moves each partner from agreement to pipeline-generating activity within a defined timeframe.</p>
           </article>
+          <div class="sit-cta">
+            <h3>Recognise your situation?</h3>
+            <p>If one or more of these fits, it is worth a direct conversation about your channel.</p>
+            <div class="sit-cta-actions">
+              <a href="contact.html" class="sit-btn" data-contact-modal>Talk to an expert<span aria-hidden="true">&rarr;</span></a>
+              <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" class="sit-btn sit-btn--ghost" target="_blank" rel="noopener noreferrer">Book a call</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -476,19 +680,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── SECTORS ───────────────────────────────────────────── -->
     <section class="section sectors-section" id="wws-sectors" aria-labelledby="sectors-heading">
       <div class="container">
-        <div class="sectors-inner">
-          <div class="sectors-image-col reveal">
-            <img src="assets/wws-sectors.jpg" alt="Close-up of industrial precision components and machined metal surfaces in directional light" loading="lazy" width="1600" height="900">
-          </div>
-          <div class="sectors-content-col reveal">
+        <div class="sec-head reveal">
+          <div>
             <p class="kicker">Sectors We Work Across</p>
             <h2 class="display-md" id="sectors-heading">Our Work Is Defined by Your Channel Structure, Not Your Industry</h2>
-            <p>DealerGTM works with B2B manufacturers and industrial companies across sectors. Our work is not defined by a specific industry vertical — it is defined by the commercial structure your business operates through.</p>
+          </div>
+          <p>DealerGTM works with B2B manufacturers and industrial companies across sectors. Our work is not defined by a specific industry vertical — it is defined by the commercial structure your business operates through.</p>
+        </div>
+        <div class="sec-body">
+          <figure class="sec-figure reveal">
+            <img src="assets/wws-sectors.jpg" alt="Close-up of industrial precision components and machined metal surfaces in directional light" loading="lazy" width="1600" height="900">
+            <figcaption class="sec-principle">
+              <span class="sec-principle-label">How we work</span>
+              <p>We work with the specifics of your product, your market, and your partner requirements from the outset of any engagement. We do not apply a generic process and call it sector expertise. We apply a structured process and build the sector-specific criteria into it.</p>
+            </figcaption>
+          </figure>
+          <div class="sec-copy reveal">
             <p>If your route to market depends on dealers, distributors, agents, or channel partners carrying your product, representing your brand, or delivering technical support at a territory level, the channel development challenges you face are broadly consistent regardless of the category you operate in.</p>
             <p>The specifics of who makes a strong partner, what due diligence surfaces, and how territories should be defined will vary — but the structure and discipline required to do it well does not.</p>
-            <div class="sectors-principle">
-              <p>We work with the specifics of your product, your market, and your partner requirements from the outset of any engagement. We do not apply a generic process and call it sector expertise. We apply a structured process and build the sector-specific criteria into it.</p>
-            </div>
+            <p class="sec-ind-title">Explore by industry</p>
+            <ul class="sec-ind" role="list">
+              <li><a href="industries-electrical-electronics.html">Electrical &amp; Electronics<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+              <li><a href="industries-industrial-automation-controls.html">Industrial Automation &amp; Controls<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+              <li><a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+              <li><a href="industries-packaging-processing-equipment.html">Packaging &amp; Processing Equipment<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+              <li><a href="industries-precision-manufacturing-engineering.html">Precision Manufacturing &amp; Engineering<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+              <li><a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -499,37 +717,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── REGIONS ───────────────────────────────────────────── -->
     <section class="section regions-section" id="wws-regions" aria-labelledby="regions-heading">
       <div class="container">
-        <div class="regions-inner">
-          <div class="regions-content-col reveal">
+        <div class="reg-layout">
+          <div class="reg-copy reveal">
             <p class="kicker">Regions We Cover</p>
             <h2 class="display-md" id="regions-heading">A Global Remit, With Specific Regional Depth</h2>
             <p>DealerGTM operates on a global remit. Our channel development work is not scoped to a single country or region — we work across any territory where a manufacturer needs to build or improve its partner coverage.</p>
             <p>Within that global scope, we carry specific regional expertise in the Middle East and GCC and in Asia Pacific. In these regions, the quality of candidates we surface reflects deeper market knowledge — better sourcing, more relevant screening criteria, and a clearer picture of which partners carry genuine commercial weight versus those who look credible on paper but are unlikely to perform.</p>
-            <p>For manufacturers prioritising these regions, that distinction matters before any appointment decision is made.</p>
-            <div class="regions-highlights stagger-children">
-              <div class="region-chip highlighted">
-                <div class="region-chip-label">Middle East &amp; GCC</div>
-                <div class="region-chip-sub">Specific regional depth, stronger candidate quality</div>
-              </div>
-              <div class="region-chip highlighted">
-                <div class="region-chip-label">Asia Pacific</div>
-                <div class="region-chip-sub">Specific regional depth, stronger candidate quality</div>
-              </div>
-              <div class="region-chip">
-                <div class="region-chip-label">Europe</div>
-                <div class="region-chip-sub">Global remit, no restrictions</div>
-              </div>
-              <div class="region-chip">
-                <div class="region-chip-label">Americas</div>
-                <div class="region-chip-sub">Global remit, no restrictions</div>
-              </div>
-            </div>
+            <p class="reg-note">For manufacturers prioritising these regions, that distinction matters before any appointment decision is made.</p>
           </div>
-          <div class="regions-image-col reveal">
-            <img src="assets/wws-regions.jpg" alt="Aerial view of an international port logistics hub at dusk suggesting global trade coverage" loading="lazy" width="1200" height="900">
-            <div class="regions-image-overlay">
-              <p><strong>ME &amp; APAC Regional Depth</strong> — Better sourcing, more relevant screening, and a clearer picture of which partners carry genuine commercial weight.</p>
-            </div>
+          <div class="regions-highlights stagger-children reg-cards">
+            <a href="markets-middle-east-gcc.html" class="reg-card reg-card--depth">
+              <span class="reg-tag">Regional depth</span>
+              <strong>Middle East &amp; GCC</strong>
+              <span class="reg-sub">Specific regional depth, stronger candidate quality</span>
+              <span class="reg-go">Explore market<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </a>
+            <a href="markets-asia-pacific.html" class="reg-card reg-card--depth">
+              <span class="reg-tag">Regional depth</span>
+              <strong>Asia Pacific</strong>
+              <span class="reg-sub">Specific regional depth, stronger candidate quality</span>
+              <span class="reg-go">Explore market<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </a>
+            <a href="markets-europe.html" class="reg-card">
+              <span class="reg-tag reg-tag--muted">Global remit</span>
+              <strong>Europe</strong>
+              <span class="reg-sub">Global remit, no restrictions</span>
+            </a>
+            <a href="markets-north-america.html" class="reg-card">
+              <span class="reg-tag reg-tag--muted">Global remit</span>
+              <strong>Americas</strong>
+              <span class="reg-sub">Global remit, no restrictions</span>
+            </a>
           </div>
         </div>
       </div>
@@ -538,13 +756,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── CTA BAND ──────────────────────────────────────────── -->
     <section class="cta-band section" id="wws-cta" aria-labelledby="cta-heading">
       <div class="container">
-        <div class="cta-band-inner reveal">
-          <p class="kicker" style="color: rgba(205,62,45,0.85);">Recognised Your Situation?</p>
-          <h2 class="display-lg" id="cta-heading">If One of Those Scenarios Fits, It Is Worth a <span class="accent-word">Direct Conversation</span></h2>
-          <p class="lede">Tell us about your channel development goals, the markets you are targeting, and where the current gaps are. We will tell you plainly whether and how DealerGTM can help.</p>
-          <div class="cta-band-actions">
-            <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to Us</a>
-            <a href="services.html" class="btn btn-ghost-white">Our Services</a>
+        <div class="cta-card reveal">
+          <div class="cta-card-main">
+            <p class="kicker">Recognised Your Situation?</p>
+            <h2 class="display-lg" id="cta-heading">If One of Those Scenarios Fits, It Is Worth a <span class="accent-word">Direct Conversation</span></h2>
+            <p class="cta-card-lede">Tell us about your channel development goals, the markets you are targeting, and where the current gaps are. We will tell you plainly whether and how DealerGTM can help.</p>
+            <div class="cta-card-actions">
+              <a href="contact.html" class="cta-btn" data-contact-modal>Talk to an expert<span class="cta-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+              <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" class="cta-btn cta-btn--ghost" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a call</a>
+            </div>
+            <a href="services.html" class="cta-card-link">Or browse our services<span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="cta-card-side">
+            <p class="cta-side-title">Bring these to the conversation</p>
+            <ol role="list">
+              <li><span aria-hidden="true">01</span>Your channel development goals</li>
+              <li><span aria-hidden="true">02</span>The markets you are targeting</li>
+              <li><span aria-hidden="true">03</span>Where the current gaps are</li>
+            </ol>
           </div>
         </div>
       </div>

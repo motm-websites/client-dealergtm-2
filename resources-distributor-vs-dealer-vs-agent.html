@@ -37,6 +37,158 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
+  <style>
+    /* ─── HERO (this page only; overrides the shared page-hero) ─── */
+    #rvd-hero { min-height: auto; padding-top: calc(var(--header-h, 72px) + clamp(3rem, 7vw, 5.5rem)); padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+    #rvd-hero .page-hero-scrim {
+      background:
+        radial-gradient(ellipse 70% 60% at 85% 20%, rgba(205,62,45,.28), transparent 70%),
+        linear-gradient(100deg, rgba(15,12,10,.94) 0%, rgba(15,12,10,.86) 55%, rgba(15,12,10,.72) 100%);
+    }
+    #rvd-hero .page-hero-content { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+    #rvd-hero .page-hero-inner { max-width: 640px; }
+    #rvd-hero .hero-crumb { display: flex; align-items: center; gap: .6rem; font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 1.25rem; }
+    #rvd-hero .hero-crumb a { color: rgba(255,255,255,.6); text-decoration: none; }
+    #rvd-hero .hero-crumb a:hover { color: #fff; }
+    #rvd-hero .page-hero-kicker { margin: 0; padding: 0; border: 0; background: none; font-size: inherit; font-weight: inherit; letter-spacing: inherit; color: #f07a63; }
+    #rvd-hero h1 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); text-shadow: none; }
+    #rvd-hero h1 .accent-word { display: block; color: var(--brand-accent); }
+    #rvd-hero .page-hero-body p { font-size: 1.075rem; text-shadow: none; }
+    #rvd-hero .hero-meta { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 2rem; padding: 0; }
+    #rvd-hero .hero-meta li { font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.75); padding: .35rem .8rem; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: rgba(255,255,255,.04); }
+
+    :is(#rvd-hero, #rvd-cta) .page-hero-actions { gap: .85rem; align-items: center; }
+    :is(#rvd-hero, #rvd-cta) .page-hero-actions .btn { border-radius: 999px; font-size: .95rem; padding: .55rem .6rem .55rem 1.5rem; min-height: 52px; gap: .85rem; }
+    :is(#rvd-hero, #rvd-cta) .btn-primary { background: linear-gradient(135deg, #d9452f, #b5321f); box-shadow: 0 8px 24px -6px rgba(205,62,45,.6), inset 0 1px 0 rgba(255,255,255,.18); }
+    :is(#rvd-hero, #rvd-cta) .btn-primary:hover { background: linear-gradient(135deg, #e04f38, #a62c1b); box-shadow: 0 12px 30px -6px rgba(205,62,45,.7), inset 0 1px 0 rgba(255,255,255,.2); transform: translateY(-2px); }
+    :is(#rvd-hero, #rvd-cta) .hero-btn-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #b5321f; transition: transform .25s var(--ease-out, ease); }
+    :is(#rvd-hero, #rvd-cta) .hero-btn-ico svg { width: 16px; height: 16px; }
+    :is(#rvd-hero, #rvd-cta) .btn-primary:hover .hero-btn-ico { transform: translateY(3px); }
+    :is(#rvd-hero, #rvd-cta) .btn-ghost-white { padding: .55rem 1.5rem; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    :is(#rvd-hero, #rvd-cta) .btn-ghost-white:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.14); transform: translateY(-2px); }
+    :is(#rvd-hero, #rvd-cta) .hero-btn-svg { width: 18px; height: 18px; flex: none; color: #f07a63; }
+    :is(#rvd-hero, #rvd-cta) .btn:focus-visible { outline: 2px solid #f07a63; outline-offset: 3px; }
+    @media (max-width: 480px) { :is(#rvd-hero, #rvd-cta) .page-hero-actions .btn { flex: 1 1 100%; justify-content: space-between; } :is(#rvd-hero, #rvd-cta) .page-hero-actions .btn-ghost-white { justify-content: center; } }
+    @media (prefers-reduced-motion: reduce) { :is(#rvd-hero, #rvd-cta) .page-hero-actions .btn, :is(#rvd-hero, #rvd-cta) .hero-btn-ico { transition: none; transform: none !important; } }
+
+    #rvd-hero .hero-steps { padding: 1.5rem; border: 1px solid rgba(255,255,255,.12); border-radius: 18px; background: rgba(255,255,255,.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    #rvd-hero .hero-steps-title { font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.5); margin: 0 0 .75rem .75rem; }
+    #rvd-hero .hero-steps ol { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+    #rvd-hero .hero-steps li + li { border-top: 1px solid rgba(255,255,255,.08); }
+    #rvd-hero .hero-steps a { display: flex; align-items: center; gap: 1rem; padding: .85rem .75rem; border-radius: 10px; color: rgba(255,255,255,.88); font-size: .95rem; font-weight: 500; text-decoration: none; transition: background .2s, color .2s; }
+    #rvd-hero .hero-steps a:hover, #rvd-hero .hero-steps a:focus-visible { background: rgba(255,255,255,.07); color: #fff; }
+    #rvd-hero .hero-step-n { flex: none; font-family: var(--font-display); font-size: .85rem; font-weight: 700; color: #f07a63; min-width: 1.6rem; }
+
+    @media (max-width: 900px) {
+      #rvd-hero .page-hero-content { grid-template-columns: 1fr; }
+      #rvd-hero .hero-steps { max-width: 560px; }
+    }
+    @media (max-width: 480px) {
+      #rvd-hero .hero-steps { padding: 1rem .5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #rvd-hero .page-hero-bg { transition: none; transform: none; }
+    }
+
+    /* three-model card (not links, so styled separately from the step list) */
+    #rvd-hero .hero-models li { display: flex; align-items: flex-start; gap: 1rem; padding: .9rem .75rem; }
+    #rvd-hero .hero-model-ico { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 12px; background: rgba(240,122,99,.14); color: #f07a63; }
+    #rvd-hero .hero-model-ico svg { width: 20px; height: 20px; }
+    #rvd-hero .hero-models strong { display: block; font-family: var(--font-display); font-size: 1rem; color: #fff; }
+    #rvd-hero .hero-models span.hero-model-txt { display: block; margin-top: .15rem; font-size: .875rem; line-height: 1.5; color: rgba(255,255,255,.68); }
+    #rvd-hero .hero-models-foot { margin: .5rem .75rem 0; padding-top: .9rem; border-top: 1px solid rgba(255,255,255,.08); font-size: .8rem; color: rgba(255,255,255,.55); }
+    /* ─── DEFINITION: three-model comparison ───────────────────── */
+    #rvd-problem .def-head { max-width: 760px; margin-bottom: clamp(2rem, 4vw, 3rem); }
+    #rvd-problem .def-head h2 { margin-bottom: 1.1rem; }
+    #rvd-problem .def-head p { font-size: 1.1rem; line-height: 1.7; color: var(--text-secondary); }
+    #rvd-problem .def-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+    #rvd-problem .def-card { position: relative; display: flex; flex-direction: column; padding: 1.6rem; background: #fff; border: 1px solid var(--border); border-radius: 18px; transition: border-color .2s, transform .2s, box-shadow .2s; }
+    #rvd-problem .def-card:hover { border-color: rgba(205,62,45,.35); transform: translateY(-3px); box-shadow: 0 16px 36px -22px rgba(17,17,17,.3); }
+    #rvd-problem .def-ico { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.1rem; border-radius: 14px; background: var(--brand-fg); color: #fff; }
+    #rvd-problem .def-ico svg { width: 22px; height: 22px; }
+    #rvd-problem .def-tag { position: absolute; top: 1.6rem; right: 1.6rem; padding: .25rem .65rem; border-radius: 999px; background: rgba(205,62,45,.08); font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--brand-accent); }
+    #rvd-problem .def-card h3 { margin: 0 0 1rem; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; color: var(--brand-fg); }
+    #rvd-problem .def-card dl { margin: 0; }
+    #rvd-problem .def-card dt { padding-top: .85rem; border-top: 1px solid var(--border); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-tertiary); }
+    #rvd-problem .def-card dd { margin: .3rem 0 .85rem; font-size: .95rem; line-height: 1.55; color: var(--brand-fg); }
+    #rvd-problem .def-card dd:last-child { margin-bottom: 0; }
+    #rvd-problem .def-next { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.75rem; font-weight: 600; color: var(--brand-accent); text-decoration: none; }
+    #rvd-problem .def-next span { transition: transform .2s; }
+    #rvd-problem .def-next:hover span { transform: translateX(4px); }
+    #rvd-problem .def-next:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; border-radius: 4px; }
+    @media (max-width: 900px) { #rvd-problem .def-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { #rvd-problem .def-card, #rvd-problem .def-next span { transition: none; transform: none !important; } }
+    /* ─── FACTORS: sticky heading + numbered list ──────────────── */
+    #rvd-deliverables .fx-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+    #rvd-deliverables .fx-head { position: sticky; top: calc(var(--header-h, 72px) + 2rem); }
+    #rvd-deliverables .fx-head h2 { margin: .25rem 0 1rem; }
+    #rvd-deliverables .fx-head p { font-size: 1.02rem; line-height: 1.7; color: var(--text-secondary); }
+    #rvd-deliverables .fx-cta { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.75rem; padding: .8rem 1.35rem; border-radius: 999px; background: var(--brand-fg); color: #fff; font-size: .92rem; font-weight: 600; text-decoration: none; transition: background .2s; }
+    #rvd-deliverables .fx-cta span { transition: transform .2s; }
+    #rvd-deliverables .fx-cta:hover { background: var(--brand-accent); }
+    #rvd-deliverables .fx-cta:hover span { transform: translateX(3px); }
+    #rvd-deliverables .fx-cta:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+    #rvd-deliverables .fx-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border-strong); }
+    #rvd-deliverables .fx-list li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; padding: 1.6rem .5rem 1.6rem 0; border-bottom: 1px solid var(--border); }
+    #rvd-deliverables .fx-n { font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; line-height: 1; letter-spacing: -.02em; color: rgba(205,62,45,.3); transition: color .25s; }
+    #rvd-deliverables .fx-list li:hover .fx-n { color: var(--brand-accent); }
+    #rvd-deliverables .fx-list h3 { margin: .15rem 0 .45rem; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; color: var(--brand-fg); }
+    #rvd-deliverables .fx-list p { margin: 0; font-size: .98rem; line-height: 1.7; color: var(--text-secondary); }
+    @media (max-width: 860px) {
+      #rvd-deliverables .fx-layout { grid-template-columns: minmax(0, 1fr); }
+      #rvd-deliverables .fx-head { position: static; }
+      #rvd-deliverables .fx-list li { grid-template-columns: 3rem minmax(0, 1fr); }
+      #rvd-deliverables .fx-n { font-size: 1.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { #rvd-deliverables .fx-cta, #rvd-deliverables .fx-cta span, #rvd-deliverables .fx-n { transition: none; transform: none !important; } }
+    /* ─── FAQ ───────────────────────────────────────────────────── */
+    #main #rvd-faq { background: #fff; border-top: 1px solid var(--border); padding-block: clamp(4rem, 8vw, 6.5rem); }
+    #rvd-faq .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+    #rvd-faq .faq-head { position: sticky; top: calc(var(--header-h, 72px) + 2rem); }
+    #rvd-faq .faq-head h2 { font-family: var(--font-display); font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--brand-fg); margin-bottom: 1rem; }
+    #rvd-faq .faq-head p { font-size: 1rem; line-height: 1.6; color: var(--text-secondary); }
+    #rvd-faq .faq-head a { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 3px; }
+    #rvd-faq .faq-list { max-width: none; gap: .75rem; }
+    #rvd-faq .faq-item, #rvd-faq .faq-item:first-child { padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--canvas); transition: background .2s, border-color .2s, box-shadow .2s; }
+    #rvd-faq .faq-item[open] { background: #fff; border-color: rgba(205,62,45,.3); box-shadow: 0 10px 28px -16px rgba(17,17,17,.2); }
+    #rvd-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.4rem; list-style: none; cursor: pointer; border-radius: 16px; }
+    #rvd-faq summary::-webkit-details-marker { display: none; }
+    #rvd-faq summary::after { content: ''; flex: none; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--border-strong); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 12px no-repeat; transition: transform .25s; }
+    #rvd-faq .faq-item[open] summary::after { transform: rotate(45deg); border-color: var(--brand-accent); background-color: var(--brand-accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
+    #rvd-faq summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+    #rvd-faq .faq-q { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+    #rvd-faq .faq-a { margin: 0; padding: 0 1.4rem 1.4rem; }
+
+    /* ─── CTA ───────────────────────────────────────────────────── */
+    #main #rvd-cta { background: #fff; padding-block: 0 clamp(4rem, 8vw, 6rem); }
+    #main #rvd-cta::before { display: none; }
+    #rvd-cta .cta-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem 3rem; padding: clamp(2rem, 5vw, 3.5rem); border-radius: 24px; color: #fff; background: radial-gradient(ellipse 60% 90% at 100% 0%, rgba(205,62,45,.38), transparent 60%), #141110; }
+    #rvd-cta .section-kicker { color: #f07a63; }
+    #rvd-cta h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; color: #fff; margin: 0 0 .9rem; }
+    #rvd-cta h2 .accent-word { color: var(--brand-accent); }
+    #rvd-cta p { max-width: 52ch; font-size: 1.02rem; line-height: 1.7; color: rgba(255,255,255,.7); }
+    #rvd-cta .page-hero-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+    #rvd-cta .btn-primary:hover .hero-btn-ico { transform: translateX(3px); }
+    @media (max-width: 860px) {
+      #rvd-faq .faq-grid { grid-template-columns: minmax(0, 1fr); }
+      #rvd-faq .faq-head { position: static; }
+      #rvd-cta .cta-card { grid-template-columns: minmax(0, 1fr); }
+      #rvd-cta .page-hero-actions { justify-content: flex-start; }
+    }
+
+    /* related services under the FAQ */
+    #rvd-faq .faq-related { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 2rem; border-top: 1px solid var(--border); }
+    #rvd-faq .faq-related-title { font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 1rem; }
+    #rvd-faq .faq-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+    #rvd-faq .faq-related-grid a { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: 1.1rem 1.2rem; background: var(--canvas); border: 1px solid var(--border); border-radius: 14px; text-decoration: none; transition: border-color .2s, transform .2s, background .2s; }
+    #rvd-faq .faq-related-grid a::after { content: '\2192'; position: absolute; top: 1rem; right: 1.1rem; color: var(--brand-accent); transition: transform .2s; }
+    #rvd-faq .faq-related-grid strong { padding-right: 1.25rem; font-family: var(--font-display); font-size: .98rem; color: var(--brand-fg); }
+    #rvd-faq .faq-related-grid span { font-size: .85rem; line-height: 1.45; color: var(--text-secondary); }
+    #rvd-faq .faq-related-grid a:hover { background: #fff; border-color: rgba(205,62,45,.4); transform: translateY(-2px); }
+    #rvd-faq .faq-related-grid a:hover::after { transform: translateX(3px); }
+    #rvd-faq .faq-related-grid a:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+    @media (max-width: 640px) { #rvd-faq .faq-related-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -339,38 +491,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content container">
         <div class="page-hero-inner">
-          <span class="page-hero-kicker">Channel Models</span>
-          <h1 class="display-xl">
-            Distributor vs Dealer<br>vs <span class="accent-word">Agent.</span>
-          </h1>
+          <p class="hero-crumb"><a href="resources.html">Resources</a> <span aria-hidden="true">/</span> <span class="page-hero-kicker">Channel Models</span></p>
+          <h1 class="display-xl">Distributor vs Dealer <span class="accent-word">vs Agent</span></h1>
           <div class="page-hero-body">
-            <p>A distributor buys and resells product and typically carries inventory risk; a dealer usually operates a fixed retail or service location; an agent represents the manufacturer commercially without owning stock.</p>
-            <p>Choosing the right model is one of the first decisions in building a channel network, and it shapes everything downstream — territory structure, commercial terms, and how a partner is qualified and appointed.</p>
+            <p>Choosing the right model is one of the first decisions in building a channel network, and it shapes everything downstream: territory structure, commercial terms, and how a partner is qualified and appointed.</p>
           </div>
+          <ul class="hero-meta" role="list">
+            <li>3 partner models</li>
+            <li>5 factors to weigh</li>
+            <li>For manufacturers</li>
+          </ul>
           <div class="page-hero-actions">
-            <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to Us</a>
-            <a href="resources.html" class="btn btn-ghost-white">All Resources</a>
+            <a href="#rvd-deliverables" class="btn btn-primary">See what to consider<span class="hero-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></a>
+            <a href="contact.html" class="btn btn-ghost-white" data-contact-modal><svg class="hero-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Talk to an expert</a>
           </div>
         </div>
-      </div>
-      <div class="hero-stat-row" aria-hidden="true">
-        <div class="container">
-          <div class="hero-stat">
-            <span class="hero-stat-value">Distributor</span>
-            <span class="hero-stat-label">Buys &amp; Resells Stock</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-value">Dealer</span>
-            <span class="hero-stat-label">Fixed Retail or Service Point</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-value">Agent</span>
-            <span class="hero-stat-label">Represents Without Stock</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-value">Mixed Models</span>
-            <span class="hero-stat-label">Can Coexist</span>
-          </div>
+        <div class="hero-steps hero-models">
+          <p class="hero-steps-title">The three models</p>
+          <ul role="list">
+            <li><span class="hero-model-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><span><strong>Distributor</strong><span class="hero-model-txt">Buys and resells product, and typically carries inventory risk</span></span></li>
+            <li><span class="hero-model-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 4.5 4h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></span><span><strong>Dealer</strong><span class="hero-model-txt">Usually operates a fixed retail or service location</span></span></li>
+            <li><span class="hero-model-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span><span><strong>Agent</strong><span class="hero-model-txt">Represents the manufacturer commercially without owning stock</span></span></li>
+          </ul>
+          <p class="hero-models-foot">Models can be mixed across product lines and customer segments.</p>
         </div>
       </div>
     </section>
@@ -404,16 +547,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ─── PROBLEM STATEMENT ─────────────────────────────────────── -->
     <section id="rvd-problem" class="section-pad" aria-labelledby="problem-heading">
       <div class="container">
-        <div class="problem-layout">
-          <div class="problem-heading-group reveal">
-            <span class="section-kicker">Definition</span>
-            <h2 class="display-lg" id="problem-heading">Distributor vs Dealer vs Agent</h2>
-          </div>
-          <div class="problem-body reveal reveal-delay-1">
-            <p>A distributor buys and resells product and typically carries inventory risk; a dealer usually operates a fixed retail or service location; an agent represents the manufacturer commercially without owning stock.</p>
-            <p><strong>What Manufacturers Should Consider:</strong> The decision should reflect product economics, partner investment requirements, market structure, customer buying behaviour and the manufacturer's tolerance for concentration risk.</p>
-          </div>
+        <div class="def-head reveal">
+          <span class="section-kicker">Definition</span>
+          <h2 class="display-lg" id="problem-heading">Distributor vs Dealer vs Agent</h2>
+          <p>A distributor buys and resells product and typically carries inventory risk; a dealer usually operates a fixed retail or service location; an agent represents the manufacturer commercially without owning stock.</p>
         </div>
+        <div class="def-grid">
+          <article class="def-card reveal reveal-delay-1" aria-labelledby="def-distributor">
+            <span class="def-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
+            <span class="def-tag">Holds stock</span>
+            <h3 id="def-distributor">Distributor</h3>
+            <dl>
+              <dt>What they do</dt><dd>Buys and resells product, and typically carries inventory risk</dd>
+              <dt>How customers buy</dt><dd>From stock, immediately</dd>
+              <dt>What it asks of the partner</dt><dd>Stock and working capital</dd>
+            </dl>
+          </article>
+          <article class="def-card reveal reveal-delay-2" aria-labelledby="def-dealer">
+            <span class="def-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 4.5 4h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></span>
+            <span class="def-tag">Physical location</span>
+            <h3 id="def-dealer">Dealer</h3>
+            <dl>
+              <dt>What they do</dt><dd>Usually operates a fixed retail or service location</dd>
+              <dt>How customers buy</dt><dd>By visiting a physical location</dd>
+              <dt>What it asks of the partner</dt><dd>A fixed retail or service facility</dd>
+            </dl>
+          </article>
+          <article class="def-card reveal reveal-delay-3" aria-labelledby="def-agent">
+            <span class="def-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span>
+            <span class="def-tag">No stock</span>
+            <h3 id="def-agent">Agent</h3>
+            <dl>
+              <dt>What they do</dt><dd>Represents the manufacturer commercially without owning stock</dd>
+              <dt>How customers buy</dt><dd>Through a commercial relationship, without a stocking intermediary</dd>
+              <dt>What it asks of the partner</dt><dd>No inventory investment</dd>
+            </dl>
+          </article>
+        </div>
+        <a href="#rvd-deliverables" class="def-next reveal">Which one fits depends on five factors<span aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
 
@@ -422,59 +593,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ─── DELIVERABLES ──────────────────────────────────────────── -->
     <section id="rvd-deliverables" class="section-pad" aria-labelledby="deliverables-heading">
       <div class="container">
-        <div class="deliverables-header reveal">
-          <span class="section-kicker">Factors to Weigh</span>
-          <h2 class="display-lg" id="deliverables-heading">What Manufacturers Should Consider</h2>
-          <p>The decision should reflect product economics, partner investment requirements, market structure, customer buying behaviour and the manufacturer's tolerance for concentration risk.</p>
-        </div>
-        <div class="deliverables-grid">
-          <div class="deliverable-card reveal reveal-delay-1">
-            <div class="deliverable-number">01</div>
-            <div class="deliverable-title">Product Economics</div>
-            <div class="deliverable-text">Whether the margin structure supports a partner holding inventory risk, or works better through a no-stock commercial representation model.</div>
+        <div class="fx-layout">
+          <div class="fx-head reveal">
+            <span class="section-kicker">Factors to Weigh</span>
+            <h2 class="display-lg" id="deliverables-heading">What Manufacturers Should Consider</h2>
+            <p>The decision should reflect product economics, partner investment requirements, market structure, customer buying behaviour and the manufacturer's tolerance for concentration risk.</p>
+            <a href="contact.html" class="fx-cta" data-contact-modal>Not sure which model fits? Talk to us<span aria-hidden="true">&rarr;</span></a>
           </div>
-          <div class="deliverable-card reveal reveal-delay-2">
-            <div class="deliverable-number">02</div>
-            <div class="deliverable-title">Partner Investment Requirements</div>
-            <div class="deliverable-text">How much stock, working capital, staffing or facility investment the model realistically demands of a partner.</div>
-          </div>
-          <div class="deliverable-card reveal reveal-delay-3">
-            <div class="deliverable-number">03</div>
-            <div class="deliverable-title">Market Structure</div>
-            <div class="deliverable-text">Whether the territory is served better by a stocking distributor, a fixed retail or service point, or a commercial representative with no stock.</div>
-          </div>
-          <div class="deliverable-card reveal reveal-delay-4">
-            <div class="deliverable-number">04</div>
-            <div class="deliverable-title">Customer Buying Behaviour</div>
-            <div class="deliverable-text">Whether customers expect to buy from stock immediately, visit a physical location, or work through a commercial relationship without a stocking intermediary.</div>
-          </div>
-          <div class="deliverable-card reveal reveal-delay-5">
-            <div class="deliverable-number">05</div>
-            <div class="deliverable-title">Concentration Risk</div>
-            <div class="deliverable-text">The manufacturer's tolerance for depending on a smaller number of larger partners versus a broader base of smaller ones.</div>
-          </div>
+          <ol class="fx-list" role="list">
+            <li class="reveal"><span class="fx-n" aria-hidden="true">01</span><div><h3>Product Economics</h3><p>Whether the margin structure supports a partner holding inventory risk, or works better through a no-stock commercial representation model.</p></div></li>
+            <li class="reveal"><span class="fx-n" aria-hidden="true">02</span><div><h3>Partner Investment Requirements</h3><p>How much stock, working capital, staffing or facility investment the model realistically demands of a partner.</p></div></li>
+            <li class="reveal"><span class="fx-n" aria-hidden="true">03</span><div><h3>Market Structure</h3><p>Whether the territory is served better by a stocking distributor, a fixed retail or service point, or a commercial representative with no stock.</p></div></li>
+            <li class="reveal"><span class="fx-n" aria-hidden="true">04</span><div><h3>Customer Buying Behaviour</h3><p>Whether customers expect to buy from stock immediately, visit a physical location, or work through a commercial relationship without a stocking intermediary.</p></div></li>
+            <li class="reveal"><span class="fx-n" aria-hidden="true">05</span><div><h3>Concentration Risk</h3><p>The manufacturer's tolerance for depending on a smaller number of larger partners versus a broader base of smaller ones.</p></div></li>
+          </ol>
         </div>
       </div>
     </section>
 
     <!-- ─── FAQ ────────────────────────────────────────────────────── -->
-    <section class="faq-section" id="rvd-faq" aria-label="Frequently Asked Questions">
-      <div class="container">
-        <div class="deliverables-header reveal">
+    <section class="faq-section" id="rvd-faq" aria-labelledby="faq-heading">
+      <div class="container faq-grid">
+        <div class="faq-head reveal">
           <span class="section-kicker">FAQ</span>
-          <h2 class="display-lg">Frequently Asked Questions</h2>
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <p>Can't find your answer? <a href="contact.html" data-contact-modal>Ask us directly</a>.</p>
         </div>
         <div class="faq-list">
-          <div class="faq-item reveal">
-            <p class="faq-q">Can multiple channel models be used in one market?</p>
+          <details class="faq-item reveal" open>
+            <summary><h3 class="faq-q">Can multiple channel models be used in one market?</h3></summary>
             <p class="faq-a">Yes. A manufacturer may use different models for different product lines, customer segments or sales cycles.</p>
-          </div>
-          <div class="faq-item reveal reveal-delay-1">
-            <p class="faq-q">Can exclusivity be time-limited?</p>
+          </details>
+          <details class="faq-item reveal reveal-delay-1">
+            <summary><h3 class="faq-q">Can exclusivity be time-limited?</h3></summary>
             <p class="faq-a">Yes. Performance-conditional or pilot exclusivity can reduce risk while giving the partner a reason to invest.</p>
-          </div>
+          </details>
         </div>
-        <p style="margin-top:2rem;font-size:0.9375rem;color:var(--text-secondary);">Related: <a href="services-distributor-identification.html" style="color:var(--brand-accent);">Distributor Identification</a> · <a href="services-channel-partner-search.html" style="color:var(--brand-accent);">Channel Partner Search</a> · <a href="services-dealer-appointment.html" style="color:var(--brand-accent);">Dealer Appointment</a></p>
+      </div>
+      <div class="container">
+        <nav class="faq-related" aria-label="Related services">
+          <p class="faq-related-title">Related services</p>
+          <div class="faq-related-grid">
+            <a href="services-distributor-identification.html"><strong>Distributor Identification</strong><span>Profile-first partner search</span></a>
+            <a href="services-channel-partner-search.html"><strong>Channel Partner Search</strong><span>Find partners for any channel model</span></a>
+            <a href="services-dealer-appointment.html"><strong>Dealer Appointment</strong><span>Structure the appointment right</span></a>
+          </div>
+        </nav>
       </div>
     </section>
     <script type="application/ld+json">
@@ -500,12 +664,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ─── CTA BAND ───────────────────────────────────────────────── -->
     <section id="rvd-cta" class="section-pad" aria-labelledby="cta-heading">
       <div class="container">
-        <div class="cta-band-inner reveal">
-          <span class="section-kicker" style="color: rgba(255,255,255,.5);">Get Started</span>
-          <h2 id="cta-heading">Talk to Us</h2>
-          <p>If you are unsure which channel model fits your product and market, DealerGTM can help clarify the right structure before you start sourcing candidates.</p>
-          <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to Us</a>
-        </div>
+        <div class="cta-card reveal">
+          <div class="cta-card-text">
+            <span class="section-kicker">Get Started</span>
+            <h2 id="cta-heading">Not Sure Which Model <span class="accent-word">Fits Your Market?</span></h2>
+            <p>If you are unsure which channel model fits your product and market, DealerGTM can help clarify the right structure before you start sourcing candidates.</p>
+          </div>
+          <div class="page-hero-actions">
+            <a href="contact.html" class="btn btn-primary" data-contact-modal>Talk to an expert<span class="hero-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" class="btn btn-ghost-white" target="_blank" rel="noopener noreferrer"><svg class="hero-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a call</a>
+          </div>
       </div>
     </section>
 
