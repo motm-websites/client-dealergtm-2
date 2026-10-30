@@ -1046,6 +1046,74 @@ body.contact-modal-open { overflow: hidden; }
   .contact-modal-dialog { padding: 1.75rem 1.25rem; border-radius: 8px; }
 }
 
+/* ---- CTA popup (assets/contact-modal.js): homepage "Talk to Us" design on every page.
+   Scoped to the overlay's id so page-scoped (html.page-x ...) rules can't override it;
+   colours are literal because the homepage tokens only exist in index.html. ---- */
+#contact-modal-overlay.cm-popup { padding: 1.5rem 1rem; }
+#contact-modal-overlay.cm-popup .contact-modal-dialog {
+  display: flex; flex-direction: column;
+  max-width: 640px; max-height: calc(100vh - 3rem);
+  padding: 0; overflow: hidden; border-radius: 12px;
+  font-family: 'Inter', system-ui, sans-serif; color: #111111; text-align: left;
+}
+#contact-modal-overlay.cm-popup .contact-modal-close {
+  position: absolute; top: 1rem; right: 1rem; z-index: 6;
+  width: 36px; height: 36px; padding: 0; border: none; border-radius: 50%;
+  background: rgba(17, 17, 17, 0.06); color: #111111; font-size: 1.5rem; line-height: 1;
+}
+#contact-modal-overlay.cm-popup .contact-modal-close:hover { background: rgba(17, 17, 17, 0.12); }
+#contact-modal-overlay.cm-popup .contact-modal-close:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+#contact-modal-overlay.cm-popup .contact-modal-body {
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 2.75rem 2.5rem 2.5rem;
+}
+#contact-modal-overlay.cm-popup .contact-modal-body::-webkit-scrollbar { width: 8px; }
+#contact-modal-overlay.cm-popup .contact-modal-body::-webkit-scrollbar-thumb { background: #e0ddd8; border-radius: 8px; }
+#contact-modal-overlay.cm-popup .cm-title {
+  margin: 0 2.5rem 1.5rem 0; padding: 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700;
+  font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -0.01em;
+  color: #111111; text-align: left; text-transform: none;
+}
+#contact-modal-overlay.cm-popup .cm-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.1rem; margin-bottom: 1.1rem; }
+#contact-modal-overlay.cm-popup .cm-field { display: flex; flex-direction: column; gap: 0.4rem; margin: 0 0 1.1rem; min-width: 0; }
+#contact-modal-overlay.cm-popup .cm-row .cm-field { margin-bottom: 0; }
+#contact-modal-overlay.cm-popup .cm-field label {
+  display: block; margin: 0; font-family: inherit; font-size: 0.82rem; font-weight: 600;
+  letter-spacing: normal; text-transform: none; color: #4a4a4a;
+}
+#contact-modal-overlay.cm-popup .cm-field input,
+#contact-modal-overlay.cm-popup .cm-field textarea {
+  box-sizing: border-box; width: 100%; min-width: 0; margin: 0;
+  font-family: 'Inter', system-ui, sans-serif; font-size: 0.95rem; line-height: 1.5; color: #111111;
+  padding: 0.8rem 1rem; border-radius: 6px; border: 1.5px solid #e0ddd8; background: #f6f5f3;
+  box-shadow: none; transition: border-color .2s ease, background .2s ease;
+}
+#contact-modal-overlay.cm-popup .cm-field input:focus,
+#contact-modal-overlay.cm-popup .cm-field textarea:focus { outline: none; border-color: #cd3e2d; background: #ffffff; box-shadow: none; }
+#contact-modal-overlay.cm-popup .cm-field textarea { min-height: 120px; resize: vertical; }
+#contact-modal-overlay.cm-popup .cm-submit-wrap { margin-top: 0.5rem; }
+#contact-modal-overlay.cm-popup .cm-submit {
+  display: inline-flex; align-items: center; gap: 0.55rem; width: auto;
+  font-family: 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 0.95rem;
+  padding: 0.9rem 1.6rem; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+  background: #cd3e2d; color: #ffffff; box-shadow: 0 10px 24px rgba(205,62,45,0.28);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+  white-space: nowrap;
+}
+#contact-modal-overlay.cm-popup .cm-submit:hover { background: #942d20; transform: translateY(-3px); box-shadow: 0 16px 32px rgba(205,62,45,0.36); }
+#contact-modal-overlay.cm-popup .cm-submit:active { transform: translateY(-1px); }
+#contact-modal-overlay.cm-popup .cm-submit:disabled { opacity: 0.7; cursor: wait; transform: none; }
+#contact-modal-overlay.cm-popup .cm-status { margin-top: 0.85rem; font-size: 0.88rem; min-height: 1.2em; }
+#contact-modal-overlay.cm-popup .cm-status.success { color: #1a7a3e; }
+#contact-modal-overlay.cm-popup .cm-status.error { color: #cd3e2d; }
+@media (max-width: 640px) {
+  #contact-modal-overlay.cm-popup { padding: 1rem 0.6rem; }
+  #contact-modal-overlay.cm-popup .contact-modal-dialog { max-height: calc(100vh - 1.5rem); border-radius: 14px; }
+  #contact-modal-overlay.cm-popup .contact-modal-body { padding: 2.5rem 1.25rem 1.75rem; }
+  #contact-modal-overlay.cm-popup .cm-row { grid-template-columns: 1fr; }
+}
+
 /* ---- Right-side offcanvas contact panel ----
    Markup is injected by assets/contact-offcanvas.js on every main page
    (the old sticky "Contact Us" trigger button was removed in favour of
@@ -3925,6 +3993,26 @@ html.page-contact .form-note a {
       text-underline-offset: 2px;
     }
 html.page-contact .form-note a:hover { color: var(--accent-hover); }
+/* Nav "Build My Channel Network" popup (form section re-parented into #contact-modal-body):
+   heading + form only; the on-page section keeps its sidebar. */
+html.page-contact .contact-modal-overlay { padding: 2rem 1.25rem; }
+html.page-contact .contact-modal-dialog { max-width: 720px; padding: 2.5rem; }
+html.page-contact .contact-modal-body #contact-form-section,
+html.page-contact .contact-modal-body .container { padding: 0; background: none; }
+html.page-contact .contact-modal-body .form-layout { grid-template-columns: 1fr; gap: 0; }
+html.page-contact .contact-modal-body .contact-sidebar,
+html.page-contact .contact-modal-body .form-section-header .context-kicker,
+html.page-contact .contact-modal-body .form-section-header p { display: none; }
+html.page-contact .contact-modal-body .form-section-header { margin: 0 2.5rem 1.5rem 0; }
+html.page-contact .contact-modal-body .form-section-header h2 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+html.page-contact .contact-modal-body .contact-form-card { padding: 0; border: 0; border-radius: 0; background: none; }
+html.page-contact .contact-modal-body .form-submit-row { margin-top: 1.25rem; }
+html.page-contact .contact-modal-body .reveal { opacity: 1; transform: none; }
+@media (max-width: 640px) {
+  html.page-contact .contact-modal-overlay { padding: 1rem 0.75rem; }
+  html.page-contact .contact-modal-dialog { padding: 2rem 1.25rem 1.5rem; }
+  html.page-contact .contact-modal-body .form-submit-row .btn-primary { width: 100%; justify-content: center; }
+}
 /* Form status */
 html.page-contact .form-status {
       display: none;
