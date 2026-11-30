@@ -98,7 +98,7 @@
     };
 
     try {
-      var res = await fetch('https://studio.b2botix.ai/api/leads', {
+      var res = await fetch('https://studio.forgegrowth.agency/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)

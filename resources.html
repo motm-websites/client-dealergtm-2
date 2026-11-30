@@ -836,7 +836,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         newsletterMsg.style.display = 'block';
         newsletterMsg.textContent = 'Subscribing…';
         try {
-          const res = await fetch('https://studio.b2botix.ai/api/leads', {
+          const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -884,7 +884,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         cfStatus.style.display = 'none';
         cfStatus.textContent = '';
         try {
-          const res = await fetch('https://studio.b2botix.ai/api/leads', {
+          const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, message })
