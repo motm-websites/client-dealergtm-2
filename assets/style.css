@@ -31828,6 +31828,2647 @@ html.page-markets-middle-east-gcc .mc-visual-badge-icon svg { width: 18px; heigh
   html.page-markets-middle-east-gcc .mc-needs li:hover { transform: none; }
 }
 
+/* markets-middle-east-gcc.html — "Project Access, Not Just Stock" redesign */
+html.page-markets-middle-east-gcc #mea-problem .mc-lead { margin-top: 1.25rem; }
+html.page-markets-middle-east-gcc #mea-problem .gp-shift {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  gap: 0.75rem;
+  max-width: 560px;
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-shift-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-shift-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary, #888888);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-shift-col strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--brand-fg);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-shift-old strong {
+  color: var(--text-secondary, #555555);
+  text-decoration: line-through;
+  text-decoration-color: rgba(205,62,45,0.55);
+  text-decoration-thickness: 2px;
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-shift-new {
+  border-color: transparent;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  box-shadow: 0 20px 40px -22px rgba(205,62,45,0.7);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-shift-new .gp-shift-label { color: rgba(255,255,255,0.78); }
+html.page-markets-middle-east-gcc #mea-problem .gp-shift-new strong { color: #ffffff; }
+html.page-markets-middle-east-gcc #mea-problem .gp-shift-arrow {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: var(--brand-accent);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-shift-arrow svg { width: 16px; height: 16px; }
+
+html.page-markets-middle-east-gcc #mea-problem .gp-criteria { margin-top: clamp(3rem, 6vw, 4.5rem); }
+html.page-markets-middle-east-gcc #mea-problem .gp-criteria-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-criteria-head h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--brand-fg);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-criteria-head p {
+  max-width: 46ch;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-criteria-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.6rem 1.5rem 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color .25s, transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #cd3e2d 30%, #e26c49 80%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s var(--ease-out);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-card:hover {
+  border-color: rgba(205,62,45,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 28px 50px -30px rgba(26,26,26,0.4);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-card:hover::before { transform: scaleX(1); }
+html.page-markets-middle-east-gcc #mea-problem .gp-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-card-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(205,62,45,0.08);
+  color: var(--brand-accent);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-card-icon svg { width: 22px; height: 22px; }
+html.page-markets-middle-east-gcc #mea-problem .gp-card-num {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(17,17,17,0.08);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--brand-fg);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-card p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #555555);
+}
+
+html.page-markets-middle-east-gcc #mea-problem .gp-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem 1.6rem;
+  border-left: 3px solid var(--brand-accent);
+  border-radius: 0 18px 18px 0;
+  background: linear-gradient(90deg, rgba(205,62,45,0.07), rgba(205,62,45,0.01));
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-note-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  color: #ffffff;
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-note-icon svg { width: 18px; height: 18px; }
+html.page-markets-middle-east-gcc #mea-problem .gp-note h3 {
+  margin-bottom: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--brand-fg);
+}
+html.page-markets-middle-east-gcc #mea-problem .gp-note p {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #555555);
+}
+
+@media (max-width: 1024px) {
+  html.page-markets-middle-east-gcc #mea-problem .gp-criteria-grid { grid-template-columns: 1fr; }
+  html.page-markets-middle-east-gcc #mea-problem .gp-notes { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  html.page-markets-middle-east-gcc #mea-problem .gp-shift { grid-template-columns: 1fr; }
+  html.page-markets-middle-east-gcc #mea-problem .gp-shift-arrow { justify-self: center; transform: rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-markets-middle-east-gcc #mea-problem .gp-card,
+  html.page-markets-middle-east-gcc #mea-problem .gp-card::before { transition: none; }
+  html.page-markets-middle-east-gcc #mea-problem .gp-card:hover { transform: none; }
+}
+
+/* markets-middle-east-gcc.html — "Choosing a GCC Distributor Country by Country" redesign */
+html.page-markets-middle-east-gcc #mea-countries .gcc-grid {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-card {
+  grid-column: span 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.6rem 1.5rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color .25s, transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-card-wide { grid-column: span 3; }
+html.page-markets-middle-east-gcc #mea-countries .gcc-card::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226,108,73,0.12), transparent 70%);
+  pointer-events: none;
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-card:hover {
+  border-color: rgba(205,62,45,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 28px 50px -30px rgba(26,26,26,0.4);
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-code {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--ink, #1a1a1a);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-card:hover .gcc-code {
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-code-pair {
+  font-size: 0.75rem;
+  line-height: 1.05;
+  text-align: center;
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-code-pair span { display: block; }
+html.page-markets-middle-east-gcc #mea-countries .gcc-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--brand-fg);
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-tag {
+  display: inline-block;
+  margin-top: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(205,62,45,0.08);
+  color: var(--brand-accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary, #888888);
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-pattern p,
+html.page-markets-middle-east-gcc #mea-countries .gcc-verify p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-pattern p { color: var(--text-secondary, #555555); }
+html.page-markets-middle-east-gcc #mea-countries .gcc-verify {
+  margin-top: auto;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--brand-accent);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, rgba(205,62,45,0.07), rgba(205,62,45,0.015));
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-verify .gcc-label { color: var(--brand-accent); }
+html.page-markets-middle-east-gcc #mea-countries .gcc-verify .gcc-label svg { width: 13px; height: 13px; }
+html.page-markets-middle-east-gcc #mea-countries .gcc-verify p { color: var(--brand-fg); font-weight: 500; }
+
+html.page-markets-middle-east-gcc #mea-countries .gcc-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: 20px;
+  background: var(--ink, #1a1a1a);
+  color: #ffffff;
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-foot-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-foot-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-foot-icon svg { width: 18px; height: 18px; }
+html.page-markets-middle-east-gcc #mea-countries .gcc-foot-note p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.78);
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-foot-links .gcc-label {
+  width: 100%;
+  margin-bottom: 0.15rem;
+  color: rgba(255,255,255,0.55);
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-foot-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background .2s, border-color .2s;
+}
+html.page-markets-middle-east-gcc #mea-countries .gcc-foot-links a:hover,
+html.page-markets-middle-east-gcc #mea-countries .gcc-foot-links a:focus-visible {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+}
+
+@media (max-width: 1024px) {
+  html.page-markets-middle-east-gcc #mea-countries .gcc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.page-markets-middle-east-gcc #mea-countries .gcc-card,
+  html.page-markets-middle-east-gcc #mea-countries .gcc-card-wide { grid-column: span 1; }
+  html.page-markets-middle-east-gcc #mea-countries .gcc-card:last-child { grid-column: 1 / -1; }
+  html.page-markets-middle-east-gcc #mea-countries .gcc-foot { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  html.page-markets-middle-east-gcc #mea-countries .gcc-grid { grid-template-columns: 1fr; }
+  html.page-markets-middle-east-gcc #mea-countries .gcc-card:last-child { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-markets-middle-east-gcc #mea-countries .gcc-card { transition: none; }
+  html.page-markets-middle-east-gcc #mea-countries .gcc-card:hover { transform: none; }
+}
+
+/* markets-middle-east-gcc.html — "How DealerGTM Builds GCC Distributor Networks" redesign (no image) */
+html.page-markets-middle-east-gcc #mea-approach .ap-head {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-head .mc-title .accent-word { display: block; }
+html.page-markets-middle-east-gcc #mea-approach .ap-head p {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-steps {
+  position: relative;
+  list-style: none;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+/* connector line running through the step numbers */
+html.page-markets-middle-east-gcc #mea-approach .ap-steps::before {
+  content: "";
+  position: absolute;
+  top: calc(1.6rem + 22px);
+  left: 3rem;
+  right: 3rem;
+  height: 2px;
+  background: linear-gradient(90deg, #cd3e2d, rgba(226,108,73,0.15));
+  z-index: 0;
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.6rem 1.5rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #ffffff;
+  transition: border-color .25s, transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-step:hover {
+  border-color: rgba(205,62,45,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 28px 50px -30px rgba(26,26,26,0.4);
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-step-num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  box-shadow: 0 0 0 6px #ffffff;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-step-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(205,62,45,0.08);
+  color: var(--brand-accent);
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-step-icon svg { width: 20px; height: 20px; }
+html.page-markets-middle-east-gcc #mea-approach .ap-step h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--brand-fg);
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-step p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-checkpoints {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-checkpoints li {
+  flex: 1;
+  padding: 0.45rem 0.5rem;
+  border: 1px dashed rgba(205,62,45,0.35);
+  border-radius: 10px;
+  background: rgba(205,62,45,0.04);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--brand-accent);
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-step-links {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-step-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brand-fg);
+  text-decoration: none;
+  transition: color .2s;
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-step-links a span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(205,62,45,0.08);
+  color: var(--brand-accent);
+  transition: background .2s, color .2s, transform .25s var(--ease-out);
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-step-links a span svg { width: 13px; height: 13px; }
+html.page-markets-middle-east-gcc #mea-approach .ap-step-links a:hover,
+html.page-markets-middle-east-gcc #mea-approach .ap-step-links a:focus-visible { color: var(--brand-accent); }
+html.page-markets-middle-east-gcc #mea-approach .ap-step-links a:hover span,
+html.page-markets-middle-east-gcc #mea-approach .ap-step-links a:focus-visible span {
+  background: var(--brand-accent);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+html.page-markets-middle-east-gcc #mea-approach .ap-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 22px;
+  background: var(--ink, #1a1a1a);
+  overflow: hidden;
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-banner::after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226,108,73,0.28), transparent 70%);
+  pointer-events: none;
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-banner-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  color: #ffffff;
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-banner-icon svg { width: 20px; height: 20px; }
+html.page-markets-middle-east-gcc #mea-approach .ap-banner h3 {
+  margin-bottom: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+html.page-markets-middle-east-gcc #mea-approach .ap-banner p {
+  position: relative;
+  max-width: 80ch;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.75);
+}
+
+@media (max-width: 1024px) {
+  html.page-markets-middle-east-gcc #mea-approach .ap-steps { grid-template-columns: 1fr; }
+  html.page-markets-middle-east-gcc #mea-approach .ap-steps::before {
+    top: 2rem;
+    bottom: 2rem;
+    left: calc(1.5rem + 22px);
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(to bottom, #cd3e2d, rgba(226,108,73,0.15));
+  }
+}
+@media (max-width: 600px) {
+  html.page-markets-middle-east-gcc #mea-approach .ap-banner { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-markets-middle-east-gcc #mea-approach .ap-step,
+  html.page-markets-middle-east-gcc #mea-approach .ap-step-links a span { transition: none; }
+  html.page-markets-middle-east-gcc #mea-approach .ap-step:hover { transform: none; }
+}
+
+/* markets-india.html — "Industrial Clusters We Map" redesign (page reuses the GCC html class) */
+html.page-markets-middle-east-gcc .india-clusters .ic-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 5vw, 4rem);
+  align-items: end;
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-head .ps-title { margin-bottom: 0; }
+html.page-markets-middle-east-gcc .india-clusters .ic-head-copy p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-agreed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.45rem 0.9rem 0.45rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(205,62,45,0.08);
+  color: var(--brand-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-agreed svg {
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  color: #ffffff;
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-eyebrow {
+  margin-top: clamp(2.5rem, 5vw, 3.25rem);
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary, #888888);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-regions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-region {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.4rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color .25s, box-shadow .3s var(--ease-out);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-region::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #cd3e2d 30%, #e26c49 80%);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-region:hover {
+  border-color: rgba(205,62,45,0.3);
+  box-shadow: 0 28px 50px -30px rgba(26,26,26,0.35);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-region-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-region-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--brand-fg);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary, #888888);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-region ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-region li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.8rem;
+  align-items: center;
+  padding: 0.7rem 0.8rem;
+  border-radius: 14px;
+  background: var(--canvas, #f7f6f5);
+  transition: background .2s, transform .25s var(--ease-out);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-region li:hover {
+  background: rgba(205,62,45,0.07);
+  transform: translateX(3px);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-pin {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--brand-accent);
+  box-shadow: 0 1px 3px rgba(17,17,17,0.08);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-pin svg { width: 16px; height: 16px; }
+html.page-markets-middle-east-gcc .india-clusters .ic-region li strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--brand-fg);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-state {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--text-tertiary, #888888);
+}
+html.page-markets-middle-east-gcc .india-clusters .ic-more {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.8125rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-tertiary, #888888);
+}
+
+@media (max-width: 1024px) {
+  html.page-markets-middle-east-gcc .india-clusters .ic-head { grid-template-columns: 1fr; align-items: start; }
+  html.page-markets-middle-east-gcc .india-clusters .ic-regions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  html.page-markets-middle-east-gcc .india-clusters .ic-regions { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-markets-middle-east-gcc .india-clusters .ic-region li { transition: none; }
+  html.page-markets-middle-east-gcc .india-clusters .ic-region li:hover { transform: none; }
+}
+
+/* markets-india.html — "How We Build Your Network in India" redesign (5-stage timeline) */
+html.page-markets-middle-east-gcc .india-approach .in-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+html.page-markets-middle-east-gcc .india-approach .in-head-copy p {
+  margin-top: 1rem;
+  max-width: 46ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-middle-east-gcc .india-approach .in-head-visual {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgba(26,26,26,0.45), 0 0 0 8px #ffffff;
+}
+html.page-markets-middle-east-gcc .india-approach .in-head-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html.page-markets-middle-east-gcc .india-approach .in-steps {
+  position: relative;
+  list-style: none;
+  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+/* horizontal track through the numbered markers */
+html.page-markets-middle-east-gcc .india-approach .in-steps::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, #cd3e2d, #e26c49 60%, rgba(226,108,73,0.2));
+}
+html.page-markets-middle-east-gcc .india-approach .in-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+html.page-markets-middle-east-gcc .india-approach .in-step-marker {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1rem;
+}
+html.page-markets-middle-east-gcc .india-approach .in-step-num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  box-shadow: 0 0 0 6px var(--brand-bg, #ffffff), 0 12px 24px -10px rgba(205,62,45,0.6);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+html.page-markets-middle-east-gcc .india-approach .in-step-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(205,62,45,0.08);
+  color: var(--brand-accent);
+  transition: background .25s, color .25s;
+}
+html.page-markets-middle-east-gcc .india-approach .in-step-icon svg { width: 20px; height: 20px; }
+html.page-markets-middle-east-gcc .india-approach .in-step:hover .in-step-icon {
+  background: var(--brand-accent);
+  color: #ffffff;
+}
+html.page-markets-middle-east-gcc .india-approach .in-step h3 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--brand-fg);
+}
+html.page-markets-middle-east-gcc .india-approach .in-step p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-middle-east-gcc .india-approach .in-step-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--brand-accent);
+  text-decoration: none;
+}
+html.page-markets-middle-east-gcc .india-approach .in-step-link span {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(205,62,45,0.1);
+  transition: background .2s, color .2s, transform .25s var(--ease-out);
+}
+html.page-markets-middle-east-gcc .india-approach .in-step-link span svg { width: 11px; height: 11px; }
+html.page-markets-middle-east-gcc .india-approach .in-step-link:hover span,
+html.page-markets-middle-east-gcc .india-approach .in-step-link:focus-visible span {
+  background: var(--brand-accent);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+@media (max-width: 1024px) {
+  html.page-markets-middle-east-gcc .india-approach .in-head { grid-template-columns: 1fr; }
+  /* vertical timeline */
+  html.page-markets-middle-east-gcc .india-approach .in-steps { grid-template-columns: 1fr; gap: 2rem; }
+  html.page-markets-middle-east-gcc .india-approach .in-steps::before {
+    top: 22px;
+    bottom: 22px;
+    left: 21px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(to bottom, #cd3e2d, rgba(226,108,73,0.2));
+  }
+  html.page-markets-middle-east-gcc .india-approach .in-step {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 1.25rem;
+    row-gap: 0.5rem;
+  }
+  html.page-markets-middle-east-gcc .india-approach .in-step-marker { grid-row: 1 / span 4; margin-bottom: 0; }
+  html.page-markets-middle-east-gcc .india-approach .in-step-icon { display: none; }
+  html.page-markets-middle-east-gcc .india-approach .in-step > :not(.in-step-marker) { grid-column: 2; }
+  html.page-markets-middle-east-gcc .india-approach .in-step h3 { padding-top: 0.6rem; }
+  html.page-markets-middle-east-gcc .india-approach .in-step-link { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-markets-middle-east-gcc .india-approach .in-step-link span { transition: none; transform: none; }
+}
+
+/* markets-north-america.html — "How DealerGTM Supports Market Entry and Expansion" redesign (two entry paths → due diligence) */
+html.page-markets-north-america #na-approach .nx-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+html.page-markets-north-america #na-approach .nx-head-copy p {
+  margin-top: 1rem;
+  max-width: 48ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-north-america #na-approach .nx-head-visual {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgba(26,26,26,0.45), 0 0 0 8px #ffffff;
+}
+html.page-markets-north-america #na-approach .nx-head-visual img { width: 100%; height: 100%; object-fit: cover; }
+
+html.page-markets-north-america #na-approach .nx-flow {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+html.page-markets-north-america #na-approach .nx-flow-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--brand-fg);
+}
+html.page-markets-north-america #na-approach .nx-flow-label span {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+html.page-markets-north-america #na-approach .nx-paths {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+html.page-markets-north-america #na-approach .nx-path {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.6rem 1.6rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #ffffff;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .25s, transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+html.page-markets-north-america #na-approach .nx-path:hover,
+html.page-markets-north-america #na-approach .nx-path:focus-visible {
+  border-color: rgba(205,62,45,0.35);
+  transform: translateY(-4px);
+  box-shadow: 0 28px 50px -30px rgba(26,26,26,0.4);
+}
+html.page-markets-north-america #na-approach .nx-path-when {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary, #888888);
+}
+html.page-markets-north-america #na-approach .nx-path-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(205,62,45,0.08);
+  color: var(--brand-accent);
+  transition: background .25s, color .25s;
+}
+html.page-markets-north-america #na-approach .nx-path-icon svg { width: 22px; height: 22px; }
+html.page-markets-north-america #na-approach .nx-path:hover .nx-path-icon { background: var(--brand-accent); color: #ffffff; }
+html.page-markets-north-america #na-approach .nx-path h3 {
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--brand-fg);
+}
+html.page-markets-north-america #na-approach .nx-path p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-north-america #na-approach .nx-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+html.page-markets-north-america #na-approach .nx-chips span {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--canvas, #f7f6f5);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-north-america #na-approach .nx-path-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brand-accent);
+}
+html.page-markets-north-america #na-approach .nx-path-cta span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(205,62,45,0.1);
+  transition: background .2s, color .2s, transform .25s var(--ease-out);
+}
+html.page-markets-north-america #na-approach .nx-path-cta span svg { width: 12px; height: 12px; }
+html.page-markets-north-america #na-approach .nx-path:hover .nx-path-cta span {
+  background: var(--brand-accent);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+html.page-markets-north-america #na-approach .nx-or {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-tertiary, #888888);
+}
+
+/* converging connector from the two paths into the verify step */
+html.page-markets-north-america #na-approach .nx-merge {
+  position: relative;
+  height: 56px;
+  margin: 0.5rem 25% 0.75rem;
+  border: 2px solid rgba(205,62,45,0.35);
+  border-top: 0;
+  border-radius: 0 0 22px 22px;
+}
+html.page-markets-north-america #na-approach .nx-merge span {
+  position: absolute;
+  left: 50%;
+  bottom: -26px;
+  width: 2px;
+  height: 24px;
+  background: rgba(205,62,45,0.35);
+  transform: translateX(-50%);
+}
+html.page-markets-north-america #na-approach .nx-merge span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  transform: translateX(-50%);
+}
+html.page-markets-north-america #na-approach .nx-merge + .nx-flow-label { margin-top: 2rem; }
+
+html.page-markets-north-america #na-approach .nx-verify {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  box-shadow: 0 30px 60px -30px rgba(205,62,45,0.65);
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+html.page-markets-north-america #na-approach .nx-verify:hover,
+html.page-markets-north-america #na-approach .nx-verify:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 36px 70px -30px rgba(205,62,45,0.75);
+}
+html.page-markets-north-america #na-approach .nx-verify-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.18);
+}
+html.page-markets-north-america #na-approach .nx-verify-icon svg { width: 26px; height: 26px; }
+html.page-markets-north-america #na-approach .nx-verify h3 {
+  margin-bottom: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+html.page-markets-north-america #na-approach .nx-verify p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.88);
+}
+html.page-markets-north-america #na-approach .nx-verify-arrow {
+  flex-shrink: 0;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--brand-accent);
+  transition: transform .25s var(--ease-out);
+}
+html.page-markets-north-america #na-approach .nx-verify-arrow svg { width: 16px; height: 16px; }
+html.page-markets-north-america #na-approach .nx-verify:hover .nx-verify-arrow { transform: translateX(4px); }
+
+html.page-markets-north-america #na-approach .nx-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 4vw, 3rem);
+  align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 24px;
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgba(205,62,45,.4), transparent 60%),
+    #131313;
+  overflow: hidden;
+}
+html.page-markets-north-america #na-approach .nx-banner-kicker {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e26c49;
+}
+html.page-markets-north-america #na-approach .nx-banner-copy p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(243,241,238,0.85);
+}
+html.page-markets-north-america #na-approach .nx-banner-cats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+html.page-markets-north-america #na-approach .nx-banner-cats li {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+  font-family: var(--font-display);
+  font-size: 0.9875rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+html.page-markets-north-america #na-approach .nx-banner-cats li span {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+}
+html.page-markets-north-america #na-approach .nx-banner-cats li span svg { width: 18px; height: 18px; }
+
+@media (max-width: 1024px) {
+  html.page-markets-north-america #na-approach .nx-head { grid-template-columns: 1fr; }
+  html.page-markets-north-america #na-approach .nx-banner { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  html.page-markets-north-america #na-approach .nx-paths { grid-template-columns: 1fr; }
+  html.page-markets-north-america #na-approach .nx-or { justify-self: center; }
+  html.page-markets-north-america #na-approach .nx-merge {
+    height: 32px;
+    margin: 0.5rem auto 0.75rem;
+    width: 2px;
+    border: 0;
+    border-radius: 0;
+    background: rgba(205,62,45,0.35);
+  }
+  html.page-markets-north-america #na-approach .nx-merge span { bottom: -2px; height: 0; }
+  html.page-markets-north-america #na-approach .nx-verify { flex-direction: column; align-items: flex-start; }
+  html.page-markets-north-america #na-approach .nx-verify-arrow { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-markets-north-america #na-approach .nx-path,
+  html.page-markets-north-america #na-approach .nx-verify { transition: none; }
+  html.page-markets-north-america #na-approach .nx-path:hover,
+  html.page-markets-north-america #na-approach .nx-verify:hover { transform: none; }
+}
+
+/* markets-europe.html — "How DealerGTM Supports Market Entry and Expansion" redesign (3 stages + image/expertise row) */
+html.page-markets-europe #eu-approach .ex-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.25rem clamp(2rem, 5vw, 4rem);
+  align-items: end;
+}
+html.page-markets-europe #eu-approach .ex-head p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #555555);
+}
+
+html.page-markets-europe #eu-approach .ex-stages {
+  list-style: none;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+  counter-reset: none;
+}
+html.page-markets-europe #eu-approach .ex-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.6rem 1.5rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #ffffff;
+  transition: border-color .25s, transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+/* chevron connector between stages */
+html.page-markets-europe #eu-approach .ex-stage:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(-1.125rem - 9px);
+  width: 18px;
+  height: 18px;
+  border-top: 2px solid var(--brand-accent);
+  border-right: 2px solid var(--brand-accent);
+  transform: translateY(-50%) rotate(45deg) scale(0.7);
+  opacity: 0.6;
+}
+html.page-markets-europe #eu-approach .ex-stage:hover {
+  border-color: rgba(205,62,45,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 28px 50px -30px rgba(26,26,26,0.4);
+}
+html.page-markets-europe #eu-approach .ex-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+html.page-markets-europe #eu-approach .ex-stage-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  box-shadow: 0 14px 28px -14px rgba(205,62,45,0.7);
+  color: #ffffff;
+}
+html.page-markets-europe #eu-approach .ex-stage-icon svg { width: 22px; height: 22px; }
+html.page-markets-europe #eu-approach .ex-stage-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(17,17,17,0.08);
+}
+html.page-markets-europe #eu-approach .ex-stage-verb {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+html.page-markets-europe #eu-approach .ex-stage h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--brand-fg);
+}
+html.page-markets-europe #eu-approach .ex-stage p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-europe #eu-approach .ex-focus {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+html.page-markets-europe #eu-approach .ex-focus li {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(205,62,45,0.2);
+  border-radius: 999px;
+  background: rgba(205,62,45,0.05);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--brand-fg);
+}
+html.page-markets-europe #eu-approach .ex-stage-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brand-accent);
+  text-decoration: none;
+}
+html.page-markets-europe #eu-approach .ex-stage-link span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(205,62,45,0.1);
+  transition: background .2s, color .2s, transform .25s var(--ease-out);
+}
+html.page-markets-europe #eu-approach .ex-stage-link span svg { width: 12px; height: 12px; }
+html.page-markets-europe #eu-approach .ex-stage-link:hover span,
+html.page-markets-europe #eu-approach .ex-stage-link:focus-visible span {
+  background: var(--brand-accent);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+html.page-markets-europe #eu-approach .ex-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+html.page-markets-europe #eu-approach .ex-visual {
+  position: relative;
+  min-height: 340px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+html.page-markets-europe #eu-approach .ex-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+html.page-markets-europe #eu-approach .ex-expertise {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 24px;
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgba(205,62,45,.4), transparent 60%),
+    #131313;
+  overflow: hidden;
+}
+html.page-markets-europe #eu-approach .ex-expertise-kicker {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e26c49;
+}
+html.page-markets-europe #eu-approach .ex-expertise h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #ffffff;
+}
+html.page-markets-europe #eu-approach .ex-expertise p {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: rgba(243,241,238,0.8);
+}
+html.page-markets-europe #eu-approach .ex-cats {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+html.page-markets-europe #eu-approach .ex-cats li {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+html.page-markets-europe #eu-approach .ex-cats li span {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+}
+html.page-markets-europe #eu-approach .ex-cats li span svg { width: 18px; height: 18px; }
+
+@media (max-width: 1024px) {
+  html.page-markets-europe #eu-approach .ex-head { grid-template-columns: 1fr; align-items: start; }
+  html.page-markets-europe #eu-approach .ex-stages { grid-template-columns: 1fr; gap: 2rem; }
+  html.page-markets-europe #eu-approach .ex-stage:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    bottom: calc(-1rem - 9px);
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg) scale(0.7);
+  }
+  html.page-markets-europe #eu-approach .ex-bottom { grid-template-columns: 1fr; }
+  html.page-markets-europe #eu-approach .ex-visual { min-height: 0; aspect-ratio: 16 / 10; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-markets-europe #eu-approach .ex-stage,
+  html.page-markets-europe #eu-approach .ex-stage-link span { transition: none; }
+  html.page-markets-europe #eu-approach .ex-stage:hover { transform: none; }
+}
+
+/* markets-asia-pacific.html — "How Distributor Channels Differ Across Asia Pacific" redesign (table → aligned sub-region cards) */
+html.page-markets-asia-pacific #apac-conditions .ac-grid {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto auto auto;
+  column-gap: 1.25rem;
+  row-gap: 0;
+}
+html.page-markets-asia-pacific #apac-conditions .ac-card {
+  /* subgrid keeps the matching rows of every card the same height, like a table */
+  grid-row: span 4;
+  display: grid;
+  grid-template-rows: subgrid;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color .25s, transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+html.page-markets-asia-pacific #apac-conditions .ac-card:hover {
+  border-color: rgba(205,62,45,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 28px 50px -30px rgba(26,26,26,0.4);
+}
+html.page-markets-asia-pacific #apac-conditions .ac-card-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1.5rem 1.5rem 1.35rem;
+  background:
+    radial-gradient(80% 140% at 100% 0%, rgba(205,62,45,.45), transparent 60%),
+    #131313;
+  color: #ffffff;
+}
+html.page-markets-asia-pacific #apac-conditions .ac-codes { display: flex; gap: 0.35rem; }
+html.page-markets-asia-pacific #apac-conditions .ac-codes span {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 32px;
+  padding: 0 0.55rem;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+html.page-markets-asia-pacific #apac-conditions .ac-card-head h3 {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: #ffffff;
+}
+html.page-markets-asia-pacific #apac-conditions .ac-tag {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.78);
+}
+html.page-markets-asia-pacific #apac-conditions .ac-row {
+  padding: 1.1rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+html.page-markets-asia-pacific #apac-conditions .ac-card-head + .ac-row { border-top: 0; }
+html.page-markets-asia-pacific #apac-conditions .ac-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary, #888888);
+}
+html.page-markets-asia-pacific #apac-conditions .ac-label svg { width: 13px; height: 13px; flex-shrink: 0; }
+html.page-markets-asia-pacific #apac-conditions .ac-row p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-asia-pacific #apac-conditions .ac-check {
+  margin: 0 1rem 1rem;
+  padding: 1rem 1.1rem;
+  border-top: 0;
+  border-left: 3px solid var(--brand-accent);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, rgba(205,62,45,0.08), rgba(205,62,45,0.015));
+}
+html.page-markets-asia-pacific #apac-conditions .ac-check .ac-label { color: var(--brand-accent); }
+html.page-markets-asia-pacific #apac-conditions .ac-check p { color: var(--brand-fg); font-weight: 500; }
+
+html.page-markets-asia-pacific #apac-conditions .ac-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 1.25rem 2.5rem;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--canvas, #f7f6f5);
+}
+html.page-markets-asia-pacific #apac-conditions .ac-foot-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+html.page-markets-asia-pacific #apac-conditions .ac-foot-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(205,62,45,0.1);
+  color: var(--brand-accent);
+}
+html.page-markets-asia-pacific #apac-conditions .ac-foot-icon svg { width: 17px; height: 17px; }
+html.page-markets-asia-pacific #apac-conditions .ac-foot-note p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-asia-pacific #apac-conditions .ac-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+html.page-markets-asia-pacific #apac-conditions .ac-foot-label {
+  width: 100%;
+  margin-bottom: 0.1rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary, #888888);
+}
+html.page-markets-asia-pacific #apac-conditions .ac-foot-links a {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--border-strong, rgba(17,17,17,0.18));
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--brand-fg);
+  text-decoration: none;
+  transition: background .2s, border-color .2s, color .2s;
+}
+html.page-markets-asia-pacific #apac-conditions .ac-foot-links a:hover,
+html.page-markets-asia-pacific #apac-conditions .ac-foot-links a:focus-visible {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  html.page-markets-asia-pacific #apac-conditions .ac-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: 1.25rem;
+  }
+  html.page-markets-asia-pacific #apac-conditions .ac-card { grid-row: auto; grid-template-rows: none; }
+  html.page-markets-asia-pacific #apac-conditions .ac-foot { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-markets-asia-pacific #apac-conditions .ac-card { transition: none; }
+  html.page-markets-asia-pacific #apac-conditions .ac-card:hover { transform: none; }
+}
+
+/* markets-asia-pacific.html — "How DealerGTM Builds Asia Pacific Distributor Networks" redesign (image banner + overlapping cards) */
+html.page-markets-asia-pacific .apac-approach-v2 {
+  background:
+    radial-gradient(ellipse 50% 55% at 100% 0%, rgba(226,108,73,0.12), transparent 70%),
+    radial-gradient(ellipse 40% 45% at 0% 100%, rgba(205,62,45,0.07), transparent 70%),
+    var(--canvas);
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: 460px;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 3.5rem) clamp(7rem, 12vw, 9rem);
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-hero > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(13,13,13,0.92) 0%, rgba(13,13,13,0.75) 45%, rgba(13,13,13,0.25) 100%),
+    linear-gradient(0deg, rgba(13,13,13,0.6), transparent 50%);
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-hero-copy { max-width: 620px; }
+html.page-markets-asia-pacific .apac-approach-v2 .aa-hero-copy .mc-kicker {
+  border-color: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+  color: #ffffff;
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-hero-copy .mc-title { color: #ffffff; }
+html.page-markets-asia-pacific .apac-approach-v2 .aa-hero-copy .mc-title .accent-word {
+  display: block;
+  background: linear-gradient(135deg, #e26c49 10%, #f29a7a 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-hero-copy p {
+  margin-top: 1rem;
+  max-width: 50ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.8);
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-hero-badge {
+  position: absolute;
+  top: clamp(1.25rem, 3vw, 2rem);
+  right: clamp(1.25rem, 3vw, 2rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem 0.85rem 0.85rem;
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px -18px rgba(26,26,26,0.35);
+  font-size: 0.75rem;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-hero-badge strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  color: var(--brand-fg);
+}
+
+html.page-markets-asia-pacific .apac-approach-v2 .aa-cards {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: clamp(-6rem, -9vw, -4.5rem) clamp(1rem, 3vw, 2rem) 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.6rem 1.5rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 30px 60px -36px rgba(26,26,26,0.45);
+  transition: border-color .25s, transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card:hover {
+  border-color: rgba(205,62,45,0.3);
+  transform: translateY(-5px);
+  box-shadow: 0 36px 70px -34px rgba(26,26,26,0.5);
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: rgba(205,62,45,0.08);
+  color: var(--brand-accent);
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-icon svg { width: 22px; height: 22px; }
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(17,17,17,0.08);
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--brand-fg);
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #555555);
+}
+/* middle card highlighted: the "at scale" step is the regional differentiator */
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-feature {
+  border-color: transparent;
+  background: linear-gradient(160deg, #cd3e2d 20%, #e26c49 100%);
+  box-shadow: 0 34px 64px -30px rgba(205,62,45,0.7);
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-feature:hover { border-color: transparent; }
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-feature .aa-card-icon { background: rgba(255,255,255,0.18); color: #ffffff; }
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-feature .aa-card-num { color: rgba(255,255,255,0.25); }
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-feature h3 { color: #ffffff; }
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-feature p { color: rgba(255,255,255,0.88); }
+
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-links {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.3rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brand-fg);
+  text-decoration: none;
+  transition: color .2s;
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-links a span {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(205,62,45,0.08);
+  color: var(--brand-accent);
+  transition: background .2s, color .2s, transform .25s var(--ease-out);
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-links a span svg { width: 13px; height: 13px; }
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-links a:hover,
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-links a:focus-visible { color: var(--brand-accent); }
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-links a:hover span,
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-links a:focus-visible span {
+  background: var(--brand-accent);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-feature .aa-card-links { border-top-color: rgba(255,255,255,0.25); }
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-feature .aa-card-links a,
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-feature .aa-card-links a:hover,
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-feature .aa-card-links a:focus-visible { color: #ffffff; }
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-feature .aa-card-links a span { background: #ffffff; color: var(--brand-accent); }
+html.page-markets-asia-pacific .apac-approach-v2 .aa-card-feature .aa-card-links a:hover span { background: #ffffff; color: var(--brand-accent); }
+
+html.page-markets-asia-pacific .apac-approach-v2 .aa-cats {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+html.page-markets-asia-pacific .apac-approach-v2 .aa-cats li {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(205,62,45,0.2);
+  border-radius: 999px;
+  background: rgba(205,62,45,0.05);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--brand-fg);
+}
+
+@media (max-width: 1024px) {
+  html.page-markets-asia-pacific .apac-approach-v2 .aa-hero { min-height: 0; padding-bottom: clamp(6rem, 14vw, 8rem); }
+  html.page-markets-asia-pacific .apac-approach-v2 .aa-hero::before {
+    background: linear-gradient(180deg, rgba(13,13,13,0.88) 0%, rgba(13,13,13,0.7) 60%, rgba(13,13,13,0.5) 100%);
+  }
+  html.page-markets-asia-pacific .apac-approach-v2 .aa-hero-badge { display: none; }
+  html.page-markets-asia-pacific .apac-approach-v2 .aa-cards { grid-template-columns: 1fr; margin-left: 1rem; margin-right: 1rem; }
+}
+@media (max-width: 600px) {
+  html.page-markets-asia-pacific .apac-approach-v2 .aa-cards { margin-left: 0.5rem; margin-right: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-markets-asia-pacific .apac-approach-v2 .aa-card,
+  html.page-markets-asia-pacific .apac-approach-v2 .aa-card-links a span { transition: none; }
+  html.page-markets-asia-pacific .apac-approach-v2 .aa-card:hover { transform: none; }
+}
+
+/* markets-asia-pacific.html — "What Good Distributors Look Like in Asia Pacific" redesign (depth vs breadth) */
+html.page-markets-asia-pacific .apac-screen-v2 .as-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem clamp(2rem, 5vw, 4rem);
+  align-items: end;
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-head .ps-title { margin-bottom: 0; }
+html.page-markets-asia-pacific .apac-screen-v2 .as-head p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #555555);
+}
+
+html.page-markets-asia-pacific .apac-screen-v2 .as-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 5vw, 3.25rem);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.6rem;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-panel-good {
+  border-color: rgba(205,62,45,0.3);
+  box-shadow: 0 30px 60px -36px rgba(205,62,45,0.45);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-panel-bad { background: var(--panel-alt, #f0efed); }
+html.page-markets-asia-pacific .apac-screen-v2 .as-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-verdict {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-verdict svg { width: 18px; height: 18px; }
+html.page-markets-asia-pacific .apac-screen-v2 .as-verdict-good {
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  color: #ffffff;
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-verdict-bad {
+  background: rgba(17,17,17,0.08);
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-panel-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary, #888888);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-panel-good .as-panel-label { color: var(--brand-accent); }
+html.page-markets-asia-pacific .apac-screen-v2 .as-panel h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--brand-fg);
+}
+/* illustrative bars: presence per market */
+html.page-markets-asia-pacific .apac-screen-v2 .as-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  height: 110px;
+  padding: 0.9rem 1rem 0;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(0deg, rgba(17,17,17,0.05) 0 1px, transparent 1px 27px),
+    var(--canvas, #f7f6f5);
+  border-bottom: 2px solid rgba(17,17,17,0.12);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-panel-bad .as-bars { background-color: #ffffff; }
+html.page-markets-asia-pacific .apac-screen-v2 .as-bars span {
+  flex: 1;
+  height: var(--h);
+  border-radius: 8px 8px 0 0;
+  transform-origin: bottom;
+  transition: transform .6s var(--ease-out);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-panel-good .as-bars span { background: linear-gradient(180deg, #e26c49, #cd3e2d); }
+html.page-markets-asia-pacific .apac-screen-v2 .as-panel-bad .as-bars span { background: rgba(17,17,17,0.22); }
+html.page-markets-asia-pacific .apac-screen-v2 .as-panel:hover .as-bars span { transform: scaleY(1.04); }
+html.page-markets-asia-pacific .apac-screen-v2 .as-panel p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #555555);
+}
+
+html.page-markets-asia-pacific .apac-screen-v2 .as-eyebrow {
+  margin-top: clamp(2.5rem, 5vw, 3.25rem);
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary, #888888);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-traits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-trait {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #ffffff;
+  transition: border-color .25s, transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-trait:hover {
+  border-color: rgba(205,62,45,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 28px 50px -30px rgba(26,26,26,0.4);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-trait-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.25rem;
+  border-radius: 12px;
+  background: rgba(205,62,45,0.08);
+  color: var(--brand-accent);
+  transition: background .25s, color .25s;
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-trait-icon svg { width: 21px; height: 21px; }
+html.page-markets-asia-pacific .apac-screen-v2 .as-trait:hover .as-trait-icon { background: var(--brand-accent); color: #ffffff; }
+html.page-markets-asia-pacific .apac-screen-v2 .as-trait h3 {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--brand-fg);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-trait p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #555555);
+}
+
+html.page-markets-asia-pacific .apac-screen-v2 .as-service {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 4vw, 3rem);
+  align-items: center;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 24px;
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgba(205,62,45,.4), transparent 60%),
+    #131313;
+  box-shadow: 0 30px 60px -36px rgba(17,17,17,.5);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-service-kicker {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e26c49;
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-service-copy p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(243,241,238,0.82);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-service-quote {
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  border-left: 3px solid var(--brand-accent);
+}
+html.page-markets-asia-pacific .apac-screen-v2 .as-service-quote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  html.page-markets-asia-pacific .apac-screen-v2 .as-head { grid-template-columns: 1fr; align-items: start; }
+  html.page-markets-asia-pacific .apac-screen-v2 .as-traits { grid-template-columns: 1fr; }
+  html.page-markets-asia-pacific .apac-screen-v2 .as-service { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  html.page-markets-asia-pacific .apac-screen-v2 .as-compare { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-markets-asia-pacific .apac-screen-v2 .as-trait,
+  html.page-markets-asia-pacific .apac-screen-v2 .as-bars span { transition: none; }
+  html.page-markets-asia-pacific .apac-screen-v2 .as-trait:hover,
+  html.page-markets-asia-pacific .apac-screen-v2 .as-panel:hover .as-bars span { transform: none; }
+}
+
+/* export-distributor-search-india.html — "Markets We Support" redesign (origin → destination board; page reuses the GCC html class) */
+html.page-markets-middle-east-gcc .export-markets .em-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem clamp(2rem, 5vw, 4rem);
+  align-items: end;
+}
+html.page-markets-middle-east-gcc .export-markets .em-head .ps-title { margin-bottom: 0; }
+html.page-markets-middle-east-gcc .export-markets .em-head p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #555555);
+}
+
+html.page-markets-middle-east-gcc .export-markets .em-board {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+html.page-markets-middle-east-gcc .export-markets .em-origin {
+  grid-row: 1 / span 2;
+  align-self: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 1.75rem 1.6rem;
+  border-radius: 24px;
+  background:
+    radial-gradient(80% 100% at 100% 0%, rgba(205,62,45,.5), transparent 60%),
+    #131313;
+  color: #ffffff;
+  box-shadow: 0 30px 60px -32px rgba(17,17,17,.55);
+}
+/* trunk line from origin to destinations */
+html.page-markets-middle-east-gcc .export-markets .em-origin::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: clamp(2.5rem, 5vw, 4rem);
+  border-top: 2px dashed rgba(205,62,45,0.55);
+}
+html.page-markets-middle-east-gcc .export-markets .em-origin-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+html.page-markets-middle-east-gcc .export-markets .em-origin-code {
+  font-family: var(--font-display);
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #e26c49 10%, #f29a7a 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.page-markets-middle-east-gcc .export-markets .em-origin strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+html.page-markets-middle-east-gcc .export-markets .em-origin-plane {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+}
+html.page-markets-middle-east-gcc .export-markets .em-origin-plane svg { width: 20px; height: 20px; }
+
+html.page-markets-middle-east-gcc .export-markets .em-board-label {
+  grid-column: 2;
+  margin-bottom: 0.85rem;
+  padding-left: 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary, #888888);
+}
+html.page-markets-middle-east-gcc .export-markets .em-dests {
+  grid-column: 2;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+/* vertical bus joining the destination rows */
+html.page-markets-middle-east-gcc .export-markets .em-dests::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  bottom: 2rem;
+  left: 0;
+  border-left: 2px dashed rgba(205,62,45,0.55);
+}
+html.page-markets-middle-east-gcc .export-markets .em-dests > li { position: relative; }
+html.page-markets-middle-east-gcc .export-markets .em-dests > li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -1.75rem;
+  width: 1.75rem;
+  border-top: 2px dashed rgba(205,62,45,0.55);
+}
+html.page-markets-middle-east-gcc .export-markets .em-dests > li::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  transform: translateY(-50%);
+}
+html.page-markets-middle-east-gcc .export-markets .em-dest {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1rem 1.1rem 1rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #ffffff;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .25s, transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+html.page-markets-middle-east-gcc .export-markets .em-dest:hover,
+html.page-markets-middle-east-gcc .export-markets .em-dest:focus-visible {
+  border-color: rgba(205,62,45,0.35);
+  transform: translateX(6px);
+  box-shadow: 0 22px 44px -28px rgba(26,26,26,0.4);
+}
+html.page-markets-middle-east-gcc .export-markets .em-dest-code {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  min-width: 68px;
+  height: 52px;
+  padding: 0 0.6rem;
+  border-radius: 14px;
+  background: var(--canvas, #f7f6f5);
+  border: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--brand-fg);
+  transition: background .25s, color .25s, border-color .25s;
+}
+html.page-markets-middle-east-gcc .export-markets .em-dest:hover .em-dest-code {
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  border-color: transparent;
+  color: #ffffff;
+}
+html.page-markets-middle-east-gcc .export-markets .em-dest-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+html.page-markets-middle-east-gcc .export-markets .em-dest-body strong {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--brand-fg);
+}
+html.page-markets-middle-east-gcc .export-markets .em-dest-body span {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-middle-east-gcc .export-markets .em-dest-arrow {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(205,62,45,0.08);
+  color: var(--brand-accent);
+  transition: background .2s, color .2s;
+}
+html.page-markets-middle-east-gcc .export-markets .em-dest-arrow svg { width: 15px; height: 15px; }
+html.page-markets-middle-east-gcc .export-markets .em-dest:hover .em-dest-arrow { background: var(--brand-accent); color: #ffffff; }
+
+html.page-markets-middle-east-gcc .export-markets .em-verify {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1.25rem clamp(2rem, 4vw, 3rem);
+  align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(1.4rem, 3vw, 1.9rem) clamp(1.4rem, 3vw, 2rem);
+  border-radius: 22px;
+  border: 1px solid rgba(205,62,45,0.25);
+  background: linear-gradient(120deg, rgba(205,62,45,0.08), rgba(205,62,45,0.02) 60%), #ffffff;
+}
+html.page-markets-middle-east-gcc .export-markets .em-verify-copy {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+html.page-markets-middle-east-gcc .export-markets .em-verify-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  color: #ffffff;
+}
+html.page-markets-middle-east-gcc .export-markets .em-verify-icon svg { width: 22px; height: 22px; }
+html.page-markets-middle-east-gcc .export-markets .em-verify h3 {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--brand-fg);
+}
+html.page-markets-middle-east-gcc .export-markets .em-verify-copy p {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-secondary, #555555);
+}
+html.page-markets-middle-east-gcc .export-markets .em-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+html.page-markets-middle-east-gcc .export-markets .em-checks li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--brand-fg);
+}
+html.page-markets-middle-east-gcc .export-markets .em-checks li svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgba(205,62,45,0.1);
+  color: var(--brand-accent);
+}
+
+@media (max-width: 1024px) {
+  html.page-markets-middle-east-gcc .export-markets .em-head { grid-template-columns: 1fr; align-items: start; }
+  html.page-markets-middle-east-gcc .export-markets .em-board { grid-template-columns: 1fr; grid-template-rows: none; }
+  html.page-markets-middle-east-gcc .export-markets .em-origin { grid-row: auto; align-self: start; width: 100%; margin-bottom: 2rem; }
+  html.page-markets-middle-east-gcc .export-markets .em-origin::after {
+    top: 100%;
+    left: 2.5rem;
+    width: 0;
+    height: 2rem;
+    border-top: 0;
+    border-left: 2px dashed rgba(205,62,45,0.55);
+  }
+  html.page-markets-middle-east-gcc .export-markets .em-board-label,
+  html.page-markets-middle-east-gcc .export-markets .em-dests { grid-column: 1; }
+  html.page-markets-middle-east-gcc .export-markets .em-verify { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  html.page-markets-middle-east-gcc .export-markets .em-dest-code { min-width: 54px; height: 44px; font-size: 0.8125rem; }
+  html.page-markets-middle-east-gcc .export-markets .em-checks { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-markets-middle-east-gcc .export-markets .em-dest { transition: none; }
+  html.page-markets-middle-east-gcc .export-markets .em-dest:hover { transform: none; }
+}
+
+/* export-distributor-search-india.html — "How We Work With Indian Exporters" redesign
+   (dark three-phase route; scoped with .export-approach because the GCC page shares #mea-approach and the html class) */
+html.page-markets-middle-east-gcc #mea-approach.export-approach {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 60% at 100% 0%, rgba(205,62,45,0.28), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 0% 100%, rgba(226,108,73,0.12), transparent 70%),
+    #131313;
+  color: #ffffff;
+}
+html.page-markets-middle-east-gcc .export-approach .xa-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem clamp(2rem, 5vw, 4rem);
+  align-items: end;
+}
+html.page-markets-middle-east-gcc .export-approach .mc-kicker {
+  border-color: rgba(226,108,73,0.45);
+  background: rgba(205,62,45,0.16);
+  color: #f29a7a;
+}
+html.page-markets-middle-east-gcc .export-approach .mc-title { color: #ffffff; }
+html.page-markets-middle-east-gcc .export-approach .mc-title .accent-word {
+  background: linear-gradient(135deg, #e26c49 10%, #f29a7a 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html.page-markets-middle-east-gcc .export-approach .xa-head p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.68);
+}
+
+html.page-markets-middle-east-gcc .export-approach .xa-phases {
+  position: relative;
+  list-style: none;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+html.page-markets-middle-east-gcc .export-approach .xa-phase { position: relative; min-width: 0; }
+/* dashed route: a segment after each phase name, running across the column gap to the next node */
+html.page-markets-middle-east-gcc .export-approach .xa-phase-label::after {
+  content: "";
+  flex: 1;
+  min-width: 1.5rem;
+  border-top: 2px dashed rgba(226,108,73,0.5);
+}
+html.page-markets-middle-east-gcc .export-approach .xa-phase:not(:last-child) .xa-phase-label::after {
+  margin-right: calc(-1 * clamp(1rem, 2vw, 1.5rem));
+}
+html.page-markets-middle-east-gcc .export-approach .xa-phase-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 30px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+html.page-markets-middle-east-gcc .export-approach .xa-phase-label > span:not(.xa-phase-node) {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #131313;
+  border: 1px solid rgba(255,255,255,0.14);
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+html.page-markets-middle-east-gcc .export-approach .xa-phase-node {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  box-shadow: 0 0 0 5px rgba(205,62,45,0.22);
+}
+
+html.page-markets-middle-east-gcc .export-approach .xa-steps {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+html.page-markets-middle-east-gcc .export-approach .xa-step {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.5vw, 1.5rem);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.04);
+  transition: border-color .25s, background .25s, transform .3s var(--ease-out);
+}
+html.page-markets-middle-east-gcc .export-approach .xa-step:hover {
+  border-color: rgba(226,108,73,0.5);
+  background: rgba(255,255,255,0.07);
+  transform: translateY(-4px);
+}
+html.page-markets-middle-east-gcc .export-approach .xa-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+html.page-markets-middle-east-gcc .export-approach .xa-step-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #e26c49 10%, #f29a7a 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.page-markets-middle-east-gcc .export-approach .xa-step-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(205,62,45,0.16);
+  color: #f29a7a;
+  transition: background .25s, color .25s;
+}
+html.page-markets-middle-east-gcc .export-approach .xa-step-icon svg { width: 19px; height: 19px; }
+html.page-markets-middle-east-gcc .export-approach .xa-step:hover .xa-step-icon {
+  background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+  color: #ffffff;
+}
+html.page-markets-middle-east-gcc .export-approach .xa-step h3 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+html.page-markets-middle-east-gcc .export-approach .xa-step p {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.66);
+}
+html.page-markets-middle-east-gcc .export-approach .xa-step-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #f29a7a;
+  text-decoration: none;
+  transition: color .2s;
+}
+html.page-markets-middle-east-gcc .export-approach .xa-step-link + .xa-step-link { margin-top: 0.4rem; }
+html.page-markets-middle-east-gcc .export-approach .xa-step-link span { display: inline-flex; }
+html.page-markets-middle-east-gcc .export-approach .xa-step-link svg { width: 12px; height: 12px; transition: transform .25s var(--ease-out); }
+html.page-markets-middle-east-gcc .export-approach .xa-step-link:hover,
+html.page-markets-middle-east-gcc .export-approach .xa-step-link:focus-visible { color: #ffffff; }
+html.page-markets-middle-east-gcc .export-approach .xa-step-link:hover svg { transform: translateX(3px); }
+
+@media (max-width: 1024px) {
+  html.page-markets-middle-east-gcc .export-approach .xa-head { grid-template-columns: 1fr; align-items: start; }
+  /* phases stack; the route turns vertical down the left edge */
+  html.page-markets-middle-east-gcc .export-approach .xa-phases { grid-template-columns: 1fr; gap: 2rem; padding-left: 2rem; }
+  html.page-markets-middle-east-gcc .export-approach .xa-phases::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    bottom: 0;
+    left: 7px;
+    border-left: 2px dashed rgba(226,108,73,0.5);
+  }
+  html.page-markets-middle-east-gcc .export-approach .xa-phase-label::after { display: none; }
+  html.page-markets-middle-east-gcc .export-approach .xa-phase-node { position: absolute; left: -2rem; }
+  html.page-markets-middle-east-gcc .export-approach .xa-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  html.page-markets-middle-east-gcc .export-approach .xa-steps { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.page-markets-middle-east-gcc .export-approach .xa-step,
+  html.page-markets-middle-east-gcc .export-approach .xa-step-link svg { transition: none; }
+  html.page-markets-middle-east-gcc .export-approach .xa-step:hover { transform: none; }
+}
+
 /* markets-middle-east-gcc.html — "Priority Industry Themes" redesign (same as case-studies "Framework") */
 html.page-markets-middle-east-gcc #mea-deliverables {
   background:
