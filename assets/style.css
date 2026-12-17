@@ -600,6 +600,33 @@
       background: var(--brand-accent-2, #942d20);
     }
 
+    /* Each page's scoped reset (html.page-X * { margin: 0; padding: 0 } and html.page-X a { color: inherit })
+       is more specific than the mobile-menu rules above and strips their spacing and the CTA's white text,
+       so those values are restated here at #nav-mobile-menu specificity. */
+    #nav-mobile-menu .nav-mobile-link,
+    #nav-mobile-menu .nav-mobile-parent-link,
+    #nav-mobile-menu .nav-mobile-parent-btn {
+      padding: 0.875rem 0;
+    }
+
+    #nav-mobile-menu .nav-mobile-sub {
+      padding: 0 0 0.5rem 1rem;
+    }
+
+    #nav-mobile-menu .nav-mobile-sub a {
+      padding: 0.6rem 0;
+    }
+
+    #nav-mobile-menu .nav-mobile-cta {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+    }
+
+    #nav-mobile-menu .nav-mobile-cta a {
+      padding: 0.875rem 1.5rem;
+      color: #ffffff;
+    }
+
     @media (max-width: 900px) {
       #nav-links,
       #nav-cta {
@@ -1153,6 +1180,13 @@ body.contact-modal-open { overflow: hidden; }
   overflow: hidden;
 }
 #contact-offcanvas-panel.is-open { transform: translateX(0); }
+/* Closed panel: off-screen but was still painted (shadow strip on the right edge) and keyboard-focusable.
+   Keyed on aria-hidden because contact-offcanvas.js sets it before focusing the close button, a frame before
+   .is-open is added. Visibility rides the existing transform transition, so it hides once the slide-out ends. */
+#contact-offcanvas-panel[aria-hidden="true"] {
+  visibility: hidden;
+  transition-property: transform, visibility;
+}
 
 body.contact-offcanvas-open { overflow: hidden; }
 
@@ -2370,14 +2404,14 @@ html.page-about .hero-stat:last-child { border-bottom: none; }
 html.page-about .page-hero { min-height: auto; }
 }
 /* ── REDUCED MOTION ──────────────────────────────────────────── */
-html.page-about @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+@media (prefers-reduced-motion: reduce) {
+      html.page-about *, html.page-about *::before, html.page-about *::after {
         animation-duration: 0.001ms !important;
         transition-duration: 0.001ms !important;
         animation-delay: 0.001ms !important;
         transition-delay: 0.001ms !important;
       }
-      .reveal { opacity: 1; transform: none; }
+      html.page-about .reveal { opacity: 1; transform: none; }
     }
 html.page-about body.paused *,
 html.page-about body.paused *::before,
@@ -4151,20 +4185,20 @@ html.page-contact .env-grain {
       background-size: 300px 300px;
     }
 /* ─── REDUCED MOTION ─────────────────────────────────────────────────── */
-html.page-contact @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+@media (prefers-reduced-motion: reduce) {
+      html.page-contact *, html.page-contact *::before, html.page-contact *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         transition-delay: 0ms !important;
         animation-delay: 0ms !important;
       }
 
-      .reveal { opacity: 1; transform: none; }
-      .page-hero-kicker,
-      .page-hero h1,
-      .page-hero-body,
-      .page-hero-actions { opacity: 1; transform: none; animation: none; }
-      .page-hero-bg { animation: none; transform: scale(1); }
+      html.page-contact .reveal { opacity: 1; transform: none; }
+      html.page-contact .page-hero-kicker,
+      html.page-contact .page-hero h1,
+      html.page-contact .page-hero-body,
+      html.page-contact .page-hero-actions { opacity: 1; transform: none; animation: none; }
+      html.page-contact .page-hero-bg { animation: none; transform: scale(1); }
     }
 
 
@@ -9693,13 +9727,13 @@ html.page-industries :focus-visible {
       border-radius: 2px;
     }
 /* ─── REDUCED MOTION ─────────────────────────────────────────── */
-html.page-industries @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+@media (prefers-reduced-motion: reduce) {
+      html.page-industries *, html.page-industries *::before, html.page-industries *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      .reveal, .reveal-left, .service-card, .chain-step {
+      html.page-industries .reveal, html.page-industries .reveal-left, html.page-industries .service-card, html.page-industries .chain-step {
         opacity: 1;
         transform: none;
       }
@@ -14993,13 +15027,13 @@ html.page-markets :focus-visible {
       border-radius: 2px;
     }
 /* ─── REDUCED MOTION ─────────────────────────────────────────── */
-html.page-markets @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+@media (prefers-reduced-motion: reduce) {
+      html.page-markets *, html.page-markets *::before, html.page-markets *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      .reveal, .reveal-left, .service-card, .chain-step {
+      html.page-markets .reveal, html.page-markets .reveal-left, html.page-markets .service-card, html.page-markets .chain-step {
         opacity: 1;
         transform: none;
       }
@@ -17290,14 +17324,14 @@ html.page-services-channel-onboarding-activation .hero-stat-row .container {
 /* ============================================================
        REDUCED MOTION
     ============================================================ */
-html.page-services-channel-onboarding-activation @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+@media (prefers-reduced-motion: reduce) {
+      html.page-services-channel-onboarding-activation *, html.page-services-channel-onboarding-activation *::before, html.page-services-channel-onboarding-activation *::after {
         animation-duration: 0.01ms !important;
         animation-delay: 0.01ms !important;
         transition-duration: 0.01ms !important;
         transition-delay: 0.01ms !important;
       }
-      .reveal, .reveal-stagger > * {
+      html.page-services-channel-onboarding-activation .reveal, html.page-services-channel-onboarding-activation .reveal-stagger > * {
         opacity: 1;
         transform: none;
       }
@@ -18564,16 +18598,16 @@ html.page-services-channel-partner-search .section-nav-link.active {
       border-bottom-color: var(--brand-accent);
     }
 /* ─── Reduced motion ──────────────────────────────────── */
-html.page-services-channel-partner-search @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+@media (prefers-reduced-motion: reduce) {
+      html.page-services-channel-partner-search *, html.page-services-channel-partner-search *::before, html.page-services-channel-partner-search *::after {
         animation-duration: 0.01ms !important;
         animation-delay: 0.01ms !important;
         transition-duration: 0.01ms !important;
         transition-delay: 0ms !important;
       }
-      .page-hero-bg { transform: scale(1) !important; }
-      .reveal { opacity: 1; transform: none; }
-      .marquee-track { animation: none; }
+      html.page-services-channel-partner-search .page-hero-bg { transform: scale(1) !important; }
+      html.page-services-channel-partner-search .reveal { opacity: 1; transform: none; }
+      html.page-services-channel-partner-search .marquee-track { animation: none; }
     }
 /* ─── Focus ───────────────────────────────────────────── */
 html.page-services-channel-partner-search :focus-visible {
@@ -25621,28 +25655,28 @@ html.page-services-territory-mapping .reveal-delay-4 { transition-delay: 0.32s; 
 html.page-services-territory-mapping .reveal-delay-5 { transition-delay: 0.40s; }
 html.page-services-territory-mapping .reveal-delay-6 { transition-delay: 0.48s; }
 /* ── RESPONSIVE ──────────────────────────────────────────────── */
-html.page-services-territory-mapping @media (max-width: 900px) {
-      .problem-grid,
-      .split-band,
-      .contact-form-grid {
+@media (max-width: 900px) {
+      html.page-services-territory-mapping .problem-grid,
+      html.page-services-territory-mapping .split-band,
+      html.page-services-territory-mapping .contact-form-grid {
         grid-template-columns: 1fr;
       }
-      .split-image-col {
+      html.page-services-territory-mapping .split-image-col {
         min-height: 260px;
         max-height: 340px;
       }
-      .deliverables-grid {
+      html.page-services-territory-mapping .deliverables-grid {
         grid-template-columns: 1fr;
       }
-      .cta-band-grid {
+      html.page-services-territory-mapping .cta-band-grid {
         grid-template-columns: 1fr;
       }
-      .cta-band-actions { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
-      .footer-grid {
+      html.page-services-territory-mapping .cta-band-actions { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+      html.page-services-territory-mapping .footer-grid {
         grid-template-columns: 1fr 1fr;
       }
-      .nav-links, .nav-cta { display: none; }
-      .nav-hamburger { display: flex; }
+      html.page-services-territory-mapping .nav-links, html.page-services-territory-mapping .nav-cta { display: none; }
+      html.page-services-territory-mapping .nav-hamburger { display: flex; }
     }
 @media (max-width: 600px) {
 html.page-services-territory-mapping .form-row { grid-template-columns: 1fr; }
@@ -25650,14 +25684,14 @@ html.page-services-territory-mapping .footer-grid { grid-template-columns: 1fr; 
 html.page-services-territory-mapping .hero-stat { padding: 0.85rem 1rem; }
 }
 /* ── REDUCED MOTION ──────────────────────────────────────────── */
-html.page-services-territory-mapping @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+@media (prefers-reduced-motion: reduce) {
+      html.page-services-territory-mapping *, html.page-services-territory-mapping *::before, html.page-services-territory-mapping *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         animation-delay: 0ms !important;
         transition-delay: 0ms !important;
       }
-      .reveal { opacity: 1; transform: none; }
+      html.page-services-territory-mapping .reveal { opacity: 1; transform: none; }
     }
 html.page-services-territory-mapping .faq-list { display: flex; flex-direction: column; gap: 0; max-width: 780px; }
 html.page-services-territory-mapping .faq-item { border-bottom: 1px solid var(--border); padding-block: 1.5rem; }
@@ -28078,15 +28112,15 @@ html.page-who-we-serve .regions-highlights { grid-template-columns: 1fr; }
 html.page-who-we-serve .hero-stat-row .container { gap: 1rem 1.75rem; }
 }
 /* ─── Reduced Motion ────────────────────────────────────────── */
-html.page-who-we-serve @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+@media (prefers-reduced-motion: reduce) {
+      html.page-who-we-serve *, html.page-who-we-serve *::before, html.page-who-we-serve *::after {
         animation-duration: 0.001ms !important;
         animation-delay: 0ms !important;
         transition-duration: 0.001ms !important;
         transition-delay: 0ms !important;
       }
-      .page-hero-bg { transform: none !important; }
-      .reveal, .stagger-children > *, .situation-card {
+      html.page-who-we-serve .page-hero-bg { transform: none !important; }
+      html.page-who-we-serve .reveal, html.page-who-we-serve .stagger-children > *, html.page-who-we-serve .situation-card {
         opacity: 1 !important;
         transform: none !important;
       }
