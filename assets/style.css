@@ -61,185 +61,67 @@
       Use that banner text to jump to a page's styles.
    ------------------------------------------------------------ */
 
-/* ---- Floating "Let's Grow Your Network" CTA ----
-   Bottom-right pill (#grow-cta-btn) that opens a small menu above it:
-   Get Started Today (contact popup), Book a Call (Google Calendar),
-   Chat on WhatsApp. Click/tap toggles .is-open (assets/grow-cta.js);
-   mouse devices also open it on hover. Literal colours on purpose:
-   this is shared by every page, whatever its own CSS variables. ---- */
+/* ---- Floating contact icons ----
+   Two always-visible round links, bottom-right (#grow-cta): Book a Call
+   (Google Calendar) and Chat on WhatsApp. The label shows on hover or
+   keyboard focus. Literal colours on purpose: this is shared by every
+   page, whatever its own CSS variables. ---- */
   #grow-cta {
     position: fixed;
     right: clamp(1rem, 3vw, 2rem);
     bottom: clamp(1rem, 3vw, 2rem);
     z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
     font-family: 'Inter', system-ui, sans-serif;
   }
-  #grow-cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin: 0;
-    padding: 0.45rem 1.25rem 0.45rem 0.45rem;
-    border: 0;
-    border-radius: 999px;
-    cursor: pointer;
-    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-    font-size: 0.95rem;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.005em;
-    color: #ffffff;
-    white-space: nowrap;
-    background: linear-gradient(135deg, #e3523d 0%, #cd3e2d 50%, #942d20 100%);
-    box-shadow: 0 16px 34px -10px rgba(205, 62, 45, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-  }
-  #grow-cta-btn:hover { transform: translateY(-3px); box-shadow: 0 22px 40px -12px rgba(205, 62, 45, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
-  #grow-cta-btn:focus-visible { outline: 2px solid #cd3e2d; outline-offset: 3px; }
-  #grow-cta .grow-cta-btn-icon {
-    position: relative;
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #ffffff;
-    color: #cd3e2d;
-  }
-  #grow-cta .grow-cta-btn-icon svg {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 19px;
-    height: 19px;
-    margin: -9.5px 0 0 -9.5px;
-    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  #grow-cta .grow-cta-btn-icon .grow-cta-ico-close { opacity: 0; transform: rotate(-90deg); }
-  #grow-cta.is-open .grow-cta-ico-open { opacity: 0; transform: rotate(90deg); }
-  #grow-cta.is-open .grow-cta-ico-close { opacity: 1; transform: none; }
-  /* Soft attention ring around the icon while the menu is closed. */
-  #grow-cta .grow-cta-btn-icon::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55);
-    animation: growCtaPulse 2.4s ease-out infinite;
-  }
-  #grow-cta.is-open .grow-cta-btn-icon::after { animation: none; }
-  @keyframes growCtaPulse {
-    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
-    70%, 100% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
-  }
-
-  /* Menu: sits above the button, right-aligned. */
-  #grow-cta-menu {
-    position: absolute;
-    right: 0;
-    bottom: calc(100% + 0.8rem);
-    width: min(300px, calc(100vw - 2rem));
-    margin: 0;
-    padding: 0.5rem;
-    list-style: none;
-    border-radius: 18px;
-    background: #ffffff;
-    border: 1px solid #e0ddd8;
-    box-shadow: 0 30px 60px -20px rgba(17, 17, 17, 0.35);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px) scale(0.98);
-    transform-origin: bottom right;
-    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.28s;
-  }
-  /* Invisible bridge over the gap so the cursor can travel from the
-     button to the menu without the hover state dropping. */
-  #grow-cta-menu::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -0.9rem;
-    height: 0.9rem;
-  }
-  /* Small pointer toward the button. */
-  #grow-cta-menu::after {
-    content: '';
-    position: absolute;
-    right: 26px;
-    bottom: -7px;
-    width: 14px;
-    height: 14px;
-    background: #ffffff;
-    border-right: 1px solid #e0ddd8;
-    border-bottom: 1px solid #e0ddd8;
-    transform: rotate(45deg);
-  }
-  #grow-cta.is-open #grow-cta-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    #grow-cta:hover #grow-cta-menu {
-      opacity: 1;
-      visibility: visible;
-      transform: none;
-      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
-    }
-  }
-  #grow-cta .grow-cta-menu-title {
-    margin: 0;
-    padding: 0.55rem 0.75rem 0.45rem;
-    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #767676;
-  }
   #grow-cta .grow-cta-item {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.7rem 0.75rem;
-    border-radius: 12px;
-    text-decoration: none;
-    color: #111111;
-    transition: background 0.2s ease;
-  }
-  #grow-cta .grow-cta-item:hover, #grow-cta .grow-cta-item:focus-visible { background: #f6f5f3; outline: none; }
-  #grow-cta .grow-cta-item:focus-visible { box-shadow: inset 0 0 0 2px #cd3e2d; }
-  #grow-cta .grow-cta-item-icon {
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 11px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
     color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 12px 26px -8px rgba(17, 17, 17, 0.45);
     transition: transform 0.25s ease;
   }
-  #grow-cta .grow-cta-item:hover .grow-cta-item-icon { transform: scale(1.06); }
-  #grow-cta .grow-cta-item-icon svg { width: 20px; height: 20px; }
-  #grow-cta .grow-cta-item--start .grow-cta-item-icon { background: linear-gradient(135deg, #e3523d, #cd3e2d); }
-  #grow-cta .grow-cta-item--call .grow-cta-item-icon { background: #111111; }
-  #grow-cta .grow-cta-item--whatsapp .grow-cta-item-icon { background: #25d366; }
-  #grow-cta .grow-cta-item-text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
-  #grow-cta .grow-cta-item-text strong { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; color: #111111; }
-  #grow-cta .grow-cta-item-text small { font-size: 0.78rem; color: #4a4a4a; }
-  #grow-cta .grow-cta-item-arrow { margin-left: auto; width: 16px; height: 16px; flex-shrink: 0; color: #b5b0a9; transition: transform 0.25s ease, color 0.25s ease; }
-  #grow-cta .grow-cta-item:hover .grow-cta-item-arrow { color: #cd3e2d; transform: translateX(3px); }
-
+  #grow-cta .grow-cta-item--call { background: #cd3e2d; }
+  #grow-cta .grow-cta-item--whatsapp { background: #25d366; }
+  #grow-cta .grow-cta-item svg { width: 24px; height: 24px; }
+  #grow-cta .grow-cta-item:focus-visible { outline: 2px solid #cd3e2d; outline-offset: 3px; box-shadow: 0 0 0 3px #ffffff; }
+  #grow-cta .grow-cta-label {
+    position: absolute;
+    right: calc(100% + 0.7rem);
+    top: 50%;
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    background: #111111;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity 0.2s ease;
+  }
+  #grow-cta .grow-cta-item:focus-visible .grow-cta-label { opacity: 1; }
+  @media (hover: hover) {
+    #grow-cta .grow-cta-item:hover { transform: scale(1.06); }
+    #grow-cta .grow-cta-item:hover .grow-cta-label { opacity: 1; }
+  }
   @media (max-width: 640px) {
     #grow-cta { right: 1rem; bottom: 1rem; }
-    #grow-cta-btn { font-size: 0.88rem; padding: 0.4rem 1.05rem 0.4rem 0.4rem; gap: 0.6rem; }
-    #grow-cta .grow-cta-btn-icon { width: 34px; height: 34px; }
+    #grow-cta .grow-cta-item { width: 48px; height: 48px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    #grow-cta .grow-cta-btn-icon::after { animation: none; }
-    #grow-cta-btn, #grow-cta-menu, #grow-cta .grow-cta-btn-icon svg { transition: none; }
+    #grow-cta .grow-cta-item, #grow-cta .grow-cta-label { transition: none; }
   }
 
 /* ---- Site navigation ---- */
@@ -909,6 +791,15 @@
         align-items: flex-start;
         gap: 0.75rem;
       }
+    }
+
+    /* Right gutter so the floating contact icons (#grow-cta) never cover footer content;
+       from 1480px the centred 1280px footer already clears them. */
+    @media (max-width: 1479px) {
+      #footer { padding-right: 6rem; }
+    }
+    @media (max-width: 640px) {
+      #footer { padding-right: 4.75rem; }
     }
 
 
