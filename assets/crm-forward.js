@@ -86,4 +86,27 @@
       if (p && typeof p.catch === 'function') p.catch(function () {});
     } catch (_) {}
   };
+
+  /* GA4 generate_lead: every enquiry form posts to LEADS_API, so watching that one
+     request covers them all. Fires only on a 2xx reply to a complete enquiry, once per
+     distinct enquiry. The original fetch promise is returned untouched. */
+  var LEADS_API = 'https://studio.forgegrowth.agency/api/leads';
+  var trackedLeads = [];
+  var nativeFetch = window.fetch;
+
+  function trackLead(rawBody) {
+    var d = JSON.parse(rawBody);
+    if (!str(d.name) || !str(d.phone) || !str(d.message) || !/^\S+@\S+\.\S+$/.test(str(d.email))) return;
+    if (trackedLeads.indexOf(rawBody) !== -1) return;
+    trackedLeads.push(rawBody);
+    window.gtag('event', 'generate_lead', { page_location: window.location.href });
+  }
+
+  window.fetch = function (url, opts) {
+    var p = nativeFetch.apply(window, arguments);
+    if (url === LEADS_API) {
+      p.then(function (res) { if (res.ok) trackLead(opts.body); }).catch(function () {});
+    }
+    return p;
+  };
 })();
