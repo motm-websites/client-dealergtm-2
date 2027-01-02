@@ -317,17 +317,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         });
       });
 
-      // Active link highlighting
-      var path = window.location.pathname.replace(/\/$/, '') || '/';
-      // Desktop
-      document.querySelectorAll('#nav-links a').forEach(function (a) {
-        var href = a.getAttribute('href').replace(/\/$/, '') || '/';
-        if (href === path) a.classList.add('active');
-      });
-      // Mobile
-      document.querySelectorAll('#nav-mobile-menu a').forEach(function (a) {
-        var href = a.getAttribute('href').replace(/\/$/, '') || '/';
-        if (href === path) a.classList.add('active');
+      // Active link highlighting. Compares page names, so /about.html and /about both match about.html.
+      var pageName = function (url) { return url.replace(/\/$/, '').split('/').pop().replace(/\.html$/, ''); };
+      var current = pageName(window.location.pathname);
+      // Pages not in the menu highlight the item they sit under in their breadcrumb
+      var section = current.replace(/^resources-.+/, 'resources').replace(/^markets-uae$/, 'markets-middle-east-gcc');
+      nav.querySelectorAll('#nav-links a, .nav-mobile-sub a, .nav-mobile-link').forEach(function (a) {
+        if (pageName(a.getAttribute('href')) !== section) return;
+        a.classList.add('active');
+        a.setAttribute('aria-current', section === current ? 'page' : 'true');
+        // The first link/button in the top-level item is the parent menu label
+        a.closest('#nav-links > li, .nav-mobile-item').querySelector('a, button').classList.add('active');
       });
 
       // Close mobile menu on resize to desktop

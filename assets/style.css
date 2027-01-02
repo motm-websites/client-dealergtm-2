@@ -211,6 +211,7 @@
     #nav-links > li > a.active,
     #nav-links > li > button.active {
       color: var(--brand-accent, #cd3e2d);
+      background: rgba(205, 62, 45, 0.06);
     }
 
     .nav-dropdown-arrow {
@@ -377,8 +378,10 @@
     }
 
     .nav-mobile-link.active,
-    .nav-mobile-parent-link.active {
+    .nav-mobile-parent-link.active,
+    .nav-mobile-parent-btn.active {
       color: var(--brand-accent, #cd3e2d);
+      font-weight: 600;
     }
 
     .nav-mobile-parent-btn {
@@ -455,6 +458,7 @@
 
     .nav-mobile-sub a.active {
       color: var(--brand-accent, #cd3e2d);
+      font-weight: 600;
       opacity: 1;
     }
 
