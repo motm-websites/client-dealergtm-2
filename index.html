@@ -1103,47 +1103,106 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .contact-info-col { padding: 1.75rem; }
     }
 
-    /* ============================================================
-       CONTACT MODAL — page-scoped fix (overrides assets/style.css
-       so the popup stays centered and its content stays scrollable
-       and reachable even when it is taller than the viewport).
-       ============================================================ */
-    html.page-index .contact-modal-overlay { padding: 1.5rem 1rem; }
-    html.page-index .contact-modal-dialog {
+    /* ---- CTA popup (assets/contact-modal.js): contact.html form on every page.
+       Scoped to the overlay's id so page-scoped (html.page-x ...) rules can't override it;
+       colours are literal because tokens differ per page. index.html holds a copy of this block: keep in sync. ---- */
+    #contact-modal-overlay.cm-popup { padding: 1.5rem 1rem; }
+    #contact-modal-overlay.cm-popup .contact-modal-dialog {
       display: flex; flex-direction: column;
-      max-height: calc(100vh - 3rem);
-      padding: 0; overflow: hidden;
+      max-width: 640px; max-height: calc(100vh - 3rem);
+      padding: 0; overflow: hidden; border-radius: 12px;
+      font-family: 'Inter', system-ui, sans-serif; color: #111111; text-align: left;
     }
-    html.page-index .contact-modal-close { position: absolute; top: 1rem; right: 1rem; z-index: 6; }
-    html.page-index .contact-modal-body {
+    #contact-modal-overlay.cm-popup .contact-modal-close {
+      position: absolute; top: 1rem; right: 1rem; z-index: 6;
+      width: 36px; height: 36px; padding: 0; border: none; border-radius: 50%;
+      background: rgba(17, 17, 17, 0.06); color: #111111; font-size: 1.5rem; line-height: 1;
+    }
+    #contact-modal-overlay.cm-popup .contact-modal-close:hover { background: rgba(17, 17, 17, 0.12); }
+    #contact-modal-overlay.cm-popup .contact-modal-close:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+    #contact-modal-overlay.cm-popup .contact-modal-body {
       overflow-y: auto; -webkit-overflow-scrolling: touch;
       padding: 2.75rem 2.5rem 2.5rem;
     }
-    html.page-index .contact-modal-body::-webkit-scrollbar { width: 8px; }
-    html.page-index .contact-modal-body::-webkit-scrollbar-thumb { background: var(--brand-border); border-radius: 8px; }
+    #contact-modal-overlay.cm-popup .contact-modal-body::-webkit-scrollbar { width: 8px; }
+    #contact-modal-overlay.cm-popup .contact-modal-body::-webkit-scrollbar-thumb { background: #e0ddd8; border-radius: 8px; }
+    #contact-modal-overlay.cm-popup .cm-title {
+      margin: 0 2.5rem 1.5rem 0; padding: 0;
+      font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700;
+      font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -0.025em;
+      color: #111111; text-align: left; text-transform: none;
+    }
+    #contact-modal-overlay.cm-popup .cm-title span {
+      background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    #contact-modal-overlay.cm-popup .cm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    #contact-modal-overlay.cm-popup .cm-field { display: flex; flex-direction: column; gap: 0.35rem; margin: 0; min-width: 0; }
+    #contact-modal-overlay.cm-popup .cm-full { grid-column: 1 / -1; }
+    #contact-modal-overlay.cm-popup .cm-field label {
+      display: block; margin: 0; font-family: inherit; font-size: 0.875rem; font-weight: 600; line-height: 1.4;
+      letter-spacing: normal; text-transform: none; color: #111111; transition: color 0.18s;
+    }
+    #contact-modal-overlay.cm-popup .cm-field:focus-within label { color: #cd3e2d; }
+    #contact-modal-overlay.cm-popup .cm-field:not(:has(:required)) label::after { content: " (optional)"; font-weight: 400; color: #6b6b6b; }
+    #contact-modal-overlay.cm-popup .cm-field :is(input, select, textarea) {
+      box-sizing: border-box; width: 100%; min-width: 0; min-height: 46px; margin: 0; padding: 0.55rem 0.9rem;
+      font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; color: #111111;
+      background-color: #ffffff; border: 1px solid #8f8f8f; border-radius: 10px; box-shadow: none; outline: none;
+      appearance: none; -webkit-appearance: none;
+      transition: border-color 0.18s, background-color 0.18s, box-shadow 0.18s;
+    }
+    #contact-modal-overlay.cm-popup .cm-field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23cd3e2d' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat;
+      background-position: right 1rem center; padding-right: 2.75rem; text-overflow: ellipsis; cursor: pointer;
+    }
+    #contact-modal-overlay.cm-popup .cm-field textarea { min-height: 100px; resize: vertical; }
+    #contact-modal-overlay.cm-popup .cm-field :is(input, select, textarea):hover { border-color: #555555; }
+    #contact-modal-overlay.cm-popup .cm-field :is(input, select, textarea):focus { border-color: #cd3e2d; box-shadow: 0 0 0 4px rgba(205,62,45,0.12); }
+    #contact-modal-overlay.cm-popup .cm-field :is(input, textarea)::placeholder { font-size: 0.8125rem; color: #707070; opacity: 1; }
+    #contact-modal-overlay.cm-popup .cm-field input:placeholder-shown { text-overflow: ellipsis; }
+    #contact-modal-overlay.cm-popup .cm-field select:has(option[value=""]:checked) { color: #707070; }
+    @supports not (-webkit-touch-callout: none) { /* iOS zooms on focus under 16px */
+      #contact-modal-overlay.cm-popup .cm-field select:has(option[value=""]:checked) { font-size: 0.8125rem; }
+    }
+    #contact-modal-overlay.cm-popup .cm-field select option:not(:disabled) { color: #111111; }
+    #contact-modal-overlay.cm-popup .cm-submit-wrap { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1.25rem; text-align: center; }
+    #contact-modal-overlay.cm-popup .cm-submit {
+      position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 54px;
+      padding: 0.5rem 3.75rem; border: none; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.6; letter-spacing: 0.02em; color: #ffffff;
+      background: linear-gradient(135deg, #b93526, #cd3e2d 60%, #e26c49);
+      box-shadow: 0 14px 28px -12px rgba(205,62,45,0.6);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #contact-modal-overlay.cm-popup .cm-submit::after {
+      content: ""; position: absolute; top: 50%; right: 7px; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center / 18px no-repeat, #ffffff;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #contact-modal-overlay.cm-popup .cm-submit:hover { background: linear-gradient(135deg, #942d20, #b93526 60%, #cd3e2d); transform: translateY(-2px); box-shadow: 0 18px 34px -12px rgba(205,62,45,0.75); }
+    #contact-modal-overlay.cm-popup .cm-submit:hover::after { transform: translateX(3px); }
+    #contact-modal-overlay.cm-popup .cm-submit:active { transform: translateY(0); }
+    #contact-modal-overlay.cm-popup .cm-submit:focus-visible { outline: 2px solid #cd3e2d; outline-offset: 3px; }
+    #contact-modal-overlay.cm-popup .cm-submit:disabled { opacity: 0.7; cursor: wait; transform: none; }
+    #contact-modal-overlay.cm-popup .cm-submit:disabled::after { display: none; }
+    #contact-modal-overlay.cm-popup .cm-note { margin: 0; max-width: none; font-size: 0.875rem; line-height: 1.6; color: #555555; }
+    #contact-modal-overlay.cm-popup .cm-note a { color: #cd3e2d; font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+    #contact-modal-overlay.cm-popup .cm-note a:hover { color: #942d20; }
+    #contact-modal-overlay.cm-popup .cm-status { display: none; margin-top: 1.25rem; padding: 1rem 1.25rem; border-radius: 12px; font-size: 0.9rem; font-weight: 500; line-height: 1.5; }
+    #contact-modal-overlay.cm-popup .cm-status.success { display: block; background: rgba(40,160,80,0.1); border: 1px solid rgba(40,160,80,0.3); color: #1a6630; }
+    #contact-modal-overlay.cm-popup .cm-status.error { display: block; background: rgba(205,62,45,0.08); border: 1px solid rgba(205,62,45,0.3); color: #942d20; }
+    @media (max-width: 600px) {
+      #contact-modal-overlay.cm-popup .cm-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #contact-modal-overlay.cm-popup .cm-submit:hover, #contact-modal-overlay.cm-popup .cm-submit:hover::after { transform: none; }
+    }
     @media (max-width: 640px) {
-      html.page-index .contact-modal-overlay { padding: 1rem 0.6rem; }
-      html.page-index .contact-modal-dialog { max-height: calc(100vh - 1.5rem); border-radius: 14px; }
-      html.page-index .contact-modal-body { padding: 2.5rem 1.25rem 1.75rem; }
+      #contact-modal-overlay.cm-popup { padding: 1rem 0.6rem; }
+      #contact-modal-overlay.cm-popup .contact-modal-dialog { max-height: calc(100vh - 1.5rem); border-radius: 14px; }
+      #contact-modal-overlay.cm-popup .contact-modal-body { padding: 2.5rem 1.25rem 1.75rem; }
     }
-
-    /* Popups show only a heading + the form. Modal: the contact section is
-       re-parented into .contact-modal-body, so hide the left info panel's
-       extras (kicker, intro, email) and stack its h2 above a plain form.
-       The in-page contact section keeps its full two-column design. */
-    html.page-index .contact-modal-dialog { max-width: 640px; }
-    html.page-index .contact-modal-body .dh-section { padding-block: 0; }
-    html.page-index .contact-modal-body .container { padding-inline: 0; }
-    html.page-index .contact-modal-body .contact-grid { display: block; }
-    html.page-index .contact-modal-body .contact-info-col {
-      padding: 0; margin: 0 2.5rem 1.5rem 0; border-radius: 0; background: none; color: var(--brand-fg); overflow: visible;
-    }
-    html.page-index .contact-modal-body .contact-info-col::before,
-    html.page-index .contact-modal-body .contact-info-col::after,
-    html.page-index .contact-modal-body .contact-info-col > :not(h2) { display: none; }
-    html.page-index .contact-modal-body .contact-info-col h2 { margin: 0 !important; color: var(--brand-fg); }
-    html.page-index .contact-modal-body .contact-form-col { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
-    html.page-index .contact-modal-body .reveal { opacity: 1; transform: none; }
     /* Slide-in "Contact Us" drawer (assets/contact-offcanvas.js, shared
        site-wide): on the homepage hide its kicker, sub-heading and intro so
        only the "Contact Us" heading and the form remain. */
@@ -2222,67 +2281,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <!-- ── CONTACT FORM ──────────────────────────────────────────────────────── -->
-  <section class="dh-section" id="contact" aria-label="Contact Us">
-    <div class="container">
-      <div class="contact-grid">
-        <div class="contact-info-col">
-          <span class="kicker kicker--light reveal">Get in Touch</span>
-          <h2 class="display-md reveal" style="margin-bottom:1rem;">Tell Us About Your Channel</h2>
-          <p class="body-md reveal" style="max-width:44ch;margin-bottom:2.5rem;">Share your product category, the market in scope and the partner type you need. A short message is enough to start.</p>
-          <div class="contact-detail-row">
-            <div class="contact-detail reveal reveal-delay-1">
-              <div class="contact-detail-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </div>
-              <div class="contact-detail-text">
-                <a href="mailto:hello@motm.tech">hello@motm.tech</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="contact-form-col reveal">
-          <form id="contact-form" novalidate>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="cf-name">Name</label>
-                <input type="text" id="cf-name" name="name" placeholder="Your name" required autocomplete="name">
-              </div>
-              <div class="form-field">
-                <label for="cf-email">Work email</label>
-                <input type="email" id="cf-email" name="email" placeholder="your@email.com" required autocomplete="email">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="cf-phone">Phone or WhatsApp</label>
-                <input type="tel" required id="cf-phone" name="phone" placeholder="+1 000 000 0000" autocomplete="tel">
-              </div>
-              <div class="form-field">
-                <label for="cf-company">Company</label>
-                <input type="text" id="cf-company" name="company" placeholder="Your company" autocomplete="organization">
-              </div>
-            </div>
-            <div class="form-field">
-              <label for="cf-message">Message</label>
-              <textarea id="cf-message" name="message" placeholder="Tell us about your channel development needs..." required></textarea>
-            </div>
-            <div class="form-submit">
-              <button type="submit" class="btn btn-primary">Send My Brief</button>
-            </div>
-            <div class="form-status" id="form-status" role="alert" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <script>
   'use strict';
-
-  const PROJECT_ID = "dealergtm-2";
 
   /* ── SCROLL PROGRESS BAR ───────────────────────────────────────── */
   const progressBar = document.getElementById('dh-progress');
@@ -2383,57 +2385,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       btn.setAttribute('aria-expanded', String(!isOpen));
     });
   });
-
-  /* ── CONTACT FORM ──────────────────────────────────────────────── */
-  const form = document.getElementById('contact-form');
-  const statusEl = document.getElementById('form-status');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = form.querySelector('button[type="submit"]');
-    const origText = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    statusEl.className = 'form-status';
-    statusEl.textContent = '';
-
-    const data = {
-      projectId: PROJECT_ID,
-      name: form.elements['name'].value.trim(),
-      email: form.elements['email'].value.trim(),
-      phone: form.elements['phone'].value.trim(),
-      company: form.elements['company'].value.trim(),
-      message: form.elements['message'].value.trim()
-    };
-
-    try {
-      const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
-      if (res.ok) {
-        statusEl.className = 'form-status success';
-        statusEl.textContent = 'Thanks, your message is on its way. We will be in touch soon.';
-        form.reset();
-      } else {
-        let errMsg = 'Something went wrong. Please try again or email us directly.';
-        try {
-          const body = await res.json();
-          if (body && body.error) errMsg = body.error;
-        } catch (_) {}
-        statusEl.className = 'form-status error';
-        statusEl.textContent = errMsg;
-      }
-    } catch (err) {
-      statusEl.className = 'form-status error';
-      statusEl.textContent = 'Could not send your message. Please email us directly at hello@motm.tech.';
-    } finally {
-      window.b2xCrmForward && window.b2xCrmForward({name: data.name, email: data.email, phone: data.phone, company: data.company, message: data.message}, {form: 'contact-form'});
-      btn.disabled = false;
-      btn.textContent = origText;
-    }
-  });
 </script>
 
 
@@ -2523,64 +2474,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <script>
   (function () {
-    var overlay = document.getElementById('contact-modal-overlay');
-    var body = document.getElementById('contact-modal-body');
-    var closeBtn = overlay ? overlay.querySelector('.contact-modal-close') : null;
-    var formEl = document.getElementById('contact-form');
-    var contactSection = formEl ? formEl.closest('section') : null;
-    if (!overlay || !body || !contactSection) return;
-
-    var originalParent = contactSection.parentNode;
-    var originalNextSibling = contactSection.nextSibling;
-    var isOpen = false;
-    var lastFocused = null;
-
-    function openModal() {
-      if (isOpen) return;
-      isOpen = true;
-      var mobileMenu = document.getElementById('nav-mobile-menu');
-      var mobileToggle = document.getElementById('nav-mobile-toggle');
-      if (mobileMenu && mobileToggle && mobileMenu.classList.contains('open')) {
-        mobileToggle.click();
-      }
-      body.appendChild(contactSection);
-      overlay.hidden = false;
-      document.body.classList.add('contact-modal-open');
-      lastFocused = document.activeElement;
-      if (closeBtn) closeBtn.focus();
-    }
-
-    function closeModal() {
-      if (!isOpen) return;
-      isOpen = false;
-      overlay.hidden = true;
-      document.body.classList.remove('contact-modal-open');
-      if (originalNextSibling) {
-        originalParent.insertBefore(contactSection, originalNextSibling);
-      } else {
-        originalParent.appendChild(contactSection);
-      }
-      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-    }
-
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    overlay.addEventListener('click', function (e) {
-      if (e.target === overlay) closeModal();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && isOpen) closeModal();
-    });
-
-    document.querySelectorAll('a[href="contact.html"][data-contact-modal]').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        openModal();
-      });
-    });
-  })();
-</script>
-<script>
-  (function () {
     var els = document.querySelectorAll('.ws-panel-photo, .wd-gaps-photo, .hw-bg, .cta-band-photo, .contact-info-col');
     if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('bg-in'); }); return; }
     var io = new IntersectionObserver(function (entries) {
@@ -2589,6 +2482,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     els.forEach(function (el) { io.observe(el); });
   })();
 </script>
+<script src="assets/contact-modal.js" defer></script>
 <script src="assets/contact-offcanvas.js" defer></script>
 <script src="assets/crm-forward.js" defer></script>
 </body>

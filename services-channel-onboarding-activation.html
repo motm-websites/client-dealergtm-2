@@ -836,71 +836,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <!-- CONTACT FORM ========================================= -->
-    <section id="contact-section" class="section-pad">
-      <div class="container">
-        <div class="contact-layout">
-
-          <div class="contact-info reveal">
-            <div class="kicker">Get in Touch</div>
-            <h2 class="coa-sec-title coa-contact-title">
-              <span>Start the</span>
-              <span class="coa-sec-grad">Conversation</span>
-            </h2>
-            <p class="contact-info-body">Whether you have recently signed new partners who are not yet generating pipeline, or you are planning a multi-territory onboarding programme, DealerGTM can build the activation structure you need. Reach out to discuss your requirements.</p>
-
-            <div class="contact-detail-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-              <a href="mailto:hello@motm.tech">hello@motm.tech</a>
-            </div>
-          </div>
-
-          <div class="contact-form-wrap reveal" style="transition-delay: 0.1s;">
-            <form id="contact-form" novalidate>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="cf-name">Name</label>
-                  <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
-                </div>
-                <div class="form-group">
-                  <label for="cf-email">Email</label>
-                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="cf-phone">Phone</label>
-                  <input type="tel" required id="cf-phone" name="phone" placeholder="+1 234 567 8900" autocomplete="tel">
-                </div>
-                <div class="form-group">
-                  <label for="cf-company">Company</label>
-                  <input type="text" id="cf-company" name="company" placeholder="Your company" autocomplete="organization">
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="cf-message">Message</label>
-                <textarea id="cf-message" name="message" placeholder="Tell us about your onboarding and activation requirements..." required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
-              <div class="form-message" id="form-msg" role="alert" aria-live="polite"></div>
-            </form>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- Shared footer is injected here automatically -->
 
   <script>
     'use strict';
-
-    const PROJECT_ID = "dealergtm-2";
 
     /* ============================================================
        INTERSECTION OBSERVER — reveals
@@ -916,62 +857,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
     revealEls.forEach(el => observer.observe(el));
-
-    /* ============================================================
-       CONTACT FORM
-    ============================================================ */
-    const form = document.getElementById('contact-form');
-    const formMsg = document.getElementById('form-msg');
-
-    if (form) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        formMsg.className = 'form-message';
-        formMsg.textContent = '';
-
-        const data = {
-          projectId: PROJECT_ID,
-          name:    form.querySelector('[name="name"]').value.trim(),
-          email:   form.querySelector('[name="email"]').value.trim(),
-          phone:   form.querySelector('[name="phone"]').value.trim(),
-          company: form.querySelector('[name="company"]').value.trim(),
-          message: form.querySelector('[name="message"]').value.trim()
-        };
-
-        const submitBtn = form.querySelector('[type="submit"]');
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending…';
-
-        try {
-          const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-          });
-
-          if (res.ok) {
-            formMsg.className = 'form-message success';
-            formMsg.textContent = 'Message sent. We will be in touch shortly.';
-            form.reset();
-          } else {
-            let errText = 'Something went wrong. Please try again or email us directly.';
-            try {
-              const body = await res.json();
-              if (body && body.error) errText = body.error;
-            } catch (_) {}
-            formMsg.className = 'form-message error';
-            formMsg.textContent = errText;
-          }
-        } catch (_) {
-          formMsg.className = 'form-message error';
-          formMsg.textContent = 'Could not reach the server. Please try again or email us directly.';
-        } finally {
-          window.b2xCrmForward && window.b2xCrmForward({name: data.name, email: data.email, phone: data.phone, company: data.company, message: data.message}, {form: 'contact-form'});
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send Message';
-        }
-      });
-    }
 
     /* ============================================================
        PAUSE ANIMATIONS ON HIDDEN TABS

@@ -638,66 +638,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <!-- ── CONTACT FORM ───────────────────────────────────────────────── -->
-  <section class="section contact-section" id="contact" aria-labelledby="contact-form-h2">
-    <div class="container">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <span class="kicker reveal" style="--rd:0s">Direct Contact</span>
-          <h2 class="ab-sec-title ab-contact-title reveal" id="contact-form-h2" style="--rd:0.08s">
-            <span>Start a</span>
-            <span class="ab-sec-grad">Conversation</span>
-          </h2>
-          <p class="reveal" style="--rd:0.16s">Use the form to tell us about your channel development situation. We respond to every inquiry and will set up a call to understand your needs before proposing anything.</p>
-          <div class="contact-detail reveal" style="--rd:0.22s">
-            <div class="contact-detail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
-            <a href="mailto:hello@motm.tech">hello@motm.tech</a>
-          </div>
-        </div>
-        <div class="contact-form reveal" style="--rd:0.1s">
-          <form id="about-contact-form" novalidate>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="cf-name">Name</label>
-                <input type="text" id="cf-name" name="name" autocomplete="name" placeholder="Your name" required>
-              </div>
-              <div class="form-field">
-                <label for="cf-email">Email</label>
-                <input type="email" id="cf-email" name="email" autocomplete="email" placeholder="you@company.com" required>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="cf-phone">Phone</label>
-                <input type="tel" required id="cf-phone" name="phone" autocomplete="tel" placeholder="+1 000 000 0000">
-              </div>
-              <div class="form-field">
-                <label for="cf-company">Company</label>
-                <input type="text" id="cf-company" name="company" autocomplete="organization" placeholder="Your company">
-              </div>
-            </div>
-            <div class="form-field">
-              <label for="cf-message">Message</label>
-              <textarea id="cf-message" name="message" placeholder="Tell us about your channel situation — the region, the challenge, where you are in the process." required></textarea>
-            </div>
-            <div class="form-submit">
-              <button type="submit" class="btn btn-primary">Send Message</button>
-            </div>
-            <div class="form-msg" id="cf-msg" role="alert" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <script>
-  /* ── PROJECT ID ─────────────────────────────────────────────────── */
-  const PROJECT_ID = "dealergtm-2";
-
   /* ── REVEAL ON SCROLL ────────────────────────────────────────────── */
   (function () {
     const els = document.querySelectorAll('.reveal');
@@ -717,60 +660,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     }, { threshold: 0.12 });
     els.forEach(el => io.observe(el));
-  })();
-
-  /* ── CONTACT FORM ────────────────────────────────────────────────── */
-  (function () {
-    const form = document.getElementById('about-contact-form');
-    const msg  = document.getElementById('cf-msg');
-    if (!form) return;
-
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      const btn = form.querySelector('[type="submit"]');
-      const data = {
-        projectId: PROJECT_ID,
-        name:      form.querySelector('#cf-name').value.trim(),
-        email:     form.querySelector('#cf-email').value.trim(),
-        phone:     form.querySelector('#cf-phone').value.trim(),
-        company:   form.querySelector('#cf-company').value.trim(),
-        message:   form.querySelector('#cf-message').value.trim(),
-      };
-      if (!data.name || !data.email || !data.message) {
-        showMsg('error', 'Please fill in your name, email, and message.');
-        return;
-      }
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-      msg.className = 'form-msg';
-      msg.style.display = 'none';
-      try {
-        const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
-        });
-        const json = await res.json().catch(() => ({}));
-        if (res.ok) {
-          showMsg('success', 'Thank you. We will be in touch shortly.');
-          form.reset();
-        } else {
-          showMsg('error', json.error || 'Something went wrong. Please try again or email us directly.');
-        }
-      } catch (err) {
-        showMsg('error', 'Could not send your message. Please email us at hello@motm.tech.');
-      } finally {
-        window.b2xCrmForward && window.b2xCrmForward({name: data.name, email: data.email, phone: data.phone, company: data.company, message: data.message}, {form: 'contact-form'});
-        btn.disabled = false;
-        btn.textContent = 'Send Message';
-      }
-    });
-
-    function showMsg(type, text) {
-      msg.className = 'form-msg ' + type;
-      msg.textContent = text;
-      msg.style.display = 'block';
-    }
   })();
 
   /* ── PAUSE ANIMATIONS WHEN TAB HIDDEN ───────────────────────────── */

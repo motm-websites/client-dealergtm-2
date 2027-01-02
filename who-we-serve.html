@@ -771,58 +771,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <!-- ── CONTACT FORM ──────────────────────────────────────── -->
-    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-details reveal">
-            <p class="kicker" style="margin-bottom:0.75rem;">Get in Touch</p>
-            <h2 id="contact-heading">Start With a Conversation About Your Channel</h2>
-            <p>If any of the scenarios above describe where you are now, or where you are headed, reach out directly. We will respond promptly and tell you plainly whether we are the right fit for what you need.</p>
-            <div class="contact-detail-list">
-              <div class="contact-detail-item">
-                <div class="contact-detail-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </div>
-                <span class="contact-detail-text">hello@motm.tech</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-form reveal" role="form" aria-labelledby="contact-heading">
-            <form id="contact-form" novalidate>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="cf-name">Name</label>
-                  <input class="form-input" type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cf-email">Email</label>
-                  <input class="form-input" type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="cf-phone">Phone</label>
-                  <input class="form-input" type="tel" required id="cf-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cf-company">Company</label>
-                  <input class="form-input" type="text" id="cf-company" name="company" placeholder="Your company" autocomplete="organization">
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="cf-message">Message</label>
-                <textarea class="form-textarea" id="cf-message" name="message" placeholder="Tell us about your channel development goals and where you need help." required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary form-submit">Send Message</button>
-              <div class="form-status" id="form-status" role="alert" aria-live="polite"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- SHARED FOOTER injected here automatically -->
@@ -831,8 +779,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     'use strict';
 
     /* ─── Constants ────────────────────────────────────────────── */
-    const PROJECT_ID = "dealergtm-2";
-
     /* ─── Tab visibility pause ─────────────────────────────────── */
     document.addEventListener('visibilitychange', () => {
       document.body.classList.toggle('paused', document.hidden);
@@ -881,64 +827,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         });
       }, { threshold: 0.2 });
       ioReg.observe(regionsHighlights);
-    }
-
-    /* ─── Contact form ─────────────────────────────────────────── */
-    const form = document.getElementById('contact-form');
-    const statusEl = document.getElementById('form-status');
-
-    if (form && statusEl) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        const submitBtn = form.querySelector('[type="submit"]');
-        const originalLabel = submitBtn.textContent;
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
-        statusEl.className = 'form-status';
-        statusEl.textContent = '';
-        statusEl.style.display = 'none';
-
-        const data = {
-          projectId: PROJECT_ID,
-          name:      form.elements['name'].value.trim(),
-          email:     form.elements['email'].value.trim(),
-          phone:     form.elements['phone'].value.trim(),
-          company:   form.elements['company'].value.trim(),
-          message:   form.elements['message'].value.trim()
-        };
-
-        try {
-          const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-          });
-
-          if (res.ok) {
-            statusEl.className = 'form-status success';
-            statusEl.textContent = 'Message sent. We will be in touch shortly.';
-            form.reset();
-          } else {
-            let errMsg = 'Something went wrong. Please try again.';
-            try {
-              const body = await res.json();
-              if (body && body.error) errMsg = body.error;
-            } catch (_) { /* ignore parse error */ }
-            statusEl.className = 'form-status error';
-            statusEl.textContent = errMsg;
-          }
-        } catch (_) {
-          statusEl.className = 'form-status error';
-          statusEl.textContent = 'Could not send your message. Please check your connection and try again.';
-        } finally {
-          window.b2xCrmForward && window.b2xCrmForward({name: data.name, email: data.email, phone: data.phone, company: data.company, message: data.message}, {form: 'contact-form'});
-          statusEl.style.display = 'block';
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalLabel;
-        }
-      });
     }
 
     /* ─── Smooth scroll for in-page anchor ─────────────────────── */

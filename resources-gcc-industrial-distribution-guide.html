@@ -891,62 +891,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <!-- ─── CONTACT FORM ───────────────────────────────────────────── -->
-    <section id="contact-form-section" class="section-pad" aria-labelledby="contact-form-heading">
-      <div class="container">
-        <div class="contact-layout">
-          <div class="contact-info reveal">
-            <div>
-              <span class="section-kicker">Contact</span>
-              <h2 id="contact-form-heading" class="display-md">Start the Conversation</h2>
-            </div>
-            <p>Tell us the product category and the GCC countries in scope. We will discuss the partner profile, due diligence needs and territory priorities for your market.</p>
-            <div class="contact-detail">
-              <div class="contact-detail-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </div>
-              <span>hello@motm.tech</span>
-            </div>
-          </div>
-          <div class="contact-form-card reveal reveal-delay-1">
-            <form id="contact-form" novalidate>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="cf-name">Name</label>
-                  <input type="text" id="cf-name" name="name" placeholder="Your name" required autocomplete="name">
-                </div>
-                <div class="form-group">
-                  <label for="cf-email">Email</label>
-                  <input type="email" id="cf-email" name="email" placeholder="your@email.com" required autocomplete="email">
-                </div>
-                <div class="form-group">
-                  <label for="cf-phone">Phone</label>
-                  <input type="tel" required id="cf-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
-                </div>
-                <div class="form-group">
-                  <label for="cf-company">Company</label>
-                  <input type="text" id="cf-company" name="company" placeholder="Your company" autocomplete="organization">
-                </div>
-                <div class="form-group full">
-                  <label for="cf-message">Message</label>
-                  <textarea id="cf-message" name="message" placeholder="Tell us about your plans for the Gulf..." required rows="5"></textarea>
-                </div>
-              </div>
-              <div class="form-submit">
-                <button type="submit" class="btn btn-primary">Send Message</button>
-              </div>
-              <div class="form-status" id="form-status" role="alert" aria-live="polite"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <script>
-    const PROJECT_ID = "dealergtm-2";
-
     /* ─── HERO LOAD ─────────────────────────────────────────────── */
     document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(() => {
@@ -992,58 +939,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.addEventListener('visibilitychange', () => {
       document.body.classList.toggle('paused', document.hidden);
     });
-
-    /* ─── CONTACT FORM ──────────────────────────────────────────── */
-    const form = document.getElementById('contact-form');
-    const statusEl = document.getElementById('form-status');
-
-    if (form && statusEl) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const btn = form.querySelector('button[type="submit"]');
-        const name = form.querySelector('#cf-name').value.trim();
-        const email = form.querySelector('#cf-email').value.trim();
-        const phone = form.querySelector('#cf-phone').value.trim();
-        const company = form.querySelector('#cf-company').value.trim();
-        const message = form.querySelector('#cf-message').value.trim();
-
-        if (!name || !email || !message) {
-          statusEl.className = 'form-status error';
-          statusEl.textContent = 'Please fill in your name, email, and message.';
-          return;
-        }
-
-        btn.disabled = true;
-        btn.textContent = 'Sending…';
-        statusEl.className = 'form-status';
-        statusEl.textContent = '';
-
-        try {
-          const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, message })
-          });
-          if (res.ok) {
-            statusEl.className = 'form-status success';
-            statusEl.textContent = 'Message sent. We\'ll be in touch shortly.';
-            form.reset();
-          } else {
-            let errText = 'Something went wrong. Please try again.';
-            try { const data = await res.json(); if (data && data.error) errText = data.error; } catch (_) {}
-            statusEl.className = 'form-status error';
-            statusEl.textContent = errText;
-          }
-        } catch (_) {
-          statusEl.className = 'form-status error';
-          statusEl.textContent = 'Unable to send. Please email us directly at hello@motm.tech.';
-        } finally {
-          window.b2xCrmForward && window.b2xCrmForward({name, email, phone, company, message}, {form: 'contact-form'});
-          btn.disabled = false;
-          btn.textContent = 'Send Message';
-        }
-      });
-    }
   </script>
 <footer id="footer">
   <div id="footer-inner">

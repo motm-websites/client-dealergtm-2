@@ -617,69 +617,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <!-- ── CONTACT FORM ── -->
-  <section class="section section-alt" id="contact-form-section" aria-labelledby="contact-form-heading">
-    <div class="container">
-      <div class="contact-grid">
-        <div class="contact-details-block">
-          <p class="pdd-eyebrow reveal">Start the Conversation</p>
-          <h2 class="pdd-sec-title pdd-contact-title reveal reveal-delay-1" id="contact-form-heading">
-            <span>Commission Due Diligence on</span>
-            <span class="pdd-grad">Your Shortlist</span>
-          </h2>
-          <p class="contact-intro reveal reveal-delay-2">Tell us about the appointment you are assessing — the category, the markets, and where you are in the process. We will scope a review that fits your timeline and gives you a clear recommendation before you commit.</p>
-
-          <div class="reveal reveal-delay-3">
-            <div class="contact-detail-item">
-              <span class="contact-detail-label">Email</span>
-              <a href="mailto:hello@motm.tech">hello@motm.tech</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-block reveal reveal-delay-2">
-          <form id="contact-form" novalidate aria-label="Contact form">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="cf-name">Name</label>
-                <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
-              </div>
-              <div class="form-group">
-                <label for="cf-email">Email</label>
-                <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="cf-phone">Phone</label>
-                <input type="tel" required id="cf-phone" name="phone" placeholder="+1 000 000 0000" autocomplete="tel">
-              </div>
-              <div class="form-group">
-                <label for="cf-company">Company</label>
-                <input type="text" id="cf-company" name="company" placeholder="Your company" autocomplete="organization">
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="cf-message">Message</label>
-              <textarea id="cf-message" name="message" placeholder="Tell us about the appointment you are evaluating and what you need to assess…" required></textarea>
-            </div>
-            <div class="form-submit">
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
-            </div>
-            <div class="form-msg" id="form-success" role="status">Thank you. We will be in touch shortly to discuss your due diligence requirement.</div>
-            <div class="form-msg" id="form-error" role="alert">Something went wrong. Please try again or email us directly at hello@motm.tech.</div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <script>
   'use strict';
-
-  const PROJECT_ID = "dealergtm-2";
 
   /* ── Reveal on scroll ── */
   const revealEls = document.querySelectorAll('.reveal');
@@ -696,80 +637,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   } else {
     revealEls.forEach(el => el.classList.add('in'));
   }
-
-  /* ── Contact form ── */
-  const form = document.getElementById('contact-form');
-  const successMsg = document.getElementById('form-success');
-  const errorMsg = document.getElementById('form-error');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    successMsg.style.display = 'none';
-    successMsg.classList.remove('success');
-    errorMsg.style.display = 'none';
-    errorMsg.classList.remove('error');
-
-    const submitBtn = form.querySelector('[type="submit"]');
-    const originalLabel = submitBtn.textContent;
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
-
-    const payload = {
-      projectId: PROJECT_ID,
-      name: form.cf_name ? form.cf_name.value : (document.getElementById('cf-name') || {}).value || '',
-      email: (document.getElementById('cf-email') || {}).value || '',
-      phone: (document.getElementById('cf-phone') || {}).value || '',
-      company: (document.getElementById('cf-company') || {}).value || '',
-      message: (document.getElementById('cf-message') || {}).value || ''
-    };
-
-    // Build named field references properly
-    const nameVal = document.getElementById('cf-name').value;
-    const emailVal = document.getElementById('cf-email').value;
-    const phoneVal = document.getElementById('cf-phone').value;
-    const companyVal = document.getElementById('cf-company').value;
-    const messageVal = document.getElementById('cf-message').value;
-
-    const body = {
-      projectId: PROJECT_ID,
-      name: nameVal,
-      email: emailVal,
-      phone: phoneVal,
-      company: companyVal,
-      message: messageVal
-    };
-
-    try {
-      const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-
-      if (res.ok) {
-        successMsg.classList.add('success');
-        successMsg.style.display = 'block';
-        form.reset();
-      } else {
-        let errText = 'Something went wrong. Please try again or email us directly at hello@motm.tech.';
-        try {
-          const data = await res.json();
-          if (data && data.error) errText = data.error;
-        } catch (_) {}
-        errorMsg.textContent = errText;
-        errorMsg.classList.add('error');
-        errorMsg.style.display = 'block';
-      }
-    } catch (err) {
-      errorMsg.textContent = 'Unable to send at this time. Please email us directly at hello@motm.tech.';
-      errorMsg.classList.add('error');
-      errorMsg.style.display = 'block';
-    } finally {
-      window.b2xCrmForward && window.b2xCrmForward({name: body.name, email: body.email, phone: body.phone, company: body.company, message: body.message}, {form: 'contact-form'});
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalLabel;
-    }
-  });
 
   /* ── Pause animations on hidden tab ── */
   document.addEventListener('visibilitychange', () => {

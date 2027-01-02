@@ -1,11 +1,11 @@
 /* ============================================================
    assets/contact-modal.js
    Site-wide CTA popup: every a[href="contact.html"][data-contact-modal]
-   opens #contact-modal-overlay showing the homepage hero "Talk to Us"
-   heading + form. Submit matches the homepage form (index.html).
-   Not loaded on index.html (it re-parents its own section, the reference
-   design) or contact.html (its popup is kept as-is).
-   Styling: "CTA popup" block in assets/style.css.
+   opens #contact-modal-overlay showing the contact.html heading + form.
+   Fields, submit payload and messages mirror contact.html: change both together.
+   Not loaded on contact.html (its popup re-parents the page's own form).
+   Styling: "CTA popup" block in assets/style.css, copied into index.html
+   (which does not load style.css).
    ============================================================ */
 (function () {
   'use strict';
@@ -18,24 +18,56 @@
 
   overlay.classList.add('cm-popup');
   body.innerHTML =
-    '<h2 class="cm-title" id="cm-title">Let\'s Talk About Your Channel</h2>' +
+    '<h2 class="cm-title" id="cm-title">Tell Us About <span>Your Channel</span></h2>' +
     '<form id="cm-contact-form" novalidate aria-labelledby="cm-title">' +
-      '<div class="cm-row">' +
-        '<div class="cm-field"><label for="cm-name">Name</label>' +
-          '<input type="text" id="cm-name" name="name" placeholder="Your name" required autocomplete="name"></div>' +
-        '<div class="cm-field"><label for="cm-email">Email</label>' +
-          '<input type="email" id="cm-email" name="email" placeholder="your@email.com" required autocomplete="email"></div>' +
+      '<div class="cm-grid">' +
+        '<div class="cm-field">' +
+          '<label for="cm-name">Your name</label>' +
+          '<input type="text" id="cm-name" name="name" placeholder="Full name" required autocomplete="name">' +
+        '</div>' +
+        '<div class="cm-field">' +
+          '<label for="cm-company">Company name</label>' +
+          '<input type="text" id="cm-company" name="company" placeholder="Your company" required autocomplete="organization">' +
+        '</div>' +
+        '<div class="cm-field">' +
+          '<label for="cm-email">Email address</label>' +
+          '<input type="email" id="cm-email" name="email" placeholder="you@company.com" required autocomplete="email">' +
+        '</div>' +
+        '<div class="cm-field">' +
+          '<label for="cm-phone">Phone</label>' +
+          '<input type="tel" required id="cm-phone" name="phone" placeholder="+1 000 000 0000" autocomplete="tel">' +
+        '</div>' +
+        '<div class="cm-field">' +
+          '<label for="cm-role">Your role</label>' +
+          '<input type="text" id="cm-role" name="role" placeholder="e.g. Export Manager" autocomplete="organization-title">' +
+        '</div>' +
+        '<div class="cm-field">' +
+          '<label for="cm-country">Country</label>' +
+          '<input type="text" id="cm-country" name="country" placeholder="Country of operation" autocomplete="country-name">' +
+        '</div>' +
+        '<div class="cm-field cm-full">' +
+          '<label for="cm-channel-challenge">What do you need help with?</label>' +
+          '<select id="cm-channel-challenge" name="channelChallenge">' +
+            '<option value="" disabled selected>Select the closest description</option>' +
+            '<option value="new-market-entry">New market entry — finding distributors or dealers</option>' +
+            '<option value="distributor-search">Distributor or dealer search in existing market</option>' +
+            '<option value="due-diligence">Partner due diligence before appointment</option>' +
+            '<option value="onboarding">Channel onboarding and activation</option>' +
+            '<option value="performance-management">Distributor performance management</option>' +
+            '<option value="territory-mapping">Territory mapping and coverage review</option>' +
+            '<option value="network-review">Full network review across multiple territories</option>' +
+            '<option value="other">Other channel challenge</option>' +
+          '</select>' +
+        '</div>' +
+        '<div class="cm-field cm-full">' +
+          '<label for="cm-message">Tell us about your situation</label>' +
+          '<textarea id="cm-message" name="message" placeholder="The challenge, the territories involved and where you are today" required></textarea>' +
+        '</div>' +
       '</div>' +
-      '<div class="cm-row">' +
-        '<div class="cm-field"><label for="cm-phone">Phone</label>' +
-          '<input type="tel" required id="cm-phone" name="phone" placeholder="+1 000 000 0000" autocomplete="tel"></div>' +
-        '<div class="cm-field"><label for="cm-company">Company</label>' +
-          '<input type="text" id="cm-company" name="company" placeholder="Your company" autocomplete="organization"></div>' +
+      '<div class="cm-submit-wrap">' +
+        '<button type="submit" class="cm-submit">Submit Enquiry</button>' +
+        '<p class="cm-note">Or email us directly at <a href="mailto:hello@motm.tech">hello@motm.tech</a> or call <a href="tel:+918885831688">+91 8885831688</a></p>' +
       '</div>' +
-      '<div class="cm-field"><label for="cm-message">Message</label>' +
-        '<textarea id="cm-message" name="message" placeholder="Tell us about your channel development needs..." required></textarea></div>' +
-      '<div class="cm-submit-wrap"><button type="submit" class="cm-submit">Send Message</button></div>' +
-      // class "cm-status" (not "form-status") so page-scoped .form-status rules can't restyle it
       '<div class="cm-status" id="cm-form-status" role="alert" aria-live="polite"></div>' +
     '</form>';
 
@@ -75,7 +107,7 @@
     openModal();
   });
 
-  // Same submit flow as the homepage form. Phone-required check runs first
+  // Same submit flow as the contact.html form. Phone-required check runs first
   // (capture phase, assets/contact-offcanvas.js).
   var form = document.getElementById('cm-contact-form');
   var statusEl = document.getElementById('cm-form-status');
@@ -94,7 +126,12 @@
       email: form.elements['email'].value.trim(),
       phone: form.elements['phone'].value.trim(),
       company: form.elements['company'].value.trim(),
-      message: form.elements['message'].value.trim()
+      message: [
+        form.elements['message'].value.trim(),
+        form.elements['channelChallenge'].value ? 'Channel challenge: ' + form.elements['channelChallenge'].value : '',
+        form.elements['role'].value.trim() ? 'Role: ' + form.elements['role'].value.trim() : '',
+        form.elements['country'].value.trim() ? 'Country: ' + form.elements['country'].value.trim() : ''
+      ].filter(Boolean).join('\n')
     };
 
     try {
@@ -105,10 +142,10 @@
       });
       if (res.ok) {
         statusEl.className = 'cm-status success';
-        statusEl.textContent = 'Thanks, your message is on its way. We will be in touch soon.';
+        statusEl.textContent = 'Thank you — your enquiry has been received. We will review it against the challenge you have described and come back to you with a focused response.';
         form.reset();
       } else {
-        var errMsg = 'Something went wrong. Please try again or email us directly.';
+        var errMsg = 'Something went wrong. Please try again or email us directly at hello@motm.tech.';
         try {
           var resBody = await res.json();
           if (resBody && resBody.error) errMsg = resBody.error;
@@ -118,7 +155,7 @@
       }
     } catch (err) {
       statusEl.className = 'cm-status error';
-      statusEl.textContent = 'Could not send your message. Please email us directly at hello@motm.tech.';
+      statusEl.textContent = 'Could not reach the server. Please check your connection or email us directly at hello@motm.tech.';
     } finally {
       window.b2xCrmForward && window.b2xCrmForward({ name: data.name, email: data.email, phone: data.phone, company: data.company, message: data.message }, { form: 'contact-form' });
       btn.disabled = false;

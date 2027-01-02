@@ -689,64 +689,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <!-- ── CONTACT FORM ────────────────────────────────────────────── -->
-    <section id="contact-section" class="section" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-grid">
-
-          <!-- Left: info -->
-          <div class="contact-info-block">
-            <div class="reveal">
-              <p class="contact-kicker"><span class="contact-kicker-dot" aria-hidden="true"></span>Have a Channel Question?</p>
-              <h2 class="contact-info-heading" id="contact-heading">Start With a <span class="accent-word">Conversation</span></h2>
-            </div>
-            <p class="contact-info-body reveal reveal-delay-1">If you're navigating a distributor decision, a coverage gap, or a partner performance issue, a direct conversation is usually faster than reading about it. Tell us where you are and we'll tell you whether we can help.</p>
-            <div class="contact-details reveal reveal-delay-2">
-              <div class="contact-detail-item">
-                <span class="contact-detail-label">Email</span>
-                <a href="mailto:hello@motm.tech">hello@motm.tech</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: form -->
-          <div class="contact-form-card reveal reveal-delay-2">
-            <form id="contact-form" novalidate aria-label="Contact form">
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="cf-name">Name</label>
-                  <input id="cf-name" class="form-input" type="text" placeholder="Your name" autocomplete="name" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cf-email">Email</label>
-                  <input id="cf-email" class="form-input" type="email" placeholder="Work email" autocomplete="email" required>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="cf-phone">Phone</label>
-                  <input id="cf-phone" class="form-input" type="tel" required placeholder="Phone number" autocomplete="tel">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cf-company">Company</label>
-                  <input id="cf-company" class="form-input" type="text" placeholder="Company name" autocomplete="organization">
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="cf-message">Message</label>
-                <textarea id="cf-message" class="form-textarea" placeholder="Describe your channel situation or question…" required></textarea>
-              </div>
-              <div class="form-submit-row">
-                <button type="submit" class="btn btn-primary">Send Message</button>
-                <span class="form-message" id="cf-message-status" role="status" aria-live="polite"></span>
-              </div>
-            </form>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- sr-only utility -->
@@ -844,53 +786,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           }
         } catch (_) {
           newsletterMsg.textContent = 'Could not connect. Please try again.';
-        }
-      });
-    }
-
-    /* ── Contact form ────────────────────────────────────────────── */
-    const contactForm   = document.getElementById('contact-form');
-    const cfStatus      = document.getElementById('cf-message-status');
-    if (contactForm) {
-      contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const name    = document.getElementById('cf-name').value.trim();
-        const email   = document.getElementById('cf-email').value.trim();
-        const phone   = document.getElementById('cf-phone').value.trim();
-        const company = document.getElementById('cf-company').value.trim();
-        const message = document.getElementById('cf-message').value.trim();
-        if (!name || !email || !message) {
-          cfStatus.className = 'form-message error';
-          cfStatus.textContent = 'Name, email, and message are required.';
-          return;
-        }
-        const submitBtn = contactForm.querySelector('[type="submit"]');
-        submitBtn.disabled = true;
-        cfStatus.className = 'form-message';
-        cfStatus.style.display = 'none';
-        cfStatus.textContent = '';
-        try {
-          const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, message })
-          });
-          if (res.ok) {
-            cfStatus.className = 'form-message success';
-            cfStatus.textContent = 'Message sent. We will be in touch shortly.';
-            contactForm.reset();
-          } else {
-            let errText = 'Something went wrong. Please try again.';
-            try { const data = await res.json(); if (data.error) errText = data.error; } catch (_) {}
-            cfStatus.className = 'form-message error';
-            cfStatus.textContent = errText;
-          }
-        } catch (_) {
-          cfStatus.className = 'form-message error';
-          cfStatus.textContent = 'Could not connect. Please try again.';
-        } finally {
-          window.b2xCrmForward && window.b2xCrmForward({name, email, phone, company, message}, {form: 'contact-form'});
-          submitBtn.disabled = false;
         }
       });
     }

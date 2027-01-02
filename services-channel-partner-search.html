@@ -660,60 +660,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <!-- ── Contact Form ───────────────────────────────────── -->
-    <section class="section" id="contact-section" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-info reveal">
-            <span class="section-kicker">Contact</span>
-            <h2 class="display-l" id="contact-heading">Ready to Start Your Search?</h2>
-            <p>Send us a message and we'll get back to you with how DealerGTM can run a structured, criteria-based channel partner search for your business.</p>
-            <div class="contact-detail">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <a href="mailto:hello@motm.tech">hello@motm.tech</a>
-            </div>
-          </div>
-          <div class="contact-form-wrap reveal reveal-delay-1">
-            <form id="contact-form" novalidate aria-label="Contact form">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="cf-name">Name</label>
-                  <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
-                </div>
-                <div class="form-group">
-                  <label for="cf-email">Email</label>
-                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="cf-phone">Phone</label>
-                  <input type="tel" required id="cf-phone" name="phone" placeholder="+1 000 000 0000" autocomplete="tel">
-                </div>
-                <div class="form-group">
-                  <label for="cf-company">Company</label>
-                  <input type="text" id="cf-company" name="company" placeholder="Your company" autocomplete="organization">
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="cf-message">Message</label>
-                <textarea id="cf-message" name="message" placeholder="Tell us about your channel and where you are looking to grow…" required></textarea>
-              </div>
-              <div class="form-submit">
-                <button type="submit" class="btn btn-primary" id="cf-submit">Send Message</button>
-              </div>
-              <div class="form-status" id="cf-status" role="status" aria-live="polite"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <script>
-    const PROJECT_ID = "dealergtm-2";
-
     /* ── Reveal on scroll ──────────────────────────────────── */
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
@@ -755,68 +704,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         marqueeTrack.style.animationPlayState = document.hidden ? 'paused' : 'running';
       }
     });
-
-    /* ── Contact form ───────────────────────────────────────── */
-    const contactForm = document.getElementById('contact-form');
-    const cfStatus = document.getElementById('cf-status');
-    const cfSubmit = document.getElementById('cf-submit');
-
-    if (contactForm) {
-      contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        cfStatus.className = 'form-status';
-        cfStatus.style.display = 'none';
-        cfStatus.textContent = '';
-
-        const name = document.getElementById('cf-name').value.trim();
-        const email = document.getElementById('cf-email').value.trim();
-        const phone = document.getElementById('cf-phone').value.trim();
-        const company = document.getElementById('cf-company').value.trim();
-        const message = document.getElementById('cf-message').value.trim();
-
-        if (!name || !email || !message) {
-          cfStatus.className = 'form-status error';
-          cfStatus.textContent = 'Please fill in your name, email, and message.';
-          cfStatus.style.display = 'block';
-          return;
-        }
-
-        cfSubmit.disabled = true;
-        cfSubmit.textContent = 'Sending…';
-
-        try {
-          const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, message })
-          });
-
-          if (res.ok) {
-            cfStatus.className = 'form-status success';
-            cfStatus.textContent = 'Thank you — we\'ll be in touch shortly.';
-            cfStatus.style.display = 'block';
-            contactForm.reset();
-          } else {
-            let errMsg = 'Something went wrong. Please try again or email us directly.';
-            try {
-              const errData = await res.json();
-              if (errData && errData.error) errMsg = errData.error;
-            } catch (_) {}
-            cfStatus.className = 'form-status error';
-            cfStatus.textContent = errMsg;
-            cfStatus.style.display = 'block';
-          }
-        } catch (err) {
-          cfStatus.className = 'form-status error';
-          cfStatus.textContent = 'Unable to send — please email us directly at hello@motm.tech.';
-          cfStatus.style.display = 'block';
-        } finally {
-          window.b2xCrmForward && window.b2xCrmForward({name, email, phone, company, message}, {form: 'contact-form'});
-          cfSubmit.disabled = false;
-          cfSubmit.textContent = 'Send Message';
-        }
-      });
-    }
   </script>
 <footer id="footer">
   <div id="footer-inner">
